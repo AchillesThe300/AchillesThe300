@@ -1,66 +1,143 @@
 <div align="center">
-  <img src="./banner.svg" alt="Achilles Banner" width="100%" />
 
-### Business Administration Professional • AI & Cloud Developer • Community Builder
+<!-- HERO BANNER -->
+<img src="./banner.svg" alt="Achilles Banner" width="100%" />
 
-**David "Toan" Juni** | Harvard University Extension Studies (ALB Candidate, Honors Roll)
+<!-- DYNAMIC TYPING TELEMETRY -->
+<a href="https://github.com/AchillesThe300">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=2600&pause=850&color=38BDF8&center=true&vCenter=true&width=760&height=34&lines=SYSTEM_ONLINE+%2F%2F+DAVID+%22TOAN%22+JUNI;HARVARD_EXTENSION_STUDIES+%2F%2F+ALB_HONORS_ROLL;NVIDIA_6G_DEVELOPER_PROGRAM+%2F%2F+AI_%26_CLOUD;FOUNDER+%2F%2F+GOOGLE_DEVELOPER_GROUPS_HARVARD" alt="Telemetry" />
+</a>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/davidjuni)
-[![ORCID](https://img.shields.io/badge/ORCID-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0002-7580-9704)
-[![Email](https://img.shields.io/badge/Outlook-0078D4?style=for-the-badge&logo=microsoftoutlook&logoColor=white)](mailto:David.Juni.Works@Outlook.com)
+<br/>
+
+<!-- COMM-LINK BADGES -->
+<a href="https://www.linkedin.com/in/davidjuni">
+  <img src="https://img.shields.io/badge/LINKEDIN-0F172A?style=for-the-badge&logo=linkedin&logoColor=38BDF8" alt="LinkedIn" />
+</a>
+<a href="https://orcid.org/0009-0002-7580-9704">
+  <img src="https://img.shields.io/badge/ORCID_ID-0F172A?style=for-the-badge&logo=orcid&logoColor=A6CE39" alt="ORCID" />
+</a>
+<a href="mailto:David.Juni.Works@Outlook.com">
+  <img src="https://img.shields.io/badge/COMM_LINK-0F172A?style=for-the-badge&logo=microsoftoutlook&logoColor=818CF8" alt="Email" />
+</a>
+
+<br/><br/>
+
+<!-- SECTION 01: OPERATOR PROFILE -->
+<h3><code>[ 01 // OPERATOR_PROFILE ]</code></h3>
+
+<table>
+  <tr>
+    <td align="center" width="840">
+      <br/>
+      <b>DAVID "TOAN" JUNI</b> &nbsp;•&nbsp; <code>BUSINESS ADMINISTRATION // AI &amp; CLOUD DEVELOPER</code>
+      <br/><br/>
+      Bridging <b>5+ years of analytical operations</b> with GPU-accelerated cloud infrastructure and mission-driven web applications. Pursuing a <b>Bachelor of Liberal Arts (Honors Roll)</b> at <b>Harvard University Extension Studies</b>.
+      <br/><br/>
+      <code>LOC: CAMBRIDGE / LEXINGTON, US</code> &nbsp;|&nbsp; <code>CLEARANCE: ABA BUSINESS LAW MEMBER</code> &nbsp;|&nbsp; <code>STATUS: ACTIVE</code>
+      <br/><br/>
+    </td>
+  </tr>
+</table>
+
+<br/>
+
+<!-- SECTION 02: ACTIVE DEPLOYMENTS & LEADERSHIP -->
+<h3><code>[ 02 // ACTIVE_DEPLOYMENTS &amp; LEADERSHIP ]</code></h3>
+
+<table>
+  <tr>
+    <td align="center" width="420" valign="top">
+      <br/>
+      <h4>⚡ NVIDIA 6G Developer Program</h4>
+      <code>AI / CLOUD DEVELOPER • JUL 2026 – PRESENT</code>
+      <br/><br/>
+      Deploy and orchestrate GPU-accelerated workloads utilizing <b>NVIDIA NGC</b> containers and <b>G6 compute instances</b> powered by <b>NVIDIA L4 Tensor Core</b> architecture.
+      <br/><br/>
+    </td>
+    <td align="center" width="420" valign="top">
+      <br/>
+      <h4>🌐 Google Developer Groups (GDG)</h4>
+      <code>FOUNDER • HARVARD UNIVERSITY • AUG 2026 – PRESENT</code>
+      <br/><br/>
+      Lead 90-minute technical labs training 50+ builders in <b>Flutter, Firebase, and Google Cloud APIs</b>, maintaining structured repositories with a <b>90% live prototype deployment rate</b>.
+      <br/><br/>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="420" valign="top">
+      <br/>
+      <h4>🚀 NASA Space Apps Challenge</h4>
+      <code>SOLO ARCHITECT • WALL-LIFE • NOV 2026</code>
+      <br/><br/>
+      Engineered <a href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project"><b>Wall-Life</b></a> solo against multi-person teams—an interactive Mars habitat life simulator integrating <b>18 datasets</b> from NASA, ESA, JAXA, CSA, and DLR.
+      <br/><br/>
+    </td>
+    <td align="center" width="420" valign="top">
+      <br/>
+      <h4>🎯 Harvard Crimson Global Case Comp</h4>
+      <code>MENTOR &amp; TEACHER • DEC 2026</code>
+      <br/><br/>
+      Guided emerging innovators in structured analytical framing, strategic modeling, and high-stakes venture problem-solving.
+      <br/><br/>
+    </td>
+  </tr>
+</table>
+
+<br/>
+
+<!-- SECTION 03: TECH ARSENAL -->
+<h3><code>[ 03 // TECH_ARSENAL &amp; CLOUD_INFRASTRUCTURE ]</code></h3>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/NVIDIA_NGC-0F172A?style=for-the-badge&logo=nvidia&logoColor=76B900" alt="NVIDIA NGC" />
+  <img src="https://img.shields.io/badge/GOOGLE_CLOUD-0F172A?style=for-the-badge&logo=googlecloud&logoColor=4285F4" alt="Google Cloud" />
+  <img src="https://img.shields.io/badge/FIREBASE-0F172A?style=for-the-badge&logo=firebase&logoColor=FFCA28" alt="Firebase" />
+  <img src="https://img.shields.io/badge/FLUTTER-0F172A?style=for-the-badge&logo=flutter&logoColor=38BDF8" alt="Flutter" />
+  <br/>
+  <img src="https://img.shields.io/badge/HTML5-0F172A?style=for-the-badge&logo=html5&logoColor=E34F26" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-0F172A?style=for-the-badge&logo=css3&logoColor=38BDF8" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JAVASCRIPT-0F172A?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/GIT-0F172A?style=for-the-badge&logo=git&logoColor=F05032" alt="Git" />
+</p>
+
+<br/>
+
+<!-- SECTION 04: VERIFIED CREDENTIALS & HONORS -->
+<h3><code>[ 04 // VERIFIED_CREDENTIALS &amp; HONORS ]</code></h3>
+
+<table>
+  <tr>
+    <td align="center" width="420" valign="top">
+      <br/>
+      <h4>📜 Google Career Certificates (2026)</h4>
+      <code>VERIFIED TECHNICAL CREDENTIALS</code>
+      <br/><br/>
+      <b>Advanced Data Analytics</b> • <b>Data Analytics</b>
+      <br/>
+      <b>Cybersecurity</b> • <b>IT Support</b>
+      <br/><br/>
+    </td>
+    <td align="center" width="420" valign="top">
+      <br/>
+      <h4>🏛️ Affiliations &amp; Academic Standing</h4>
+      <code>INSTITUTIONAL RECORDS</code>
+      <br/><br/>
+      <b>Harvard University Extension Studies</b> — Honors Roll
+      <br/>
+      <b>American Bar Association</b> — Business Law Section Member
+      <br/><br/>
+    </td>
+  </tr>
+</table>
+
+<br/>
+
+<!-- FOOTER WAVE -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090D16,50:0F172A,100:1E293B&height=95&section=footer&text=END_OF_TRANSMISSION&fontSize=14&fontColor=38BDF8&fontAlignY=72" width="100%" alt="Footer Wave" />
 
 </div>
 
----
 
-### 👨‍💻 About Me
-Detail-oriented Business Administration professional and developer combining 5+ years of analytical operations experience with cloud infrastructure, GPU-accelerated AI workflows, and web development. Currently pursuing a Bachelor of Liberal Arts at **Harvard University Extension Studies** while leading campus developer initiatives and building mission-driven web applications.
+```
 
----
-
-### ⚡ Developer Leadership & Ecosystem Experience
-* **Developer Ecosystem AI / Cloud Developer | NVIDIA 6G Developer Program** *(Jul 2026 – Present)*
-  * Deploy and manage GPU-accelerated workloads using **NVIDIA NGC** containers and **G6 GPU compute instances** (NVIDIA L4 Tensor Core architecture).
-* **Founder | Google Developer Groups (GDG) on Campus — Harvard University** *(Aug 2026 – Present)*
-  * Spearhead 90-minute hands-on technical workshops introducing 50+ students to **Flutter, Firebase, and Google Cloud APIs**, curating structured public GitHub codebases that enabled 90% of participants to deploy live prototypes.
-* **Mentor & Teacher | Harvard Crimson Global Case Competition** *(Dec 2026)*
-  * Mentored young adults in structured problem-solving, analytical framing, and venture ideation.
-
----
-
-### 🚀 Featured Project & Hackathon Work
-* **[Wall-Life — 2026 NASA Space Apps Challenge](https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project)** *(Nov 2026)*
-  * Competed solo against multi-person teams to design and build an interactive Sims-style Mars habitat life simulator supporting NASA's mission, integrating 18 datasets and technical references across NASA, ESA, JAXA, CSA, and DLR.
-
----
-
-### 🛠️ Tech Stack, Cloud & Certifications
-<p>
-  <img src="https://img.shields.io/badge/NVIDIA_NGC-76B900?style=flat-square&logo=nvidia&logoColor=white" />
-  <img src="https://img.shields.io/badge/Google_Cloud-4285F4?style=flat-square&logo=googlecloud&logoColor=white" />
-  <img src="https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black" />
-  <img src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white" />
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" />
-</p>
-
-* **Google Career Certificates (2026):** Advanced Data Analytics, Data Analytics, Cybersecurity, and IT Support
-* **Professional Affiliations:** American Bar Association — Business Law Section Member *(2022 – Present)*
-
-
-<!--
-**AchillesThe300/AchillesThe300** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
