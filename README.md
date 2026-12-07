@@ -130,21 +130,29 @@
   <tr>
     <td align="center" width="420" valign="top">
       <br/>
-      <video src="https://github.com/AchillesThe300/AchillesThe300/raw/main/IMTS%20Weilding.mov" controls width="380"></video>
-      <br/><br/>
-      <code>LOG_03 // VR_MIG_WELDING_SIMULATION</code>
+  
+
+https://github.com/user-attachments/assets/e2bfa00e-9b16-471c-acfb-8806468ce9fc
+
+
+   <div align="center">
+  <code>LOG_03 // VR_MIG_WELDING_SIMULATION</code><br/>
+  <sub>Lincoln Electric VRTEX VR Welding (IMTS)</sub>
+</div>
       <br/>
-      <sub>Lincoln Electric VRTEX VR Welding (IMTS)</sub>
-      <br/><br/>
     </td>
     <td align="center" width="420" valign="top">
       <br/>
-      <video src="https://github.com/AchillesThe300/AchillesThe300/raw/main/IMTS%20racing.mov" controls width="380"></video>
-      <br/><br/>
-      <code>LOG_04 // RACING_SIMULATOR_TELEMETRY</code>
+     
+
+https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
+
+
+    <div align="center">
+  <code>LOG_04 // RACING_SIMULATOR_TELEMETRY</code><br/>
+  <sub>High-Speed Simulation &amp; Control Testing (IMTS)</sub>
+</div>
       <br/>
-      <sub>High-Speed Simulation &amp; Control Testing (IMTS)</sub>
-      <br/><br/>
     </td>
   </tr>
 </table>
