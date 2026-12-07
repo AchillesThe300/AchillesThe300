@@ -103,8 +103,56 @@
 
 <br/>
 
-<!-- SECTION 04: VERIFIED CREDENTIALS & HONORS -->
-<h3><code>[ 04 // VERIFIED_CREDENTIALS &amp; HONORS ]</code></h3>
+<!-- SECTION 04: FIELD LOGS & TECH SUMMITS -->
+<h3><code>[ 04 // FIELD_LOGS &amp; TECH_SUMMITS ]</code></h3>
+
+<table>
+  <tr>
+    <td align="center" width="420" valign="top">
+      <br/>
+      <img src="./artemis-orion.jpg" alt="Artemis III and Orion Exhibit" width="380" />
+      <br/><br/>
+      <code>LOG_01 // ARTEMIS III &amp; ORION CREW SYSTEMS</code>
+      <br/>
+      <sub>Aerospace &amp; Space Exploration Systems Exhibition</sub>
+      <br/><br/>
+    </td>
+    <td align="center" width="420" valign="top">
+      <br/>
+      <img src="./imts-summit.jpg" alt="IMTS Smartforce Student Summit" width="380" />
+      <br/><br/>
+      <code>LOG_02 // IMTS SMARTFORCE SUMMIT • CHICAGO</code>
+      <br/>
+      <sub>International Manufacturing Technology Show (100 Years)</sub>
+      <br/><br/>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="420" valign="top">
+      <br/>
+      <video src="https://github.com/AchillesThe300/AchillesThe300/raw/main/IMTS%20Weilding.mov" controls width="380"></video>
+      <br/><br/>
+      <code>LOG_03 // VR_MIG_WELDING_SIMULATION</code>
+      <br/>
+      <sub>Lincoln Electric VRTEX VR Welding (IMTS)</sub>
+      <br/><br/>
+    </td>
+    <td align="center" width="420" valign="top">
+      <br/>
+      <video src="https://github.com/AchillesThe300/AchillesThe300/raw/main/IMTS%20racing.mov" controls width="380"></video>
+      <br/><br/>
+      <code>LOG_04 // RACING_SIMULATOR_TELEMETRY</code>
+      <br/>
+      <sub>High-Speed Simulation &amp; Control Testing (IMTS)</sub>
+      <br/><br/>
+    </td>
+  </tr>
+</table>
+
+<br/>
+
+<!-- SECTION 05: VERIFIED CREDENTIALS & HONORS -->
+<h3><code>[ 05 // VERIFIED_CREDENTIALS &amp; HONORS ]</code></h3>
 
 <table>
   <tr>
@@ -138,6 +186,4 @@
 
 </div>
 
-
-```
 
