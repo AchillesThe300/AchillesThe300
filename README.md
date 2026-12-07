@@ -148,7 +148,6 @@ https://github.com/user-attachments/assets/e2bfa00e-9b16-471c-acfb-8806468ce9fc
 https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 
 
-    <div align="center">
   <code>LOG_04 // RACING_SIMULATOR_TELEMETRY</code><br/>
   <sub>High-Speed Simulation &amp; Control Testing (IMTS)</sub>
 </div>
