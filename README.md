@@ -26,6 +26,7 @@
 
 <br/><br/>
 
+
 <!-- SECTION 01: OPERATOR PROFILE -->
 <h3><code>[ 01 // OPERATOR_PROFILE ]</code></h3>
 
@@ -108,6 +109,30 @@
 </table>
 
 <br/>
+
+<!-- FEATURED INTERACTIVE SYSTEMS -->
+<h3><code>[ FEATURED_SYSTEMS // LIVE_DEPLOYMENTS ]</code></h3>
+
+<table>
+  <tr>
+    <td align="center" width="420" valign="top">
+      <br/>
+      <h4>🪐 Wall-Life — Mars Habitat Simulator</h4>
+      <code>NASA SPACE APPS 2026 • SOLO BUILD</code>
+      <br/><br/>
+      Browser-based Mars habitat life simulator integrating <b>18 multi-agency datasets</b> (NASA, ESA, JAXA, CSA, DLR)[span_1](start_span)[span_1](end_span).
+      <br/><br/>
+      <a href="https://sites.google.com/view/wall-life/full-page-embed">
+        <img src="https://img.shields.io/badge/LAUNCH_SIMULATOR-091226?style=for-the-badge&logo=nasa&logoColor=38BDF8" alt="Launch Wall-Life" />
+      </a>
+      <a href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project">
+        <img src="https://img.shields.io/badge/MISSION_BRIEF-091226?style=for-the-badge&logo=github&logoColor=2DD4BF" alt="NASA Submission" />
+      </a>
+      <br/><br/>
+    </td>
+  </tr>
+</table>
+
 
 <!-- SECTION 03: TECH ARSENAL -->
 <h3><code>[ 03 // TECH_ARSENAL &amp; CLOUD_INFRASTRUCTURE ]</code></h3>
