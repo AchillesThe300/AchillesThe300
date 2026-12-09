@@ -14,6 +14,9 @@
 <a href="https://www.linkedin.com/in/davidjuni">
   <img src="https://img.shields.io/badge/LINKEDIN-0F172A?style=for-the-badge&logo=linkedin&logoColor=38BDF8" alt="LinkedIn" />
 </a>
+<a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ">
+  <img src="https://img.shields.io/badge/GOOGLE_SCHOLAR-091226?style=for-the-badge&logo=googlescholar&logoColor=38BDF8" alt="Google Scholar" />
+</a>
 <a href="https://orcid.org/0009-0002-7580-9704">
   <img src="https://img.shields.io/badge/ORCID_ID-0F172A?style=for-the-badge&logo=orcid&logoColor=A6CE39" alt="ORCID" />
 </a>
@@ -41,6 +44,26 @@
 </table>
 
 <br/>
+
+<!-- GOOGLE SCHOLAR RESEARCH BOX -->
+<h3><code>[ RESEARCH_INDEX // GOOGLE_SCHOLAR ]</code></h3>
+
+<table>
+  <tr>
+    <td align="center" width="840">
+      <br/>
+      <h4>🎓 Google Scholar — Academic &amp; Research Profile</h4>
+      <code>SCHOLAR_ID: zFyOdcoAAAAJ • INDEXED PUBLICATIONS &amp; CITATIONS</code>
+      <br/><br/>
+      Public academic profile tracking published papers, research impact, and citation metrics across artificial intelligence, cloud systems, and business law[span_0](start_span)[span_0](end_span).
+      <br/><br/>
+      <a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ">
+        <img src="https://img.shields.io/badge/VIEW_GOOGLE_SCHOLAR_PROFILE-091226?style=for-the-badge&logo=googlescholar&logoColor=38BDF8" alt="View Google Scholar Profile" />
+      </a>
+      <br/><br/>
+    </td>
+  </tr>
+</table>
 
 <!-- SECTION 02: ACTIVE DEPLOYMENTS & LEADERSHIP -->
 <h3><code>[ 02 // ACTIVE_DEPLOYMENTS &amp; LEADERSHIP ]</code></h3>
