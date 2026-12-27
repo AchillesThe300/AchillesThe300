@@ -4,8 +4,8 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=2600&pause=850&color=38BDF8&center=true&vCenter=true&width=760&height=34&lines=SYSTEM_ONLINE+%2F%2F+DAVID+%22TOAN%22+JUNI;HARVARD_EXTENSION_STUDIES+%2F%2F+ALB_HONORS_ROLL;NVIDIA_6G_DEVELOPER_PROGRAM+%2F%2F+AI_%26_CLOUD;FOUNDER+%2F%2F+GOOGLE_DEVELOPER_GROUPS_HARVARD" alt="David &quot;Toan&quot; Juni: Harvard Extension Studies, NVIDIA 6G Developer Program, Founder of Google Developer Groups Harvard" />
 
-<a href="./2027%20Updated%20Resume.pdf"><img src="./assets/b-resume.svg" alt="View resume" height="44" /></a>
-<a href="./2027%20Resume%20Google%20Style.pdf"><img src="./assets/b-resume-google.svg" alt="Google-style resume" height="44" /></a>
+<a href="./2027%20Updated%20Resume.pdf"><img src="./assets/b-resume.svg" alt="NVIDIA resume" height="44" /></a>
+<a href="./2027%20Resume%20Google%20Style.pdf"><img src="./assets/b-resume-google.svg" alt="Google resume" height="44" /></a>
 
 <a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/b-linkedin.svg" alt="LinkedIn" height="44" /></a>
 <a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="./assets/b-scholar.svg" alt="Google Scholar" height="44" /></a>
@@ -454,7 +454,7 @@ https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 </tr>
 </table>
 
-**Want to work together?** &nbsp; [Email me](mailto:David.Juni.Works@Outlook.com) &nbsp;•&nbsp; [Connect on LinkedIn](https://www.linkedin.com/in/davidjuni) &nbsp;•&nbsp; [View my resume](./2027%20Updated%20Resume.pdf) ([Google version](./2027%20Resume%20Google%20Style.pdf))
+**Want to work together?** &nbsp; [Email me](mailto:David.Juni.Works@Outlook.com) &nbsp;•&nbsp; [Connect on LinkedIn](https://www.linkedin.com/in/davidjuni) &nbsp;•&nbsp; [NVIDIA resume](./2027%20Updated%20Resume.pdf) &nbsp;•&nbsp; [Google resume](./2027%20Resume%20Google%20Style.pdf)
 
 <img src="./assets/footer.svg" alt="End of transmission" width="100%" />
 
