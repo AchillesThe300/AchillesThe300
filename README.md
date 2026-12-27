@@ -204,7 +204,7 @@ https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 
 Statistics, regression analysis, predictive modeling, and machine learning.
 
-**[Verify on Coursera ↗](https://coursera.org/verify/professional-cert/2YSZ15JANGJJ)**
+**[View certificate ↗](./certificates/google-advanced-data-analytics.pdf)** &nbsp;•&nbsp; **[Verify on Coursera ↗](https://coursera.org/verify/professional-cert/2YSZ15JANGJJ)**
 
 </td>
 <td align="center" valign="top" width="50%">
@@ -217,7 +217,7 @@ Statistics, regression analysis, predictive modeling, and machine learning.
 
 Spreadsheets, SQL, Tableau, and Python for preparing, analyzing, and sharing data.
 
-**[Verify on Coursera ↗](https://coursera.org/verify/professional-cert/CZQ62X3Y6R1W)**
+**[View certificate ↗](./certificates/google-data-analytics.pdf)** &nbsp;•&nbsp; **[Verify on Coursera ↗](https://coursera.org/verify/professional-cert/CZQ62X3Y6R1W)**
 
 </td>
 </tr>
@@ -232,7 +232,7 @@ Spreadsheets, SQL, Tableau, and Python for preparing, analyzing, and sharing dat
 
 Python, Linux, SQL, SIEM tools, and intrusion detection systems.
 
-**[Verify on Coursera ↗](https://coursera.org/verify/professional-cert/CL7K9UDR2KYM)**
+**[View certificate ↗](./certificates/google-cybersecurity.pdf)** &nbsp;•&nbsp; **[Verify on Coursera ↗](https://coursera.org/verify/professional-cert/CL7K9UDR2KYM)**
 
 </td>
 <td align="center" valign="top" width="50%">
@@ -245,7 +245,7 @@ Python, Linux, SQL, SIEM tools, and intrusion detection systems.
 
 Networking, operating systems, system administration, and IT security.
 
-**[Verify on Coursera ↗](https://coursera.org/verify/professional-cert/UW8LXQNR2V50)**
+**[View certificate ↗](./certificates/google-it-support.pdf)** &nbsp;•&nbsp; **[Verify on Coursera ↗](https://coursera.org/verify/professional-cert/UW8LXQNR2V50)**
 
 </td>
 </tr>
@@ -260,6 +260,8 @@ Networking, operating systems, system administration, and IT security.
 
 Completed the knowledge and hands-on skills evaluations for CPR and AED.
 
+**[View certificate ↗](./certificates/aha-basic-life-support.pdf)**
+
 </td>
 <td align="center" valign="top" width="50%">
 
@@ -270,6 +272,8 @@ Completed the knowledge and hands-on skills evaluations for CPR and AED.
 `AMERICAN RED CROSS • VALID UNTIL MAR 2027`
 
 Completed the online course covering adults, children, and babies.
+
+**[View certificate ↗](./certificates/red-cross-first-aid-cpr-aed.pdf)**
 
 </td>
 </tr>
@@ -284,6 +288,8 @@ Completed the online course covering adults, children, and babies.
 
 National Restaurant Association responsible alcohol service program.
 
+**[View certificate ↗](./certificates/servsafe-alcohol.pdf)**
+
 </td>
 <td align="center" valign="top" width="50%">
 
@@ -294,6 +300,8 @@ National Restaurant Association responsible alcohol service program.
 `VALID UNTIL JAN 2027`
 
 Lexington-Fayette County Health Department food handler course.
+
+**[View certificate ↗](./certificates/food-service-employee.pdf)**
 
 </td>
 </tr>
@@ -372,6 +380,70 @@ Student training on university policies and resources.
 Completed the student well-being training module.
 
 **[View certificate ↗](./certificates/harvard-mental-well-being.pdf)**
+
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+
+<a href="./certificates/google-advanced-data-analytics.pdf"><img src="./assets/g-google-advanced-data-analytics.jpg" alt="Google Advanced Data Analytics certificate" width="100%" /></a>
+
+**Google Advanced Data Analytics**
+
+</td>
+<td align="center" valign="top" width="50%">
+
+<a href="./certificates/google-data-analytics.pdf"><img src="./assets/g-google-data-analytics.jpg" alt="Google Data Analytics certificate" width="100%" /></a>
+
+**Google Data Analytics**
+
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+
+<a href="./certificates/google-cybersecurity.pdf"><img src="./assets/g-google-cybersecurity.jpg" alt="Google Cybersecurity certificate" width="100%" /></a>
+
+**Google Cybersecurity**
+
+</td>
+<td align="center" valign="top" width="50%">
+
+<a href="./certificates/google-it-support.pdf"><img src="./assets/g-google-it-support.jpg" alt="Google IT Support certificate" width="100%" /></a>
+
+**Google IT Support**
+
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+
+<a href="./certificates/aha-basic-life-support.pdf"><img src="./assets/g-aha-basic-life-support.jpg" alt="Basic Life Support certificate" width="100%" /></a>
+
+**Basic Life Support**
+
+</td>
+<td align="center" valign="top" width="50%">
+
+<a href="./certificates/red-cross-first-aid-cpr-aed.pdf"><img src="./assets/g-red-cross-first-aid-cpr-aed.jpg" alt="First Aid / CPR / AED (Online) certificate" width="100%" /></a>
+
+**First Aid / CPR / AED (Online)**
+
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+
+<a href="./certificates/servsafe-alcohol.pdf"><img src="./assets/g-servsafe-alcohol.jpg" alt="ServSafe Alcohol certificate" width="100%" /></a>
+
+**ServSafe Alcohol**
+
+</td>
+<td align="center" valign="top" width="50%">
+
+<a href="./certificates/food-service-employee.pdf"><img src="./assets/g-food-service-employee.jpg" alt="Food Service Employee certificate" width="100%" /></a>
+
+**Food Service Employee**
 
 </td>
 </tr>
