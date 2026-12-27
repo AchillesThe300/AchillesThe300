@@ -147,7 +147,7 @@ Alert the correct **code teams** to respond to emergencies.
 
 **Founder, Google Developer Groups on Campus**<br/>
 Harvard University<br/>
-<code>Aug 2026 – Present</code>
+<code>Contract, Aug 2026 – May 2027</code>
 
 Founded a **campus developer community** where students learn by building with real tools.
 
