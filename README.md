@@ -11,7 +11,15 @@
 <a href="https://orcid.org/0009-0002-7580-9704"><img src="./assets/spotify/b-orcid.svg" alt="ORCID" height="44" /></a>
 <a href="mailto:David.Juni.Works@Outlook.com"><img src="./assets/spotify/b-email.svg" alt="Email" height="44" /></a>
 
-**[About](#about)** &nbsp;•&nbsp; **[Projects](#projects)** &nbsp;•&nbsp; **[Experience](#experience)** &nbsp;•&nbsp; **[Leadership](#leadership)** &nbsp;•&nbsp; **[Skills](#skills)** &nbsp;•&nbsp; **[Education](#education)** &nbsp;•&nbsp; **[Certificates](#certificates)** &nbsp;•&nbsp; **[Music](#music)** &nbsp;•&nbsp; **[Events](#events)**
+<a href="#about"><img src="./assets/spotify/n-about.svg" alt="About" height="32" /></a>
+<a href="#projects"><img src="./assets/spotify/n-projects.svg" alt="Projects" height="32" /></a>
+<a href="#experience"><img src="./assets/spotify/n-experience.svg" alt="Experience" height="32" /></a>
+<a href="#leadership"><img src="./assets/spotify/n-leadership.svg" alt="Leadership" height="32" /></a>
+<a href="#skills"><img src="./assets/spotify/n-skills.svg" alt="Skills" height="32" /></a>
+<a href="#education"><img src="./assets/spotify/n-education.svg" alt="Education" height="32" /></a>
+<a href="#certificates"><img src="./assets/spotify/n-certificates.svg" alt="Certificates" height="32" /></a>
+<a href="#music"><img src="./assets/spotify/n-music.svg" alt="Music" height="32" /></a>
+<a href="#events"><img src="./assets/spotify/n-events.svg" alt="Events" height="32" /></a>
 
 <!-- ABOUT -->
 
@@ -36,14 +44,11 @@ I build web apps, lead a Google developer community and completed a NASA hackath
 **Golden Wok: Restaurant Website**<br/>
 Lexington, KY &nbsp;•&nbsp; December 2026
 
-</td>
-</tr>
-<tr>
-<td align="left" valign="top" width="840">
+Built a restaurant website in **four languages**: English, Chinese, Spanish and French.
 
-- Built a restaurant website in **four languages**: English, Chinese, Spanish and French.
-- Created **online ordering** with a menu, cart, pickup and delivery checkout, scheduling and live open hours.
-- Added an **AI chat assistant** using JavaScript, Cloudflare Workers and the Anthropic API.
+Created **online ordering** with a menu, cart, pickup and delivery checkout, scheduling and live open hours.
+
+Added an **AI chat assistant** using JavaScript, Cloudflare Workers and the Anthropic API.
 
 </td>
 </tr>
@@ -66,14 +71,11 @@ Lexington, KY &nbsp;•&nbsp; December 2026
 **Wall-Life: Mars Habitat Simulator**<br/>
 NASA Space Apps Challenge &nbsp;•&nbsp; Nov 2026
 
-</td>
-</tr>
-<tr>
-<td align="left" valign="top" width="840">
+Designed and built an **interactive simulator** of life in a Mars habitat that runs in a web browser.
 
-- Designed and built an **interactive simulator** of life in a Mars habitat that runs in a web browser.
-- Combined **18 datasets** from **five space agencies**: NASA, ESA, JAXA, CSA and DLR.
-- Completed the whole project **solo** while competing against multi-person teams.
+Combined **18 datasets** from **five space agencies**: NASA, ESA, JAXA, CSA and DLR.
+
+Completed the whole project **solo** while competing against multi-person teams.
 
 </td>
 </tr>
@@ -96,13 +98,9 @@ NASA Space Apps Challenge &nbsp;•&nbsp; Nov 2026
 **GPU Cloud and AI Agents**<br/>
 NVIDIA 6G Developer Program, Member &nbsp;•&nbsp; Jul 2026 – Present
 
-</td>
-</tr>
-<tr>
-<td align="left" valign="top" width="840">
+Deploy GPU workloads using **NVIDIA NGC containers** on G6 cloud instances with **NVIDIA L4 Tensor Core GPUs**.
 
-- Deploy GPU workloads using **NVIDIA NGC containers** on G6 cloud instances with **NVIDIA L4 Tensor Core GPUs**.
-- Work with **NVIDIA NemoClaw**, an open-source stack that adds privacy and security controls to AI agents.
+Work with **NVIDIA NemoClaw**, an open-source stack that adds privacy and security controls to AI agents.
 
 </td>
 </tr>
@@ -114,15 +112,19 @@ NVIDIA 6G Developer Program, Member &nbsp;•&nbsp; Jul 2026 – Present
 
 <table>
 <tr>
-<td width="170" align="center" valign="top"><img src="./assets/spotify/l-commonspirit.svg" alt="CommonSpirit Health" width="140" /><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td width="670" align="left" valign="top">
+<td align="center" valign="top" colspan="2" width="840">
+
+<img src="./assets/spotify/k-commonspirit.svg" alt="CommonSpirit Health" width="100%" />
 
 **Communication Operator**<br/>
-CommonSpirit Health, Lexington, KY &nbsp;•&nbsp; Aug 2026 – Present
+CommonSpirit Health, Lexington, KY<br/>
+<code>Aug 2026 – Present</code>
 
-- Route **150+ daily calls** through the switchboard with fast, accurate transfers to staff, patients and departments.
-- Monitor security and medical alarms and quickly **activate emergency protocols**.
-- Alert the correct **code teams** to respond to emergencies.
+Route **150+ daily calls** through the switchboard with fast, accurate transfers to staff, patients and departments.
+
+Monitor security and medical alarms and quickly **activate emergency protocols**.
+
+Alert the correct **code teams** to respond to emergencies.
 
 </td>
 </tr>
@@ -134,27 +136,32 @@ CommonSpirit Health, Lexington, KY &nbsp;•&nbsp; Aug 2026 – Present
 
 <table>
 <tr>
-<td width="170" align="center" valign="top"><img src="./assets/spotify/l-google.svg" alt="Google" width="140" /><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td width="670" align="left" valign="top">
+<td align="center" valign="top" width="420">
+
+<img src="./assets/spotify/k-google.svg" alt="Google" width="100%" />
 
 **Founder, Google Developer Groups on Campus**<br/>
-Harvard University &nbsp;•&nbsp; Aug 2026 – Present
+Harvard University<br/>
+<code>Aug 2026 – Present</code>
 
-- Founded a **campus developer community** where students learn by building with real tools.
-- Lead hands-on 90-minute workshops that have introduced **15+ students** to Flutter, Firebase and Google Cloud.
-- Maintain structured project repositories, with **90% of workshop prototypes** deployed live.
+Founded a **campus developer community** where students learn by building with real tools.
+
+Lead hands-on 90-minute workshops that have introduced **15+ students** to Flutter, Firebase and Google Cloud.
+
+Maintain structured project repositories, with **90% of workshop prototypes** deployed live.
 
 </td>
-</tr>
-<tr>
-<td width="170" align="center" valign="top"><img src="./assets/spotify/l-crimson.svg" alt="Harvard Crimson Global Case Competition" width="140" /><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td width="670" align="left" valign="top">
+<td align="center" valign="top" width="420">
+
+<img src="./assets/spotify/k-crimson.svg" alt="Harvard Crimson Global Case Competition" width="100%" />
 
 **Participant and Mentor**<br/>
-Harvard Crimson Global Case Competition &nbsp;•&nbsp; Dec 2026
+Harvard Crimson Global Case Competition<br/>
+<code>Dec 2026</code>
 
-- Coached young adults on **developing their ideas** and strengthening their problem-solving.
-- Recognized for **analytical thinking** and creative problem-solving.
+Coached young adults on **developing their ideas** and strengthening their problem-solving.
+
+Recognized for **analytical thinking** and creative problem-solving.
 
 </td>
 </tr>
@@ -166,24 +173,65 @@ Harvard Crimson Global Case Competition &nbsp;•&nbsp; Dec 2026
 
 <table>
 <tr>
-<td width="170" align="left"><b>Data</b></td>
-<td width="670" align="left"><code>SQL</code> &nbsp;<code>Python</code> &nbsp;<code>Tableau</code> &nbsp;<code>Spreadsheets</code> &nbsp;<code>Statistics</code> &nbsp;<code>Regression analysis</code> &nbsp;<code>Predictive modeling</code></td>
+<td align="center" width="840">
+
+<img src="./assets/spotify/t-data.svg" alt="Data:" height="34" />
+<img src="./assets/spotify/t-sql.svg" alt="SQL" height="34" />
+<img src="./assets/spotify/t-python.svg" alt="Python" height="34" />
+<img src="./assets/spotify/t-tableau.svg" alt="Tableau" height="34" />
+<img src="./assets/spotify/t-spreadsheets.svg" alt="Spreadsheets" height="34" />
+<img src="./assets/spotify/t-statistics.svg" alt="Statistics" height="34" />
+<img src="./assets/spotify/t-regression-analysis.svg" alt="Regression analysis" height="34" />
+<img src="./assets/spotify/t-predictive-modeling.svg" alt="Predictive modeling" height="34" />
+
+</td>
 </tr>
 <tr>
-<td width="170" align="left"><b>AI and cloud</b></td>
-<td width="670" align="left"><code>Google Cloud</code> &nbsp;<code>Firebase</code> &nbsp;<code>Cloudflare Workers</code> &nbsp;<code>NVIDIA NGC</code> &nbsp;<code>NemoClaw</code></td>
+<td align="center" width="840">
+
+<img src="./assets/spotify/t-ai-and-cloud.svg" alt="AI and cloud:" height="34" />
+<img src="./assets/spotify/t-google-cloud.svg" alt="Google Cloud" height="34" />
+<img src="./assets/spotify/t-firebase.svg" alt="Firebase" height="34" />
+<img src="./assets/spotify/t-cloudflare-workers.svg" alt="Cloudflare Workers" height="34" />
+<img src="./assets/spotify/t-nvidia-ngc.svg" alt="NVIDIA NGC" height="34" />
+<img src="./assets/spotify/t-nemoclaw.svg" alt="NemoClaw" height="34" />
+
+</td>
 </tr>
 <tr>
-<td width="170" align="left"><b>Web and app</b></td>
-<td width="670" align="left"><code>JavaScript</code> &nbsp;<code>HTML</code> &nbsp;<code>CSS</code> &nbsp;<code>Flutter</code> &nbsp;<code>Git</code></td>
+<td align="center" width="840">
+
+<img src="./assets/spotify/t-web-and-app.svg" alt="Web and app:" height="34" />
+<img src="./assets/spotify/t-javascript.svg" alt="JavaScript" height="34" />
+<img src="./assets/spotify/t-html.svg" alt="HTML" height="34" />
+<img src="./assets/spotify/t-css.svg" alt="CSS" height="34" />
+<img src="./assets/spotify/t-flutter.svg" alt="Flutter" height="34" />
+<img src="./assets/spotify/t-git.svg" alt="Git" height="34" />
+
+</td>
 </tr>
 <tr>
-<td width="170" align="left"><b>IT and security</b></td>
-<td width="670" align="left"><code>Linux</code> &nbsp;<code>Networking</code> &nbsp;<code>System administration</code> &nbsp;<code>SIEM tools</code> &nbsp;<code>Intrusion detection</code></td>
+<td align="center" width="840">
+
+<img src="./assets/spotify/t-it-and-security.svg" alt="IT and security:" height="34" />
+<img src="./assets/spotify/t-linux.svg" alt="Linux" height="34" />
+<img src="./assets/spotify/t-networking.svg" alt="Networking" height="34" />
+<img src="./assets/spotify/t-system-administration.svg" alt="System administration" height="34" />
+<img src="./assets/spotify/t-siem-tools.svg" alt="SIEM tools" height="34" />
+<img src="./assets/spotify/t-intrusion-detection.svg" alt="Intrusion detection" height="34" />
+
+</td>
 </tr>
 <tr>
-<td width="170" align="left"><b>Operations</b></td>
-<td width="670" align="left"><code>Hospital switchboard</code> &nbsp;<code>Emergency code response</code> &nbsp;<code>Workshop delivery</code> &nbsp;<code>Mentoring</code></td>
+<td align="center" width="840">
+
+<img src="./assets/spotify/t-operations.svg" alt="Operations:" height="34" />
+<img src="./assets/spotify/t-hospital-switchboard.svg" alt="Hospital switchboard" height="34" />
+<img src="./assets/spotify/t-emergency-code-response.svg" alt="Emergency code response" height="34" />
+<img src="./assets/spotify/t-workshop-delivery.svg" alt="Workshop delivery" height="34" />
+<img src="./assets/spotify/t-mentoring.svg" alt="Mentoring" height="34" />
+
+</td>
 </tr>
 </table>
 
@@ -193,33 +241,37 @@ Harvard Crimson Global Case Competition &nbsp;•&nbsp; Dec 2026
 
 <table>
 <tr>
-<td width="170" align="center" valign="top"><img src="./assets/spotify/l-hes.svg" alt="Harvard Extension School" width="140" /><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td width="670" align="left" valign="top">
+<td align="center" valign="top" width="420">
+
+<img src="./assets/spotify/k-hes.svg" alt="Harvard Extension School" width="100%" />
 
 **Bachelor of Liberal Arts**<br/>
-Harvard University Extension School &nbsp;•&nbsp; Jan 2026 – May 2030 (expected)
+Harvard University Extension School<br/>
+<code>Jan 2026 – May 2030 (expected)</code>
 
 Field of study: Business Administration. Honor roll.
 
 </td>
-</tr>
-<tr>
-<td width="170" align="center" valign="top"><img src="./assets/spotify/l-uagc.svg" alt="The University of Arizona Global Campus" width="140" /><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td width="670" align="left" valign="top">
+<td align="center" valign="top" width="420">
+
+<img src="./assets/spotify/k-uagc.svg" alt="The University of Arizona Global Campus" width="100%" />
 
 **Associate in Business Administration**<br/>
-University of Arizona Global Campus &nbsp;•&nbsp; Jan 2027 – May 2028 (expected)
+University of Arizona Global Campus<br/>
+<code>Jan 2027 – May 2028 (expected)</code>
 
 Program begins January 2027.
 
 </td>
 </tr>
 <tr>
-<td width="170" align="center" valign="top"><img src="./assets/spotify/c-medal.svg" alt="Honors medal" width="140" /><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td width="670" align="left" valign="top">
+<td align="center" valign="top" colspan="2" width="840">
+
+<img src="./assets/spotify/k-diploma.svg" alt="Honors medal" width="100%" />
 
 **Honors Diploma, Summa Cum Laude**<br/>
-North Hardin High School, Radcliff, KY &nbsp;•&nbsp; Apr 2019
+North Hardin High School, Radcliff, KY<br/>
+<code>Apr 2019</code>
 
 Graduated with highest honors.
 
@@ -237,7 +289,7 @@ Graduated with highest honors.
 <tr>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/c-advanced.svg" alt="" width="200" />
+<img src="./assets/spotify/k-advanced.svg" alt="" width="100%" />
 
 **Advanced Data Analytics**<br/>
 <sub>Google, Jun 2026</sub>
@@ -249,7 +301,7 @@ Statistics, regression, predictive modeling and machine learning.
 </td>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/c-data.svg" alt="" width="200" />
+<img src="./assets/spotify/k-data.svg" alt="" width="100%" />
 
 **Data Analytics**<br/>
 <sub>Google, Jun 2026</sub>
@@ -263,7 +315,7 @@ Spreadsheets, SQL, Tableau and Python, with a case study.
 <tr>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/c-cyber.svg" alt="" width="200" />
+<img src="./assets/spotify/k-cyber.svg" alt="" width="100%" />
 
 **Cybersecurity**<br/>
 <sub>Google, Jun 2026</sub>
@@ -275,7 +327,7 @@ Python, Linux, SQL, SIEM tools and intrusion detection.
 </td>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/c-it.svg" alt="" width="200" />
+<img src="./assets/spotify/k-it.svg" alt="" width="100%" />
 
 **IT Support**<br/>
 <sub>Google, Jun 2026</sub>
@@ -292,44 +344,48 @@ Networking, operating systems and system administration.
 
 <table>
 <tr>
-<td width="170" align="center" valign="top"><img src="./assets/spotify/l-aha.svg" alt="American Heart Association" width="140" /><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td width="670" align="left" valign="top">
+<td align="center" valign="top" width="420">
+
+<img src="./assets/spotify/k-aha.svg" alt="American Heart Association" width="100%" />
 
 **<a href="./certificates/aha-basic-life-support.pdf">Basic Life Support (BLS) Provider</a>**<br/>
-American Heart Association &nbsp;•&nbsp; Renew by Jun 2027
+American Heart Association<br/>
+<code>Renew by Jun 2027</code>
 
 Completed the knowledge and hands-on skills evaluations for CPR and AED.
 
 </td>
-</tr>
-<tr>
-<td width="170" align="center" valign="top"><img src="./assets/spotify/l-redcross.svg" alt="American Red Cross" width="140" /><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td width="670" align="left" valign="top">
+<td align="center" valign="top" width="420">
+
+<img src="./assets/spotify/k-redcross.svg" alt="American Red Cross" width="100%" />
 
 **<a href="./certificates/red-cross-first-aid-cpr-aed.pdf">First Aid / CPR / AED (Online)</a>**<br/>
-American Red Cross &nbsp;•&nbsp; Valid until Mar 2027
+American Red Cross<br/>
+<code>Valid until Mar 2027</code>
 
 Completed the online course covering adults, children and babies.
 
 </td>
 </tr>
 <tr>
-<td width="170" align="center" valign="top"><img src="./assets/spotify/l-zerol.svg" alt="Zero-L" width="140" /><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td width="670" align="left" valign="top">
+<td align="center" valign="top" width="420">
+
+<img src="./assets/spotify/k-zerol.svg" alt="Zero-L" width="100%" />
 
 **<a href="./certificates/harvard-law-zero-l.pdf">Zero-L</a>**<br/>
-Harvard Law School Online &nbsp;•&nbsp; Jul 2025
+Harvard Law School Online<br/>
+<code>Jul 2025</code>
 
 Online introduction to the foundations of U.S. law.
 
 </td>
-</tr>
-<tr>
-<td width="170" align="center" valign="top"><img src="./assets/spotify/l-harvard.svg" alt="Harvard University" width="140" /><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td width="670" align="left" valign="top">
+<td align="center" valign="top" width="420">
+
+<img src="./assets/spotify/k-harvard.svg" alt="Harvard University" width="100%" />
 
 **<a href="./certificates/harvard-title-ix-training.pdf">Non-Discrimination and Title IX</a>**<br/>
-Harvard University &nbsp;•&nbsp; Dec 2025
+Harvard University<br/>
+<code>Dec 2025</code>
 
 Completed student training on university policies and resources.
 
@@ -343,44 +399,48 @@ Completed student training on university policies and resources.
 
 <table>
 <tr>
-<td width="170" align="center" valign="top"><img src="./assets/spotify/l-crimson.svg" alt="Harvard Crimson Global Case Competition" width="140" /><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td width="670" align="left" valign="top">
+<td align="center" valign="top" width="420">
+
+<img src="./assets/spotify/k-crimson.svg" alt="Harvard Crimson Global Case Competition" width="100%" />
 
 **<a href="./certificates/harvard-crimson-case-competition-2026.pdf">Global Case Competition 2026</a>**<br/>
-The Harvard Crimson &nbsp;•&nbsp; 2026
+The Harvard Crimson<br/>
+<code>2026</code>
 
 Recognized for participation, analytical thinking and creative problem-solving.
 
 </td>
-</tr>
-<tr>
-<td width="170" align="center" valign="top"><img src="./assets/spotify/c-calm.svg" alt="Well-being" width="140" /><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td width="670" align="left" valign="top">
+<td align="center" valign="top" width="420">
+
+<img src="./assets/spotify/k-calm.svg" alt="Well-being" width="100%" />
 
 **<a href="./certificates/harvard-mental-well-being.pdf">Mental Well-Being Module</a>**<br/>
-Harvard University (DCE) &nbsp;•&nbsp; Dec 2025
+Harvard University (DCE)<br/>
+<code>Dec 2025</code>
 
 Completed the student well-being training module.
 
 </td>
 </tr>
 <tr>
-<td width="170" align="center" valign="top"><img src="./assets/spotify/c-glass.svg" alt="Alcohol service" width="140" /><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td width="670" align="left" valign="top">
+<td align="center" valign="top" width="420">
+
+<img src="./assets/spotify/k-glass.svg" alt="Alcohol service" width="100%" />
 
 **<a href="./certificates/servsafe-alcohol.pdf">ServSafe Alcohol</a>**<br/>
-National Restaurant Association &nbsp;•&nbsp; Valid until Jan 2027
+National Restaurant Association<br/>
+<code>Valid until Jan 2027</code>
 
 Responsible alcohol service program.
 
 </td>
-</tr>
-<tr>
-<td width="170" align="center" valign="top"><img src="./assets/spotify/c-food.svg" alt="Food service" width="140" /><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td width="670" align="left" valign="top">
+<td align="center" valign="top" width="420">
+
+<img src="./assets/spotify/k-food.svg" alt="Food service" width="100%" />
 
 **<a href="./certificates/food-service-employee.pdf">Certified Food Service Employee</a>**<br/>
-Lexington-Fayette County Health Department &nbsp;•&nbsp; Valid until Jan 2027
+Lexington-Fayette County Health Department<br/>
+<code>Valid until Jan 2027</code>
 
 Food handler course.
 
@@ -550,11 +610,13 @@ Played the **saxophone** in the parade at Walt Disney World in Florida.
 
 <table>
 <tr>
-<td width="170" align="center" valign="top"><img src="./assets/spotify/l-kmea.svg" alt="Kentucky Music Educators Association" width="140" /><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td width="670" align="left" valign="top">
+<td align="center" valign="top" colspan="2" width="840">
+
+<img src="./assets/spotify/k-kmea.svg" alt="Kentucky Music Educators Association" width="100%" />
 
 **All Distinguished Ratings**<br/>
-KMEA District Concert Assessment &nbsp;•&nbsp; Kentucky
+KMEA District Concert Assessment<br/>
+<code>Kentucky</code>
 
 Earned the highest marks from state adjudicators on **saxophone, clarinet and drumline**.
 
@@ -568,26 +630,30 @@ Earned the highest marks from state adjudicators on **saxophone, clarinet and dr
 
 <table>
 <tr>
-<td width="170" align="center" valign="top"><img src="./assets/spotify/l-aba.svg" alt="American Bar Association" width="140" /><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td width="670" align="left" valign="top">
+<td align="center" valign="top" width="420">
+
+<img src="./assets/spotify/k-aba.svg" alt="American Bar Association" width="100%" />
 
 **Business Law Section Member**<br/>
-American Bar Association &nbsp;•&nbsp; Aug 2022 – Present
+American Bar Association<br/>
+<code>Aug 2022 – Present</code>
 
-- Build knowledge of **corporate and commercial law** to support sound business decisions.
-- Belong to a national network of business law professionals.
+Build knowledge of **corporate and commercial law** to support sound business decisions.
+
+Belong to a national network of business law professionals.
 
 </td>
-</tr>
-<tr>
-<td width="170" align="center" valign="top"><img src="./assets/spotify/l-imts.svg" alt="IMTS" width="140" /><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td width="670" align="left" valign="top">
+<td align="center" valign="top" width="420">
+
+<img src="./assets/spotify/k-imts.svg" alt="IMTS" width="100%" />
 
 **IMTS Smartforce Student Summit**<br/>
-International Manufacturing Technology Show &nbsp;•&nbsp; Chicago
+International Manufacturing Technology Show<br/>
+<code>Chicago</code>
 
-- Gained hands-on exposure to **advanced manufacturing** and industrial simulation technology.
-- Explored how **automation and digital tools** are shaping modern production and operations.
+Gained hands-on exposure to **advanced manufacturing** and industrial simulation technology.
+
+Explored how **automation and digital tools** are shaping modern production and operations.
 
 </td>
 </tr>
