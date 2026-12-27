@@ -4,10 +4,10 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=2600&pause=850&color=38BDF8&center=true&vCenter=true&width=760&height=34&lines=SYSTEM_ONLINE+%2F%2F+DAVID+%22TOAN%22+JUNI;HARVARD_EXTENSION_STUDIES+%2F%2F+ALB_HONORS_ROLL;NVIDIA_6G_DEVELOPER_PROGRAM+%2F%2F+AI_%26_CLOUD;FOUNDER+%2F%2F+GOOGLE_DEVELOPER_GROUPS_HARVARD" alt="David &quot;Toan&quot; Juni: Harvard Extension Studies, NVIDIA 6G Developer Program, Founder of Google Developer Groups Harvard" />
 
-<a href="https://www.linkedin.com/in/davidjuni"><img src="https://img.shields.io/badge/LINKEDIN-0F172A?style=for-the-badge&logo=linkedin&logoColor=38BDF8" alt="LinkedIn" /></a>
+<a href="https://www.linkedin.com/in/davidjuni"><img src="https://img.shields.io/badge/LINKEDIN-0F172A?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzM4QkRGOCI%2BPHBhdGggZD0iTTIgOGg0djE0SDJ6TTQgMmEyLjMgMi4zIDAgMTEwIDQuNjAwIDIuMyAyLjMgMCAwMTAtNC42MDB6TTkgOGg0djJjMS0xLjYwMCAyLjUwMC0yLjMwMCA0LjMwMC0yLjMwMEMyMSA3LjcwMCAyMiAxMCAyMiAxMy41MDBWMjJoLTR2LTcuNTAwYzAtMi0uNS0zLjMwMC0yLjIwMC0zLjMwMFMxMyAxMi41MDAgMTMgMTQuNTAwVjIySDl6Ii8%2BPC9zdmc%2B" alt="LinkedIn" /></a>
 <a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="https://img.shields.io/badge/GOOGLE_SCHOLAR-0F172A?style=for-the-badge&logo=googlescholar&logoColor=38BDF8" alt="Google Scholar" /></a>
 <a href="https://orcid.org/0009-0002-7580-9704"><img src="https://img.shields.io/badge/ORCID_ID-0F172A?style=for-the-badge&logo=orcid&logoColor=A6CE39" alt="ORCID" /></a>
-<a href="mailto:David.Juni.Works@Outlook.com"><img src="https://img.shields.io/badge/COMM_LINK-0F172A?style=for-the-badge&logo=microsoftoutlook&logoColor=818CF8" alt="Email" /></a>
+<a href="mailto:David.Juni.Works@Outlook.com"><img src="https://img.shields.io/badge/COMM_LINK-0F172A?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzgxOENGOCI%2BPHBhdGggZD0iTTIgNGgyMHYybC0xMCA3TDIgNnpNMiA4LjUwMGwxMCA3IDEwLTdWMjBIMnoiLz48L3N2Zz4%3D" alt="Email" /></a>
 
 <!-- 01: PROFILE -->
 
@@ -114,7 +114,7 @@ Public academic profile tracking published papers, research impact, and citation
 <img src="https://img.shields.io/badge/FLUTTER-0F172A?style=for-the-badge&logo=flutter&logoColor=38BDF8" alt="Flutter" />
 <br/>
 <img src="https://img.shields.io/badge/HTML5-0F172A?style=for-the-badge&logo=html5&logoColor=E34F26" alt="HTML5" />
-<img src="https://img.shields.io/badge/CSS3-0F172A?style=for-the-badge&logo=css3&logoColor=38BDF8" alt="CSS3" />
+<img src="https://img.shields.io/badge/CSS3-0F172A?style=for-the-badge&logo=css&logoColor=38BDF8" alt="CSS3" />
 <img src="https://img.shields.io/badge/JAVASCRIPT-0F172A?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
 <img src="https://img.shields.io/badge/GIT-0F172A?style=for-the-badge&logo=git&logoColor=F05032" alt="Git" />
 
