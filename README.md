@@ -4,14 +4,14 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=2600&pause=850&color=38BDF8&center=true&vCenter=true&width=760&height=34&lines=SYSTEM_ONLINE+%2F%2F+DAVID+%22TOAN%22+JUNI;HARVARD_EXTENSION_STUDIES+%2F%2F+ALB_HONORS_ROLL;NVIDIA_6G_DEVELOPER_PROGRAM+%2F%2F+AI_%26_CLOUD;FOUNDER+%2F%2F+GOOGLE_DEVELOPER_GROUPS_HARVARD" alt="David &quot;Toan&quot; Juni: Harvard Extension Studies, NVIDIA 6G Developer Program, Founder of Google Developer Groups Harvard" />
 
-<a href="https://www.linkedin.com/in/davidjuni"><img src="https://img.shields.io/badge/LINKEDIN-0F172A?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzM4QkRGOCI%2BPHBhdGggZD0iTTIgOGg0djE0SDJ6TTQgMmEyLjMgMi4zIDAgMTEwIDQuNjAwIDIuMyAyLjMgMCAwMTAtNC42MDB6TTkgOGg0djJjMS0xLjYwMCAyLjUwMC0yLjMwMCA0LjMwMC0yLjMwMEMyMSA3LjcwMCAyMiAxMCAyMiAxMy41MDBWMjJoLTR2LTcuNTAwYzAtMi0uNS0zLjMwMC0yLjIwMC0zLjMwMFMxMyAxMi41MDAgMTMgMTQuNTAwVjIySDl6Ii8%2BPC9zdmc%2B" alt="LinkedIn" /></a>
-<a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="https://img.shields.io/badge/GOOGLE_SCHOLAR-0F172A?style=for-the-badge&logo=googlescholar&logoColor=38BDF8" alt="Google Scholar" /></a>
-<a href="https://orcid.org/0009-0002-7580-9704"><img src="https://img.shields.io/badge/ORCID_ID-0F172A?style=for-the-badge&logo=orcid&logoColor=A6CE39" alt="ORCID" /></a>
-<a href="mailto:David.Juni.Works@Outlook.com"><img src="https://img.shields.io/badge/COMM_LINK-0F172A?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzgxOENGOCI%2BPHBhdGggZD0iTTIgNGgyMHYybC0xMCA3TDIgNnpNMiA4LjUwMGwxMCA3IDEwLTdWMjBIMnoiLz48L3N2Zz4%3D" alt="Email" /></a>
+<a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/b-linkedin.svg" alt="LinkedIn" height="44" /></a>
+<a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="./assets/b-scholar.svg" alt="Google Scholar" height="44" /></a>
+<a href="https://orcid.org/0009-0002-7580-9704"><img src="./assets/b-orcid.svg" alt="ORCID" height="44" /></a>
+<a href="mailto:David.Juni.Works@Outlook.com"><img src="./assets/b-email.svg" alt="Email" height="44" /></a>
 
 <!-- 01: PROFILE -->
 
-### <code>[ 01 // OPERATOR_PROFILE ]</code>
+<h3><img src="./assets/h-profile.svg" alt="Operator Profile" width="100%" /></h3>
 
 <table>
 <tr>
@@ -27,13 +27,17 @@ Bridging **5+ years of analytical operations** with GPU-accelerated cloud infras
 </tr>
 </table>
 
+<img src="./assets/stats.svg" alt="5+ years in operations, 18 Mars simulator datasets, 50+ builders trained, 90% live prototype deployment rate" width="100%" />
+
 <!-- 02: FEATURED PROJECT -->
 
-### <code>[ 02 // FEATURED_SYSTEM ]</code>
+<h3><img src="./assets/h-featured.svg" alt="Featured System" width="100%" /></h3>
 
 <table>
 <tr>
 <td align="center" valign="top" width="840">
+
+<a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="./assets/wall-life.svg" alt="Wall-Life: Mars habitat life simulator, built with data from NASA, ESA, JAXA, CSA and DLR" width="100%" /></a>
 
 #### 🪐 Wall-Life: Mars Habitat Simulator
 
@@ -41,8 +45,8 @@ Bridging **5+ years of analytical operations** with GPU-accelerated cloud infras
 
 An interactive, browser-based Mars habitat life simulator integrating **18 datasets** from NASA, ESA, JAXA, CSA, and DLR. Engineered solo against multi-person teams.
 
-<a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="https://img.shields.io/badge/LAUNCH_SIMULATOR-091226?style=for-the-badge&logo=googlechrome&logoColor=38BDF8" alt="Launch Wall-Life" /></a>
-<a href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project"><img src="https://img.shields.io/badge/MISSION_BRIEF-091226?style=for-the-badge&logo=nasa&logoColor=2DD4BF" alt="Wall-Life NASA Space Apps submission" /></a>
+<a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="./assets/b-launch.svg" alt="Launch the Wall-Life simulator" height="44" /></a>
+<a href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project"><img src="./assets/b-brief.svg" alt="Wall-Life NASA Space Apps submission" height="44" /></a>
 
 </td>
 </tr>
@@ -50,11 +54,13 @@ An interactive, browser-based Mars habitat life simulator integrating **18 datas
 
 <!-- 03: LEADERSHIP -->
 
-### <code>[ 03 // ACTIVE_DEPLOYMENTS &amp; LEADERSHIP ]</code>
+<h3><img src="./assets/h-leadership.svg" alt="Active Deployments and Leadership" width="100%" /></h3>
 
 <table>
 <tr>
 <td align="center" valign="top" width="50%">
+
+<img src="./assets/a-nvidia.svg" alt="" width="100%" />
 
 #### ⚡ NVIDIA 6G Developer Program
 
@@ -64,6 +70,8 @@ Deploy and orchestrate GPU-accelerated workloads utilizing **NVIDIA NGC** contai
 
 </td>
 <td align="center" valign="top" width="50%">
+
+<img src="./assets/a-gdg.svg" alt="" width="100%" />
 
 #### 🌐 Google Developer Groups (GDG)
 
@@ -75,6 +83,8 @@ Lead 90-minute technical labs training 50+ builders in **Flutter, Firebase, and 
 </tr>
 <tr>
 <td align="center" valign="top" colspan="2">
+
+<img src="./assets/a-case.svg" alt="" width="100%" />
 
 #### 🎯 Harvard Crimson Global Case Comp
 
@@ -88,7 +98,7 @@ Guided emerging innovators in structured analytical framing, strategic modeling,
 
 <!-- 04: RESEARCH -->
 
-### <code>[ 04 // RESEARCH_INDEX ]</code>
+<h3><img src="./assets/h-research.svg" alt="Research Index" width="100%" /></h3>
 
 <table>
 <tr>
@@ -98,7 +108,7 @@ Guided emerging innovators in structured analytical framing, strategic modeling,
 
 Public academic profile tracking published papers, research impact, and citation metrics across artificial intelligence, cloud systems, and business law.
 
-<a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="https://img.shields.io/badge/VIEW_GOOGLE_SCHOLAR_PROFILE-091226?style=for-the-badge&logo=googlescholar&logoColor=38BDF8" alt="View Google Scholar profile" /></a>
+<a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="./assets/b-scholar-profile.svg" alt="View Google Scholar profile" height="44" /></a>
 
 </td>
 </tr>
@@ -106,21 +116,13 @@ Public academic profile tracking published papers, research impact, and citation
 
 <!-- 05: TECH -->
 
-### <code>[ 05 // TECH_ARSENAL &amp; CLOUD_INFRASTRUCTURE ]</code>
+<h3><img src="./assets/h-tech.svg" alt="Tech Arsenal and Cloud Infrastructure" width="100%" /></h3>
 
-<img src="https://img.shields.io/badge/NVIDIA_NGC-0F172A?style=for-the-badge&logo=nvidia&logoColor=76B900" alt="NVIDIA NGC" />
-<img src="https://img.shields.io/badge/GOOGLE_CLOUD-0F172A?style=for-the-badge&logo=googlecloud&logoColor=4285F4" alt="Google Cloud" />
-<img src="https://img.shields.io/badge/FIREBASE-0F172A?style=for-the-badge&logo=firebase&logoColor=FFCA28" alt="Firebase" />
-<img src="https://img.shields.io/badge/FLUTTER-0F172A?style=for-the-badge&logo=flutter&logoColor=38BDF8" alt="Flutter" />
-<br/>
-<img src="https://img.shields.io/badge/HTML5-0F172A?style=for-the-badge&logo=html5&logoColor=E34F26" alt="HTML5" />
-<img src="https://img.shields.io/badge/CSS3-0F172A?style=for-the-badge&logo=css&logoColor=38BDF8" alt="CSS3" />
-<img src="https://img.shields.io/badge/JAVASCRIPT-0F172A?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
-<img src="https://img.shields.io/badge/GIT-0F172A?style=for-the-badge&logo=git&logoColor=F05032" alt="Git" />
+<img src="./assets/tech.svg" alt="NVIDIA NGC, Google Cloud, Firebase, Flutter, HTML5, CSS3, JavaScript, Git" width="100%" />
 
 <!-- 06: FIELD LOGS (each video URL needs a blank line above and below to show as a player) -->
 
-### <code>[ 06 // FIELD_LOGS &amp; TECH_SUMMITS ]</code>
+<h3><img src="./assets/h-logs.svg" alt="Field Logs and Tech Summits" width="100%" /></h3>
 
 <table>
 <tr>
@@ -167,11 +169,13 @@ https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 
 <!-- 07: CREDENTIALS -->
 
-### <code>[ 07 // VERIFIED_CREDENTIALS &amp; HONORS ]</code>
+<h3><img src="./assets/h-credentials.svg" alt="Verified Credentials and Honors" width="100%" /></h3>
 
 <table>
 <tr>
 <td align="center" valign="top" width="50%">
+
+<img src="./assets/a-certs.svg" alt="" width="100%" />
 
 #### 📜 Google Career Certificates (2026)
 
@@ -183,6 +187,8 @@ https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 
 </td>
 <td align="center" valign="top" width="50%">
+
+<img src="./assets/a-academic.svg" alt="" width="100%" />
 
 #### 🏛️ Affiliations & Academic Standing
 
@@ -196,6 +202,6 @@ https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 </tr>
 </table>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090D16,50:0F172A,100:1E293B&height=95&section=footer&text=END_OF_TRANSMISSION&fontSize=14&fontColor=38BDF8&fontAlignY=72" width="100%" alt="End of transmission" />
+<img src="./assets/footer.svg" alt="End of transmission" width="100%" />
 
 </div>
