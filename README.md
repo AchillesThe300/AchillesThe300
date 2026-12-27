@@ -1,50 +1,85 @@
 <div align="center">
 
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/banner-phone-fx.svg" /><img src="./assets/spotify/banner-fx.svg" alt="David &quot;Toan&quot; Juni: Business Administration, Data and Cloud" width="100%" /></picture>
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/home/hero-phone.svg" /><img src="./assets/home/hero.svg" alt="David &quot;Toan&quot; Juni. Business Administration, Data and Cloud. 150+ calls routed daily, 15+ workshop students, 18 space datasets, 4 Google certificates" width="100%" /></picture>
 
-<a href="./Juni%2C%20David%20%5BSpotify%5D.pdf"><img src="./assets/spotify/btn-spotify-green.svg" alt="Spotify resume" height="44" /></a>
-<a href="./Juni%2C%20David%20%5BGoogle%5D.pdf"><img src="./assets/spotify/b-google.svg" alt="Google resume" height="44" /></a>
-<a href="./Juni%2C%20David%20%5BNVIDIA%5D.pdf"><img src="./assets/spotify/btn-nvidia-dark.svg" alt="NVIDIA resume" height="44" /></a>
-<a href="./Juni%2C%20David%20%5BMyChart%5D.pdf"><img src="./assets/spotify/btn-hospital-dark.svg" alt="Hospital resume" height="44" /></a>
+<a href="./Juni%2C%20David%20%5BSpotify%5D.pdf"><img src="./assets/home/b-spotify.png" alt="Spotify resume" height="42" /></a>
+<a href="./Juni%2C%20David%20%5BGoogle%5D.pdf"><img src="./assets/home/b-google.png" alt="Google resume" height="42" /></a>
+<a href="./Juni%2C%20David%20%5BNVIDIA%5D.pdf"><img src="./assets/home/b-nvidia.png" alt="NVIDIA resume" height="42" /></a>
+<a href="./Juni%2C%20David%20%5BMyChart%5D.pdf"><img src="./assets/home/b-mychart.png" alt="MyChart resume" height="42" /></a>
+<a href="./Juni%2C%20David%20%5BNASA%5D.pdf"><img src="./assets/home/b-nasa.png" alt="NASA resume" height="42" /></a>
+<a href="./Juni%2C%20David%20%5BSpaceX%5D.pdf"><img src="./assets/home/b-spacex.png" alt="SpaceX resume" height="42" /></a>
 
-<a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/spotify/b-linkedin.svg" alt="LinkedIn" height="44" /></a>
-<a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="./assets/spotify/b-scholar.svg" alt="Google Scholar" height="44" /></a>
-<a href="https://orcid.org/0009-0002-7580-9704"><img src="./assets/spotify/b-orcid.svg" alt="ORCID" height="44" /></a>
-<a href="mailto:David.Juni.Works@Outlook.com"><img src="./assets/spotify/b-email.svg" alt="Email" height="44" /></a>
-
-<a href="#about"><img src="./assets/spotify/n-about.svg" alt="About" height="32" /></a>
-<a href="#projects"><img src="./assets/spotify/n-projects.svg" alt="Projects" height="32" /></a>
-<a href="#experience"><img src="./assets/spotify/n-experience.svg" alt="Experience" height="32" /></a>
-<a href="#leadership"><img src="./assets/spotify/n-leadership.svg" alt="Leadership" height="32" /></a>
-<a href="#skills"><img src="./assets/spotify/n-skills.svg" alt="Skills" height="32" /></a>
-<a href="#education"><img src="./assets/spotify/n-education.svg" alt="Education" height="32" /></a>
-<a href="#certificates"><img src="./assets/spotify/n-certificates.svg" alt="Certificates" height="32" /></a>
-<a href="#music"><img src="./assets/spotify/n-music.svg" alt="Music" height="32" /></a>
-<a href="#events"><img src="./assets/spotify/n-events.svg" alt="Events" height="32" /></a>
-
-<!-- ABOUT -->
-
-<h3 id="about"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-about-phone-fx.svg" /><img src="./assets/spotify/h-about-fx.svg" alt="About Me" width="100%" /></picture></h3>
+<a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/home/b-linkedin.png" alt="LinkedIn" height="42" /></a>
+<a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="./assets/home/b-scholar.png" alt="Google Scholar" height="42" /></a>
+<a href="https://orcid.org/0009-0002-7580-9704"><img src="./assets/home/b-orcid.png" alt="ORCID" height="42" /></a>
+<a href="mailto:David.Juni.Works@Outlook.com"><img src="./assets/home/b-email.png" alt="Email" height="42" /></a>
 
 Business administration student at **Harvard Extension School** who combines **hospital operations**, **data analytics** and **GPU cloud** work.<br/>
 I build web apps, lead a Google developer community and completed a NASA hackathon project solo.<br/>
 <sub>Lexington, Kentucky</sub>
 
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/now-playing-phone.svg" /><img src="./assets/spotify/now-playing.svg" alt="Now playing: Communication Operator at CommonSpirit Health; Founder of Google Developer Groups at Harvard; GPU Cloud and AI Agents in the NVIDIA 6G Developer Program; Bachelor of Liberal Arts at Harvard Extension School" width="100%" /></picture>
+[Resumes](#resumes) &nbsp;•&nbsp; [My 2026](#year) &nbsp;•&nbsp; [Projects](#projects) &nbsp;•&nbsp; [Experience](#experience) &nbsp;•&nbsp; [Skills](#skills) &nbsp;•&nbsp; [Education](#education) &nbsp;•&nbsp; [Certificates](#certificates) &nbsp;•&nbsp; [Music](#music) &nbsp;•&nbsp; [Events](#events)
 
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/wrapped-phone-fx.svg" /><img src="./assets/spotify/wrapped-fx.svg" alt="2026 Wrapped: 150+ calls routed daily, 15+ workshop students, 18 space datasets, 4 Google certificates" width="100%" /></picture>
+<!-- RESUMES -->
 
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/releases-phone.svg" /><img src="./assets/spotify/releases.svg" alt="2026 releases: Jan Harvard Extension, Bachelor of Liberal Arts; Jun 4 Google certificates, Data, security and IT; Jul NVIDIA 6G Program, GPU cloud and AI agents; Aug CommonSpirit Health, Communication Operator; Aug Google Dev Groups, Founder at Harvard; Nov Wall-Life, NASA Space Apps Challenge; Dec Golden Wok, Website and AI assistant; Dec Harvard Crimson, Case competition mentor" width="100%" /></picture>
+<h3 id="resumes"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/home/h-resumes-phone.webp" /><img src="./assets/home/h-resumes.webp" alt="Six Resumes, Six Worlds" width="100%" /></picture></h3>
+
+Same story, six different worlds. Click one to open it.
+
+<table>
+<tr>
+<td align="center" valign="top" width="420">
+
+<a href="./Juni%2C%20David%20%5BSpotify%5D.pdf"><img src="./assets/home/r-spotify.webp" alt="Spotify resume: a concert stage. Main resume" width="100%" /></a>
+
+</td>
+<td align="center" valign="top" width="420">
+
+<a href="./Juni%2C%20David%20%5BGoogle%5D.pdf"><img src="./assets/home/r-google.webp" alt="Google resume: a browser window" width="100%" /></a>
+
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="420">
+
+<a href="./Juni%2C%20David%20%5BNVIDIA%5D.pdf"><img src="./assets/home/r-nvidia.webp" alt="NVIDIA resume: a graphics card" width="100%" /></a>
+
+</td>
+<td align="center" valign="top" width="420">
+
+<a href="./Juni%2C%20David%20%5BMyChart%5D.pdf"><img src="./assets/home/r-mychart.webp" alt="MyChart resume: a hospital building" width="100%" /></a>
+
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="420">
+
+<a href="./Juni%2C%20David%20%5BNASA%5D.pdf"><img src="./assets/home/r-nasa.webp" alt="NASA resume: the Artemis II launch" width="100%" /></a>
+
+</td>
+<td align="center" valign="top" width="420">
+
+<a href="./Juni%2C%20David%20%5BSpaceX%5D.pdf"><img src="./assets/home/r-spacex.webp" alt="SpaceX resume: a Falcon 9 liftoff" width="100%" /></a>
+
+</td>
+</tr>
+</table>
+
+<!-- MY 2026 -->
+
+<h3 id="year"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/home/h-year-phone.webp" /><img src="./assets/home/h-year.webp" alt="My 2026" width="100%" /></picture></h3>
+
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/home/year-phone.webp" /><img src="./assets/home/year.webp" alt="My 2026. Jan: bachelor’s began, Harvard Extension. Jun: 4 certificates, Google. Jul: 6G Developer, NVIDIA program. Aug: hospital operator, CommonSpirit Health. Aug: founder, Google Developer Groups. Nov: Wall-Life, NASA Space Apps. Dec: Golden Wok, restaurant website. Dec: mentor, Harvard Crimson" width="100%" /></picture>
 
 <!-- PROJECTS -->
 
-<h3 id="projects"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-projects-phone-fx.svg" /><img src="./assets/spotify/h-projects-fx.svg" alt="Projects" width="100%" /></picture></h3>
+<h3 id="projects"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/home/h-projects-phone.webp" /><img src="./assets/home/h-projects.webp" alt="Projects" width="100%" /></picture></h3>
 
 <table>
 <tr>
 <td align="center" valign="top" width="840">
 
-<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="./assets/spotify/golden-wok-glass-fx.svg" alt="Golden Wok restaurant website" width="100%" /></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="./assets/home/p-wok.webp" alt="The Golden Wok restaurant website" width="100%" /></a>
 
 **Golden Wok: Restaurant Website**<br/>
 Lexington, KY &nbsp;•&nbsp; December 2026
@@ -55,13 +90,8 @@ Created **online ordering** with a menu, cart, pickup and delivery checkout, sch
 
 Added an **AI chat assistant** using JavaScript, Cloudflare Workers and the Anthropic API.
 
-</td>
-</tr>
-<tr>
-<td align="center">
-
-<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="./assets/spotify/b-site.svg" alt="Visit the Golden Wok website" height="44" /></a>
-<a href="https://github.com/AchillesThe300/Golden-Wok-Website"><img src="./assets/spotify/b-code.svg" alt="View the Golden Wok code" height="44" /></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="./assets/home/b-site.png" alt="Visit the Golden Wok website" height="42" /></a>
+<a href="https://github.com/AchillesThe300/Golden-Wok-Website"><img src="./assets/home/b-code.png" alt="View the Golden Wok code" height="42" /></a>
 
 </td>
 </tr>
@@ -71,7 +101,7 @@ Added an **AI chat assistant** using JavaScript, Cloudflare Workers and the Anth
 <tr>
 <td align="center" valign="top" width="840">
 
-<a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="./assets/spotify/wall-life-glass-fx.svg" alt="NASA logo. Wall-Life: Mars habitat simulator" width="100%" /></a>
+<a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="./assets/home/p-wall.webp" alt="Wall-Life, Mars habitat simulator: 18 datasets, 5 space agencies, 1 developer" width="100%" /></a>
 
 **Wall-Life: Mars Habitat Simulator**<br/>
 NASA Space Apps Challenge &nbsp;•&nbsp; Nov 2026
@@ -82,13 +112,8 @@ Combined **18 datasets** from **five space agencies**: NASA, ESA, JAXA, CSA and 
 
 Completed the whole project **solo** while competing against multi-person teams.
 
-</td>
-</tr>
-<tr>
-<td align="center">
-
-<a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="./assets/spotify/b-launch.svg" alt="Launch the Wall-Life simulator" height="44" /></a>
-<a href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project"><img src="./assets/spotify/b-brief.svg" alt="Wall-Life mission brief" height="44" /></a>
+<a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="./assets/home/b-launch.png" alt="Launch the Wall-Life simulator" height="42" /></a>
+<a href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project"><img src="./assets/home/b-brief.png" alt="Wall-Life mission brief" height="42" /></a>
 
 </td>
 </tr>
@@ -98,7 +123,7 @@ Completed the whole project **solo** while competing against multi-person teams.
 <tr>
 <td align="center" valign="top" width="840">
 
-<img src="./assets/spotify/nvidia-card-fx.svg" alt="NVIDIA logo. GPU Cloud and AI Agents" width="100%" />
+<img src="./assets/home/p-gpu.webp" alt="NVIDIA logo. GPU Cloud and AI Agents: NVIDIA NGC, L4 Tensor Core GPUs, NVIDIA NemoClaw" width="100%" />
 
 **GPU Cloud and AI Agents**<br/>
 NVIDIA 6G Developer Program, Member &nbsp;•&nbsp; Jul 2026 – Present
@@ -113,13 +138,13 @@ Work with **NVIDIA NemoClaw**, an open-source stack that adds privacy and securi
 
 <!-- EXPERIENCE -->
 
-<h3 id="experience"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-experience-phone-fx.svg" /><img src="./assets/spotify/h-experience-fx.svg" alt="Experience" width="100%" /></picture></h3>
+<h3 id="experience"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/home/h-experience-phone.webp" /><img src="./assets/home/h-experience.webp" alt="Experience and Leadership" width="100%" /></picture></h3>
 
 <table>
 <tr>
-<td align="center" valign="top" colspan="2" width="840">
+<td align="center" valign="top" width="840" colspan="2">
 
-<img src="./assets/spotify/k-commonspirit-fx.svg" alt="CommonSpirit Health" width="100%" />
+<img src="./assets/home/l-common.png" alt="CommonSpirit Health" width="230" />
 
 **Communication Operator**<br/>
 CommonSpirit Health, Lexington, KY<br/>
@@ -133,17 +158,10 @@ Alert the correct **code teams** to respond to emergencies.
 
 </td>
 </tr>
-</table>
-
-<!-- LEADERSHIP -->
-
-<h3 id="leadership"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-leadership-phone-fx.svg" /><img src="./assets/spotify/h-leadership-fx.svg" alt="Leadership" width="100%" /></picture></h3>
-
-<table>
 <tr>
-<td align="center" valign="top" width="840">
+<td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/k-google-wide-fx.svg" alt="Google" width="100%" />
+<img src="./assets/home/l-google.png" alt="Google" width="230" />
 
 **Founder, Google Developer Groups on Campus**<br/>
 Harvard University<br/>
@@ -156,11 +174,9 @@ Lead hands-on 90-minute workshops that have introduced **15+ students** to Flutt
 Maintain structured project repositories, with **90% of workshop prototypes** deployed live.
 
 </td>
-</tr>
-<tr>
-<td align="center" valign="top" width="840">
+<td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/k-crimson-wide-fx.svg" alt="Harvard Crimson Global Case Competition" width="100%" />
+<img src="./assets/home/l-crimson.png" alt="Harvard Crimson Global Case Competition" width="230" />
 
 **Participant and Mentor**<br/>
 Harvard Crimson Global Case Competition<br/>
@@ -176,81 +192,19 @@ Recognized for **analytical thinking** and creative problem-solving.
 
 <!-- SKILLS -->
 
-<h3 id="skills"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-skills-phone-fx.svg" /><img src="./assets/spotify/h-skills-fx.svg" alt="Skills" width="100%" /></picture></h3>
+<h3 id="skills"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/home/h-skills-phone.webp" /><img src="./assets/home/h-skills.webp" alt="Skills" width="100%" /></picture></h3>
 
-<table>
-<tr>
-<td align="center" width="840">
-
-<img src="./assets/spotify/t-data.svg" alt="Data:" height="34" />
-<img src="./assets/spotify/t-sql.svg" alt="SQL" height="34" />
-<img src="./assets/spotify/t-python.svg" alt="Python" height="34" />
-<img src="./assets/spotify/t-tableau.svg" alt="Tableau" height="34" />
-<img src="./assets/spotify/t-spreadsheets.svg" alt="Spreadsheets" height="34" />
-<img src="./assets/spotify/t-statistics.svg" alt="Statistics" height="34" />
-<img src="./assets/spotify/t-regression-analysis.svg" alt="Regression analysis" height="34" />
-<img src="./assets/spotify/t-predictive-modeling.svg" alt="Predictive modeling" height="34" />
-
-</td>
-</tr>
-<tr>
-<td align="center" width="840">
-
-<img src="./assets/spotify/t-ai-and-cloud.svg" alt="AI and cloud:" height="34" />
-<img src="./assets/spotify/t-google-cloud.svg" alt="Google Cloud" height="34" />
-<img src="./assets/spotify/t-firebase.svg" alt="Firebase" height="34" />
-<img src="./assets/spotify/t-cloudflare-workers.svg" alt="Cloudflare Workers" height="34" />
-<img src="./assets/spotify/t-nvidia-ngc.svg" alt="NVIDIA NGC" height="34" />
-<img src="./assets/spotify/t-nemoclaw.svg" alt="NemoClaw" height="34" />
-
-</td>
-</tr>
-<tr>
-<td align="center" width="840">
-
-<img src="./assets/spotify/t-web-and-app.svg" alt="Web and app:" height="34" />
-<img src="./assets/spotify/t-javascript.svg" alt="JavaScript" height="34" />
-<img src="./assets/spotify/t-html.svg" alt="HTML" height="34" />
-<img src="./assets/spotify/t-css.svg" alt="CSS" height="34" />
-<img src="./assets/spotify/t-flutter.svg" alt="Flutter" height="34" />
-<img src="./assets/spotify/t-git.svg" alt="Git" height="34" />
-
-</td>
-</tr>
-<tr>
-<td align="center" width="840">
-
-<img src="./assets/spotify/t-it-and-security.svg" alt="IT and security:" height="34" />
-<img src="./assets/spotify/t-linux.svg" alt="Linux" height="34" />
-<img src="./assets/spotify/t-networking.svg" alt="Networking" height="34" />
-<img src="./assets/spotify/t-system-administration.svg" alt="System administration" height="34" />
-<img src="./assets/spotify/t-siem-tools.svg" alt="SIEM tools" height="34" />
-<img src="./assets/spotify/t-intrusion-detection.svg" alt="Intrusion detection" height="34" />
-
-</td>
-</tr>
-<tr>
-<td align="center" width="840">
-
-<img src="./assets/spotify/t-operations.svg" alt="Operations:" height="34" />
-<img src="./assets/spotify/t-hospital-switchboard.svg" alt="Hospital switchboard" height="34" />
-<img src="./assets/spotify/t-emergency-code-response.svg" alt="Emergency code response" height="34" />
-<img src="./assets/spotify/t-workshop-delivery.svg" alt="Workshop delivery" height="34" />
-<img src="./assets/spotify/t-mentoring.svg" alt="Mentoring" height="34" />
-
-</td>
-</tr>
-</table>
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/home/skills-phone.webp" /><img src="./assets/home/skills.webp" alt="Data: SQL, Python, Tableau, spreadsheets, statistics, regression analysis, predictive modeling. AI and cloud: Google Cloud, Firebase, Cloudflare Workers, NVIDIA NGC, NemoClaw. Web and app: JavaScript, HTML, CSS, Flutter, Git. IT and security: Linux, networking, system administration, SIEM tools, intrusion detection. Operations: hospital switchboard, emergency codes, workshop delivery, mentoring" width="100%" /></picture>
 
 <!-- EDUCATION -->
 
-<h3 id="education"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-education-phone-fx.svg" /><img src="./assets/spotify/h-education-fx.svg" alt="Education" width="100%" /></picture></h3>
+<h3 id="education"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/home/h-education-phone.webp" /><img src="./assets/home/h-education.webp" alt="Education" width="100%" /></picture></h3>
 
 <table>
 <tr>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/k-hes-fx.svg" alt="Harvard Extension School" width="100%" />
+<img src="./assets/home/l-hes.png" alt="Harvard Extension School" width="230" />
 
 **Bachelor of Liberal Arts**<br/>
 Harvard University Extension School<br/>
@@ -261,7 +215,7 @@ Field of study: Business Administration. Honor roll.
 </td>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/k-uagc-fx.svg" alt="The University of Arizona Global Campus" width="100%" />
+<img src="./assets/home/l-uagc.png" alt="The University of Arizona Global Campus" width="230" />
 
 **Associate in Business Administration**<br/>
 University of Arizona Global Campus<br/>
@@ -270,9 +224,9 @@ University of Arizona Global Campus<br/>
 </td>
 </tr>
 <tr>
-<td align="center" valign="top" colspan="2" width="840">
+<td align="center" valign="top" width="840" colspan="2">
 
-<img src="./assets/spotify/k-diploma-fx.svg" alt="Honors medal" width="100%" />
+<img src="./assets/home/l-honors.png" alt="Gold star" width="230" />
 
 **Honors Diploma, Summa Cum Laude**<br/>
 North Hardin High School, Radcliff, KY<br/>
@@ -286,7 +240,7 @@ Graduated with highest honors.
 
 <!-- CERTIFICATES -->
 
-<h3 id="certificates"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-certificates-phone-fx.svg" /><img src="./assets/spotify/h-certificates-fx.svg" alt="Certificates" width="100%" /></picture></h3>
+<h3 id="certificates"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/home/h-certificates-phone.webp" /><img src="./assets/home/h-certificates.webp" alt="Certificates" width="100%" /></picture></h3>
 
 **Google Professional Certificates**
 
@@ -294,7 +248,7 @@ Graduated with highest honors.
 <tr>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/k-advanced-fx.svg" alt="" width="100%" />
+<img src="./assets/home/l-google-7.png" alt="Google, 7 courses" width="230" />
 
 **Advanced Data Analytics**<br/>
 <sub>Google, Jun 2026</sub>
@@ -306,7 +260,7 @@ Statistics, regression, predictive modeling and machine learning.
 </td>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/k-data-fx.svg" alt="" width="100%" />
+<img src="./assets/home/l-google-9.png" alt="Google, 9 courses" width="230" />
 
 **Data Analytics**<br/>
 <sub>Google, Jun 2026</sub>
@@ -320,7 +274,7 @@ Spreadsheets, SQL, Tableau and Python, with a case study.
 <tr>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/k-cyber-fx.svg" alt="" width="100%" />
+<img src="./assets/home/l-google-9.png" alt="Google, 9 courses" width="230" />
 
 **Cybersecurity**<br/>
 <sub>Google, Jun 2026</sub>
@@ -332,7 +286,7 @@ Python, Linux, SQL, SIEM tools and intrusion detection.
 </td>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/k-it-fx.svg" alt="" width="100%" />
+<img src="./assets/home/l-google-6.png" alt="Google, 6 courses" width="230" />
 
 **IT Support**<br/>
 <sub>Google, Jun 2026</sub>
@@ -351,7 +305,7 @@ Networking, operating systems and system administration.
 <tr>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/k-aha-fx.svg" alt="American Heart Association" width="100%" />
+<img src="./assets/home/l-aha.png" alt="American Heart Association" width="230" />
 
 **<a href="./certificates/aha-basic-life-support.pdf">Basic Life Support (BLS) Provider</a>**<br/>
 American Heart Association<br/>
@@ -362,7 +316,7 @@ Completed the knowledge and hands-on skills evaluations for CPR and AED.
 </td>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/k-zerol-fx.svg" alt="Zero-L" width="100%" />
+<img src="./assets/home/l-zerol.png" alt="Zero-L" width="230" />
 
 **<a href="./certificates/harvard-law-zero-l.pdf">Zero-L</a>**<br/>
 Harvard Law School Online<br/>
@@ -375,7 +329,7 @@ Online introduction to the foundations of U.S. law.
 <tr>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/k-harvard-fx.svg" alt="Harvard University" width="100%" />
+<img src="./assets/home/l-harvard.png" alt="Harvard University" width="230" />
 
 **<a href="./certificates/harvard-title-ix-training.pdf">Non-Discrimination and Title IX</a>**<br/>
 Harvard University<br/>
@@ -386,7 +340,7 @@ Completed student training on university policies and resources.
 </td>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/k-calm-fx.svg" alt="Well-being" width="100%" />
+<img src="./assets/home/l-harvard.png" alt="Harvard University" width="230" />
 
 **<a href="./certificates/harvard-mental-well-being.pdf">Mental Well-Being Module</a>**<br/>
 Harvard University (DCE)<br/>
@@ -406,7 +360,7 @@ Completed the student well-being training module.
 <tr>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/k-crimson-fx.svg" alt="Harvard Crimson Global Case Competition" width="100%" />
+<img src="./assets/home/l-crimson.png" alt="Harvard Crimson Global Case Competition" width="230" />
 
 **<a href="./certificates/harvard-crimson-case-competition-2026.pdf">Global Case Competition 2026</a>**<br/>
 The Harvard Crimson<br/>
@@ -416,8 +370,6 @@ Recognized for participation, analytical thinking and creative problem-solving.
 
 </td>
 <td align="center" valign="top" width="420">
-
-<img src="./assets/spotify/k-glass-fx.svg" alt="Alcohol service" width="100%" />
 
 **<a href="./certificates/servsafe-alcohol.pdf">ServSafe Alcohol</a>**<br/>
 National Restaurant Association<br/>
@@ -429,8 +381,6 @@ Responsible alcohol service program.
 </tr>
 <tr>
 <td align="center" valign="top" colspan="2" width="840">
-
-<img src="./assets/spotify/k-food-fx.svg" alt="Food service" width="50%" />
 
 **<a href="./certificates/food-service-employee.pdf">Certified Food Service Employee</a>**<br/>
 Lexington-Fayette County Health Department<br/>
@@ -568,13 +518,13 @@ Completed the student well-being training module.
 
 <!-- MUSIC -->
 
-<h3 id="music"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-music-phone-fx.svg" /><img src="./assets/spotify/h-music-fx.svg" alt="Music and Performance" width="100%" /></picture></h3>
+<h3 id="music"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/home/h-music-phone.webp" /><img src="./assets/home/h-music.webp" alt="Music and Performance" width="100%" /></picture></h3>
 
 <table>
 <tr>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/p-macys-fx.svg" alt="Macy’s Thanksgiving Day Parade logo, balloons and a saxophone" width="100%" />
+<img src="./assets/home/l-macys.png" alt="Macy’s Thanksgiving Day Parade" width="230" />
 
 **Macy’s Thanksgiving Day Parade**<br/>
 <sub>North Hardin High School, 2015</sub>
@@ -584,7 +534,7 @@ Played the **saxophone** in the nationally televised parade in New York City.
 </td>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/p-disney-fx.svg" alt="The Walt Disney Company logo, a castle and a saxophone" width="100%" />
+<img src="./assets/home/l-disney.png" alt="The Walt Disney Company" width="230" />
 
 **Walt Disney World Parade**<br/>
 <sub>North Hardin High School, 2016</sub>
@@ -593,13 +543,10 @@ Played the **saxophone** in the parade at Walt Disney World in Florida.
 
 </td>
 </tr>
-</table>
-
-<table>
 <tr>
-<td align="center" valign="top" colspan="2" width="840">
+<td align="center" valign="top" width="840" colspan="2">
 
-<img src="./assets/spotify/k-kmea-fx.svg" alt="Kentucky Music Educators Association" width="100%" />
+<img src="./assets/home/l-kmea.png" alt="Kentucky Music Educators Association" width="230" />
 
 **All Distinguished Ratings**<br/>
 KMEA District Concert Assessment<br/>
@@ -613,13 +560,13 @@ Earned the highest marks from state adjudicators on **saxophone, clarinet and dr
 
 <!-- EVENTS (each video URL needs a blank line above and below to show as a player) -->
 
-<h3 id="events"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-events-phone-fx.svg" /><img src="./assets/spotify/h-events-fx.svg" alt="Affiliations and Events" width="100%" /></picture></h3>
+<h3 id="events"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/home/h-events-phone.webp" /><img src="./assets/home/h-events.webp" alt="Affiliations and Events" width="100%" /></picture></h3>
 
 <table>
 <tr>
-<td align="center" valign="top" width="840">
+<td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/k-aba-wide-fx.svg" alt="American Bar Association" width="100%" />
+<img src="./assets/home/l-aba.png" alt="American Bar Association" width="230" />
 
 **Business Law Section Member**<br/>
 American Bar Association<br/>
@@ -630,11 +577,9 @@ Build knowledge of **corporate and commercial law** to support sound business de
 Belong to a national network of business law professionals.
 
 </td>
-</tr>
-<tr>
-<td align="center" valign="top" width="840">
+<td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/k-imts-wide-fx.svg" alt="IMTS" width="100%" />
+<img src="./assets/home/l-imts.png" alt="IMTS" width="230" />
 
 **IMTS Smartforce Student Summit**<br/>
 International Manufacturing Technology Show<br/>
@@ -691,8 +636,10 @@ https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 </tr>
 </table>
 
-**Let’s make something together** &nbsp; [Email](mailto:David.Juni.Works@Outlook.com) &nbsp;•&nbsp; [LinkedIn](https://www.linkedin.com/in/davidjuni) &nbsp;•&nbsp; Resumes: [Spotify](./Juni%2C%20David%20%5BSpotify%5D.pdf), [Google](./Juni%2C%20David%20%5BGoogle%5D.pdf), [NVIDIA](./Juni%2C%20David%20%5BNVIDIA%5D.pdf), [Hospital](./Juni%2C%20David%20%5BMyChart%5D.pdf)
+<a href="mailto:David.Juni.Works@Outlook.com"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/home/end-phone.webp" /><img src="./assets/home/end.webp" alt="Let’s make something together. David.Juni.Works@Outlook.com" width="100%" /></picture></a>
 
-<img src="./assets/spotify/player.svg" alt="Thanks for listening. David Juni" width="100%" />
+[Email](mailto:David.Juni.Works@Outlook.com) &nbsp;•&nbsp; [LinkedIn](https://www.linkedin.com/in/davidjuni) &nbsp;•&nbsp; Resumes: [Spotify](./Juni%2C%20David%20%5BSpotify%5D.pdf), [Google](./Juni%2C%20David%20%5BGoogle%5D.pdf), [NVIDIA](./Juni%2C%20David%20%5BNVIDIA%5D.pdf), [MyChart](./Juni%2C%20David%20%5BMyChart%5D.pdf), [NASA](./Juni%2C%20David%20%5BNASA%5D.pdf), [SpaceX](./Juni%2C%20David%20%5BSpaceX%5D.pdf)
+
+<sub>Space photos: NASA</sub>
 
 </div>
