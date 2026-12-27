@@ -2,9 +2,9 @@
 
 <img src="./assets/spotify/banner.svg" alt="David &quot;Toan&quot; Juni: Business Administration, Data and Cloud" width="100%" />
 
-<a href="./Juni%2C%20David%20%5BNVIDIA%5D.pdf"><img src="./assets/spotify/b-nvidia.svg" alt="NVIDIA resume" height="44" /></a>
-<a href="./Juni%2C%20David%20%5BGoogle%5D.pdf"><img src="./assets/spotify/b-google.svg" alt="Google resume" height="44" /></a>
 <a href="./Juni%2C%20David%20%5BSpotify%5D.pdf"><img src="./assets/spotify/b-spotify.svg" alt="Spotify resume" height="44" /></a>
+<a href="./Juni%2C%20David%20%5BGoogle%5D.pdf"><img src="./assets/spotify/b-google.svg" alt="Google resume" height="44" /></a>
+<a href="./Juni%2C%20David%20%5BNVIDIA%5D.pdf"><img src="./assets/spotify/b-nvidia.svg" alt="NVIDIA resume" height="44" /></a>
 
 <a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/spotify/b-linkedin.svg" alt="LinkedIn" height="44" /></a>
 <a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="./assets/spotify/b-scholar.svg" alt="Google Scholar" height="44" /></a>
@@ -702,7 +702,7 @@ https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 </tr>
 </table>
 
-**Let’s make something together** &nbsp; [Email](mailto:David.Juni.Works@Outlook.com) &nbsp;•&nbsp; [LinkedIn](https://www.linkedin.com/in/davidjuni) &nbsp;•&nbsp; Resumes: [NVIDIA](./Juni%2C%20David%20%5BNVIDIA%5D.pdf), [Google](./Juni%2C%20David%20%5BGoogle%5D.pdf), [Spotify](./Juni%2C%20David%20%5BSpotify%5D.pdf)
+**Let’s make something together** &nbsp; [Email](mailto:David.Juni.Works@Outlook.com) &nbsp;•&nbsp; [LinkedIn](https://www.linkedin.com/in/davidjuni) &nbsp;•&nbsp; Resumes: [Spotify](./Juni%2C%20David%20%5BSpotify%5D.pdf), [Google](./Juni%2C%20David%20%5BGoogle%5D.pdf), [NVIDIA](./Juni%2C%20David%20%5BNVIDIA%5D.pdf)
 
 <img src="./assets/spotify/player.svg" alt="Thanks for listening. David Juni" width="100%" />
 
