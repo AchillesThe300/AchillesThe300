@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/spotify/banner.svg" alt="David &quot;Toan&quot; Juni: Business Administration, Data and Cloud" width="100%" />
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/banner-phone.svg" /><img src="./assets/spotify/banner.svg" alt="David &quot;Toan&quot; Juni: Business Administration, Data and Cloud" width="100%" /></picture>
 
 <a href="./Juni%2C%20David%20%5BSpotify%5D.pdf"><img src="./assets/spotify/btn-spotify-green.svg" alt="Spotify resume" height="44" /></a>
 <a href="./Juni%2C%20David%20%5BGoogle%5D.pdf"><img src="./assets/spotify/b-google.svg" alt="Google resume" height="44" /></a>
@@ -23,23 +23,23 @@
 
 <!-- ABOUT -->
 
-<h3 id="about"><img src="./assets/spotify/h-about.svg" alt="About Me" width="100%" /></h3>
+<h3 id="about"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-about-phone.svg" /><img src="./assets/spotify/h-about.svg" alt="About Me" width="100%" /></picture></h3>
 
 Business administration student at **Harvard Extension School** who combines **hospital operations**, **data analytics** and **GPU cloud** work.<br/>
 I build web apps, lead a Google developer community and completed a NASA hackathon project solo.<br/>
 <sub>Lexington, Kentucky</sub>
 
-<img src="./assets/spotify/wrapped.svg" alt="2026 Wrapped: 150+ calls routed daily, 15+ workshop students, 18 space datasets, 4 Google certificates" width="100%" />
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/wrapped-phone.svg" /><img src="./assets/spotify/wrapped.svg" alt="2026 Wrapped: 150+ calls routed daily, 15+ workshop students, 18 space datasets, 4 Google certificates" width="100%" /></picture>
 
 <!-- PROJECTS -->
 
-<h3 id="projects"><img src="./assets/spotify/h-projects.svg" alt="Projects" width="100%" /></h3>
+<h3 id="projects"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-projects-phone.svg" /><img src="./assets/spotify/h-projects.svg" alt="Projects" width="100%" /></picture></h3>
 
 <table>
 <tr>
 <td align="center" valign="top" width="840">
 
-<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="./assets/golden-wok.svg" alt="Golden Wok restaurant website" width="100%" /></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="./assets/spotify/golden-wok-glass.svg" alt="Golden Wok restaurant website" width="100%" /></a>
 
 **Golden Wok: Restaurant Website**<br/>
 Lexington, KY &nbsp;•&nbsp; December 2026
@@ -66,7 +66,7 @@ Added an **AI chat assistant** using JavaScript, Cloudflare Workers and the Anth
 <tr>
 <td align="center" valign="top" width="840">
 
-<a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="./assets/wall-life.svg" alt="NASA logo. Wall-Life: Mars habitat simulator" width="100%" /></a>
+<a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="./assets/spotify/wall-life-glass.svg" alt="NASA logo. Wall-Life: Mars habitat simulator" width="100%" /></a>
 
 **Wall-Life: Mars Habitat Simulator**<br/>
 NASA Space Apps Challenge &nbsp;•&nbsp; Nov 2026
@@ -108,7 +108,7 @@ Work with **NVIDIA NemoClaw**, an open-source stack that adds privacy and securi
 
 <!-- EXPERIENCE -->
 
-<h3 id="experience"><img src="./assets/spotify/h-experience.svg" alt="Experience" width="100%" /></h3>
+<h3 id="experience"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-experience-phone.svg" /><img src="./assets/spotify/h-experience.svg" alt="Experience" width="100%" /></picture></h3>
 
 <table>
 <tr>
@@ -132,13 +132,13 @@ Alert the correct **code teams** to respond to emergencies.
 
 <!-- LEADERSHIP -->
 
-<h3 id="leadership"><img src="./assets/spotify/h-leadership.svg" alt="Leadership" width="100%" /></h3>
+<h3 id="leadership"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-leadership-phone.svg" /><img src="./assets/spotify/h-leadership.svg" alt="Leadership" width="100%" /></picture></h3>
 
 <table>
 <tr>
-<td align="center" valign="top" width="420">
+<td align="center" valign="top" width="840">
 
-<img src="./assets/spotify/k-google.svg" alt="Google" width="100%" />
+<img src="./assets/spotify/k-google-wide.svg" alt="Google" width="100%" />
 
 **Founder, Google Developer Groups on Campus**<br/>
 Harvard University<br/>
@@ -151,9 +151,11 @@ Lead hands-on 90-minute workshops that have introduced **15+ students** to Flutt
 Maintain structured project repositories, with **90% of workshop prototypes** deployed live.
 
 </td>
-<td align="center" valign="top" width="420">
+</tr>
+<tr>
+<td align="center" valign="top" width="840">
 
-<img src="./assets/spotify/k-crimson.svg" alt="Harvard Crimson Global Case Competition" width="100%" />
+<img src="./assets/spotify/k-crimson-wide.svg" alt="Harvard Crimson Global Case Competition" width="100%" />
 
 **Participant and Mentor**<br/>
 Harvard Crimson Global Case Competition<br/>
@@ -169,7 +171,7 @@ Recognized for **analytical thinking** and creative problem-solving.
 
 <!-- SKILLS -->
 
-<h3 id="skills"><img src="./assets/spotify/h-skills.svg" alt="Skills" width="100%" /></h3>
+<h3 id="skills"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-skills-phone.svg" /><img src="./assets/spotify/h-skills.svg" alt="Skills" width="100%" /></picture></h3>
 
 <table>
 <tr>
@@ -237,7 +239,7 @@ Recognized for **analytical thinking** and creative problem-solving.
 
 <!-- EDUCATION -->
 
-<h3 id="education"><img src="./assets/spotify/h-education.svg" alt="Education" width="100%" /></h3>
+<h3 id="education"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-education-phone.svg" /><img src="./assets/spotify/h-education.svg" alt="Education" width="100%" /></picture></h3>
 
 <table>
 <tr>
@@ -281,7 +283,7 @@ Graduated with highest honors.
 
 <!-- CERTIFICATES -->
 
-<h3 id="certificates"><img src="./assets/spotify/h-certificates.svg" alt="Certificates" width="100%" /></h3>
+<h3 id="certificates"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-certificates-phone.svg" /><img src="./assets/spotify/h-certificates.svg" alt="Certificates" width="100%" /></picture></h3>
 
 **Google Professional Certificates**
 
@@ -581,7 +583,7 @@ Completed the student well-being training module.
 
 <!-- MUSIC -->
 
-<h3 id="music"><img src="./assets/spotify/h-music.svg" alt="Music and Performance" width="100%" /></h3>
+<h3 id="music"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-music-phone.svg" /><img src="./assets/spotify/h-music.svg" alt="Music and Performance" width="100%" /></picture></h3>
 
 <table>
 <tr>
@@ -626,13 +628,13 @@ Earned the highest marks from state adjudicators on **saxophone, clarinet and dr
 
 <!-- EVENTS (each video URL needs a blank line above and below to show as a player) -->
 
-<h3 id="events"><img src="./assets/spotify/h-events.svg" alt="Affiliations and Events" width="100%" /></h3>
+<h3 id="events"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-events-phone.svg" /><img src="./assets/spotify/h-events.svg" alt="Affiliations and Events" width="100%" /></picture></h3>
 
 <table>
 <tr>
-<td align="center" valign="top" width="420">
+<td align="center" valign="top" width="840">
 
-<img src="./assets/spotify/k-aba.svg" alt="American Bar Association" width="100%" />
+<img src="./assets/spotify/k-aba-wide.svg" alt="American Bar Association" width="100%" />
 
 **Business Law Section Member**<br/>
 American Bar Association<br/>
@@ -643,9 +645,11 @@ Build knowledge of **corporate and commercial law** to support sound business de
 Belong to a national network of business law professionals.
 
 </td>
-<td align="center" valign="top" width="420">
+</tr>
+<tr>
+<td align="center" valign="top" width="840">
 
-<img src="./assets/spotify/k-imts.svg" alt="IMTS" width="100%" />
+<img src="./assets/spotify/k-imts-wide.svg" alt="IMTS" width="100%" />
 
 **IMTS Smartforce Student Summit**<br/>
 International Manufacturing Technology Show<br/>
@@ -663,7 +667,7 @@ Explored how **automation and digital tools** are shaping modern production and 
 <tr>
 <td align="center" valign="top" width="50%">
 
-<img src="./artemis-orion.jpg" alt="Artemis III and Orion exhibit" width="380" />
+<img src="./artemis-orion.jpg" alt="Artemis III and Orion exhibit" width="100%" />
 
 **Artemis III and Orion Crew Systems**
 <br/>
@@ -672,7 +676,7 @@ Explored how **automation and digital tools** are shaping modern production and 
 </td>
 <td align="center" valign="top" width="50%">
 
-<img src="./imts-summit.jpg" alt="IMTS Smartforce Student Summit" width="380" />
+<img src="./imts-summit.jpg" alt="IMTS Smartforce Student Summit" width="100%" />
 
 **IMTS Smartforce Student Summit, Chicago**
 <br/>
