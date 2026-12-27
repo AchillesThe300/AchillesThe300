@@ -364,19 +364,6 @@ Completed the knowledge and hands-on skills evaluations for CPR and AED.
 </td>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/k-redcross-fx.svg" alt="American Red Cross" width="100%" />
-
-**<a href="./certificates/red-cross-first-aid-cpr-aed.pdf">First Aid / CPR / AED (Online)</a>**<br/>
-American Red Cross<br/>
-<code>Valid until Mar 2027</code>
-
-Completed the online course covering adults, children and babies.
-
-</td>
-</tr>
-<tr>
-<td align="center" valign="top" width="420">
-
 <img src="./assets/spotify/k-zerol-fx.svg" alt="Zero-L" width="100%" />
 
 **<a href="./certificates/harvard-law-zero-l.pdf">Zero-L</a>**<br/>
@@ -386,6 +373,8 @@ Harvard Law School Online<br/>
 Online introduction to the foundations of U.S. law.
 
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="420">
 
 <img src="./assets/spotify/k-harvard-fx.svg" alt="Harvard University" width="100%" />
@@ -397,11 +386,22 @@ Harvard University<br/>
 Completed student training on university policies and resources.
 
 </td>
+<td align="center" valign="top" width="420">
+
+<img src="./assets/spotify/k-calm-fx.svg" alt="Well-being" width="100%" />
+
+**<a href="./certificates/harvard-mental-well-being.pdf">Mental Well-Being Module</a>**<br/>
+Harvard University (DCE)<br/>
+<code>Dec 2025</code>
+
+Completed the student well-being training module.
+
+</td>
 </tr>
 </table>
 
 <details>
-<summary><b>Show 4 more certificates</b></summary>
+<summary><b>Show 3 more certificates</b></summary>
 <br/>
 
 <table>
@@ -419,19 +419,6 @@ Recognized for participation, analytical thinking and creative problem-solving.
 </td>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/spotify/k-calm-fx.svg" alt="Well-being" width="100%" />
-
-**<a href="./certificates/harvard-mental-well-being.pdf">Mental Well-Being Module</a>**<br/>
-Harvard University (DCE)<br/>
-<code>Dec 2025</code>
-
-Completed the student well-being training module.
-
-</td>
-</tr>
-<tr>
-<td align="center" valign="top" width="420">
-
 <img src="./assets/spotify/k-glass-fx.svg" alt="Alcohol service" width="100%" />
 
 **<a href="./certificates/servsafe-alcohol.pdf">ServSafe Alcohol</a>**<br/>
@@ -441,9 +428,11 @@ National Restaurant Association<br/>
 Responsible alcohol service program.
 
 </td>
-<td align="center" valign="top" width="420">
+</tr>
+<tr>
+<td align="center" valign="top" colspan="2" width="840">
 
-<img src="./assets/spotify/k-food-fx.svg" alt="Food service" width="100%" />
+<img src="./assets/spotify/k-food-fx.svg" alt="Food service" width="50%" />
 
 **<a href="./certificates/food-service-employee.pdf">Certified Food Service Employee</a>**<br/>
 Lexington-Fayette County Health Department<br/>
@@ -458,7 +447,7 @@ Food handler course.
 </details>
 
 <details>
-<summary><b>Show pictures of all 12 certificates</b></summary>
+<summary><b>Show pictures of all 11 certificates</b></summary>
 <br/>
 
 <table>
@@ -560,23 +549,16 @@ Completed the student well-being training module.
 </td>
 <td align="center" valign="top" width="50%">
 
-<a href="./certificates/red-cross-first-aid-cpr-aed.pdf"><img src="./assets/g-red-cross-first-aid-cpr-aed.jpg" alt="First Aid / CPR / AED (Online) certificate" width="100%" /></a>
-
-**First Aid / CPR / AED (Online)**
-
-</td>
-</tr>
-<tr>
-<td align="center" valign="top" width="50%">
-
 <a href="./certificates/servsafe-alcohol.pdf"><img src="./assets/g-servsafe-alcohol.jpg" alt="ServSafe Alcohol certificate" width="100%" /></a>
 
 **ServSafe Alcohol**
 
 </td>
-<td align="center" valign="top" width="50%">
+</tr>
+<tr>
+<td align="center" valign="top" colspan="2" width="840">
 
-<a href="./certificates/food-service-employee.pdf"><img src="./assets/g-food-service-employee.jpg" alt="Food Service Employee certificate" width="100%" /></a>
+<a href="./certificates/food-service-employee.pdf"><img src="./assets/g-food-service-employee.jpg" alt="Food Service Employee certificate" width="50%" /></a>
 
 **Food Service Employee**
 
