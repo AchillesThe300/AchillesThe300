@@ -258,7 +258,7 @@ Field of study: Business Administration. Honor roll.
 
 **Associate in Business Administration**<br/>
 University of Arizona Global Campus<br/>
-<code>Jan 2027 – May 2028 (expected)</code>
+<code>Jan 2027 – Dec 2027 (expected)</code>
 
 Program begins January 2027.
 
