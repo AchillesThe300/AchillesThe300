@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="92" viewBox="0 0 520 92" fill="none" role="img" aria-label="Harvard Extension School"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090D16"/><stop offset=".5" stop-color="#0F172A"/><stop offset="1" stop-color="#060B14"/></linearGradient>
+<linearGradient id="ln"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#818CF8"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#818CF8" stop-opacity="0"/></linearGradient>
+<linearGradient id="txt"><stop stop-color="#F8FAFC"/><stop offset=".45" stop-color="#38BDF8"/><stop offset=".75" stop-color="#818CF8"/><stop offset="1" stop-color="#F8FAFC"/></linearGradient>
+<radialGradient id="mars" cx=".35" cy=".3" r=".8"><stop stop-color="#FDBA8C"/><stop offset=".45" stop-color="#D9532C"/><stop offset="1" stop-color="#3B0F12"/></radialGradient>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#1E293B" stroke-width=".8" stroke-opacity=".55"/></pattern>
+</defs><clipPath id="c"><rect width="520" height="92" rx="12"/></clipPath><style>.m{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace}.s{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif}
+.p{animation:p 3s infinite ease-in-out}@keyframes p{0%,100%{opacity:.25}50%{opacity:1}}
+.d{stroke-dasharray:6 8;animation:d 1.6s infinite linear}@keyframes d{to{stroke-dashoffset:-28}}
+.r{animation:r 24s infinite linear}@keyframes r{to{transform:rotate(360deg)}}
+.sw{animation:sw 6s infinite linear}@keyframes sw{0%{transform:translateX(-200px)}100%{transform:translateX(900px)}}
+.f{animation:f 6s infinite ease-in-out}@keyframes f{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><g clip-path="url(#c)"><rect width="520" height="92" rx="12" fill="url(#bg)"/><rect width="520" height="92" rx="12" fill="url(#grid)"/><rect width="520" height="92" fill="#A51C30" opacity=".22"/><path d="M0 0H104L84 92H0Z" fill="#A51C30"/><g transform="translate(46 46)"><path d="M-30 -8L0 -22L30 -8L0 6Z" fill="#F8FAFC"/><path d="M-17 1V13Q0 24 17 13V1L0 9Z" fill="#F1C4CB"/><path d="M25 -6V12" stroke="#FBBF24" stroke-width="2.500"/><circle cx="25" cy="15" r="3.500" fill="#FBBF24" class="p"/></g><text x="124" y="42" class="s" font-size="22" fill="#F8FAFC" text-anchor="start" font-weight="800" letter-spacing="1">HARVARD EXTENSION SCHOOL</text><text x="124" y="67" class="m" font-size="13" fill="#F3B6BF" text-anchor="start" letter-spacing="1">BACHELOR OF LIBERAL ARTS STUDENT</text><rect y="88" width="520" height="4" fill="#A51C30"/><rect y="88" width="120" height="4" fill="#F8FAFC" opacity=".7" class="sw"/></g><rect x="1" y="1" width="518" height="90" rx="11" stroke="#263449" stroke-width="1.5"/></svg>

@@ -21,6 +21,8 @@
 
 Bridging **5+ years of analytical operations** with GPU-accelerated cloud infrastructure and mission-driven web applications. Pursuing a **Bachelor of Liberal Arts (Honors Roll)** at **Harvard University Extension Studies**.
 
+<img src="./assets/b-extension.svg" alt="Harvard Extension School, Bachelor of Liberal Arts student" width="420" />
+
 `LOC: CAMBRIDGE / LEXINGTON, US` &nbsp;|&nbsp; `CLEARANCE: ABA BUSINESS LAW MEMBER` &nbsp;|&nbsp; `STATUS: ACTIVE`
 
 </td>
