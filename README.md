@@ -27,7 +27,7 @@ Bridging **5+ years of analytical operations** with GPU-accelerated cloud infras
 </tr>
 </table>
 
-<img src="./assets/stats.svg" alt="5+ years in operations, 18 Mars simulator datasets, 50+ builders trained, 90% live prototype deployment rate" width="100%" />
+<img src="./assets/stats.svg" alt="5+ years in operations, 18 Mars simulator datasets, 15+ students trained, 90% live prototype deployment rate" width="100%" />
 
 <!-- 02: FEATURED PROJECTS -->
 
@@ -98,7 +98,7 @@ Deploy and orchestrate GPU-accelerated workloads utilizing **NVIDIA NGC** contai
 
 `FOUNDER • HARVARD UNIVERSITY • AUG 2026 – PRESENT`
 
-Lead 90-minute technical labs training 50+ builders in **Flutter, Firebase, and Google Cloud APIs**, maintaining structured repositories with a **90% live prototype deployment rate**.
+Lead 90-minute technical labs training 15+ students in **Flutter, Firebase, and Google Cloud APIs**, maintaining structured repositories with a **90% live prototype deployment rate**.
 
 </td>
 </tr>
