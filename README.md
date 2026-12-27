@@ -5,6 +5,7 @@
 <a href="./Juni%2C%20David%20%5BSpotify%5D.pdf"><img src="./assets/spotify/btn-spotify-green.svg" alt="Spotify resume" height="44" /></a>
 <a href="./Juni%2C%20David%20%5BGoogle%5D.pdf"><img src="./assets/spotify/b-google.svg" alt="Google resume" height="44" /></a>
 <a href="./Juni%2C%20David%20%5BNVIDIA%5D.pdf"><img src="./assets/spotify/btn-nvidia-dark.svg" alt="NVIDIA resume" height="44" /></a>
+<a href="./Juni%2C%20David%20%5BHospital%5D.pdf"><img src="./assets/spotify/btn-hospital-dark.svg" alt="Hospital resume" height="44" /></a>
 
 <a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/spotify/b-linkedin.svg" alt="LinkedIn" height="44" /></a>
 <a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="./assets/spotify/b-scholar.svg" alt="Google Scholar" height="44" /></a>
@@ -710,7 +711,7 @@ https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 </tr>
 </table>
 
-**Let’s make something together** &nbsp; [Email](mailto:David.Juni.Works@Outlook.com) &nbsp;•&nbsp; [LinkedIn](https://www.linkedin.com/in/davidjuni) &nbsp;•&nbsp; Resumes: [Spotify](./Juni%2C%20David%20%5BSpotify%5D.pdf), [Google](./Juni%2C%20David%20%5BGoogle%5D.pdf), [NVIDIA](./Juni%2C%20David%20%5BNVIDIA%5D.pdf)
+**Let’s make something together** &nbsp; [Email](mailto:David.Juni.Works@Outlook.com) &nbsp;•&nbsp; [LinkedIn](https://www.linkedin.com/in/davidjuni) &nbsp;•&nbsp; Resumes: [Spotify](./Juni%2C%20David%20%5BSpotify%5D.pdf), [Google](./Juni%2C%20David%20%5BGoogle%5D.pdf), [NVIDIA](./Juni%2C%20David%20%5BNVIDIA%5D.pdf), [Hospital](./Juni%2C%20David%20%5BHospital%5D.pdf)
 
 <img src="./assets/spotify/player.svg" alt="Thanks for listening. David Juni" width="100%" />
 
