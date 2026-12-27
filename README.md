@@ -4,6 +4,7 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=2600&pause=850&color=38BDF8&center=true&vCenter=true&width=760&height=34&lines=SYSTEM_ONLINE+%2F%2F+DAVID+%22TOAN%22+JUNI;HARVARD_EXTENSION_STUDIES+%2F%2F+ALB_HONORS_ROLL;NVIDIA_6G_DEVELOPER_PROGRAM+%2F%2F+AI_%26_CLOUD;FOUNDER+%2F%2F+GOOGLE_DEVELOPER_GROUPS_HARVARD" alt="David &quot;Toan&quot; Juni: Harvard Extension Studies, NVIDIA 6G Developer Program, Founder of Google Developer Groups Harvard" />
 
+<a href="./2027%20Updated%20Resume.pdf"><img src="./assets/b-resume.svg" alt="View resume" height="44" /></a>
 <a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/b-linkedin.svg" alt="LinkedIn" height="44" /></a>
 <a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="./assets/b-scholar.svg" alt="Google Scholar" height="44" /></a>
 <a href="https://orcid.org/0009-0002-7580-9704"><img src="./assets/b-orcid.svg" alt="ORCID" height="44" /></a>
