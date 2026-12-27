@@ -42,7 +42,7 @@ Business administration student at **Harvard Extension School** who combines **h
 
 #### Golden Wok: Restaurant Website
 
-`CURRENT PROJECT • LEXINGTON, KENTUCKY • DEC 2026 – PRESENT`
+`LEXINGTON, KENTUCKY • DECEMBER 2026`
 
 A website for a Chinese restaurant in Lexington, in **four languages** (English, 中文, Español, Français). Customers can browse the menu, build a pickup or delivery order, see live open hours, and ask an **AI chat assistant** that runs on a **Cloudflare Worker**.
 
