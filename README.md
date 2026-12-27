@@ -10,31 +10,29 @@
 <a href="https://orcid.org/0009-0002-7580-9704"><img src="./assets/b-orcid.svg" alt="ORCID" height="44" /></a>
 <a href="mailto:David.Juni.Works@Outlook.com"><img src="./assets/b-email.svg" alt="Email" height="44" /></a>
 
-<!-- 01: PROFILE -->
+**[About](#about)** &nbsp;•&nbsp; **[Projects](#projects)** &nbsp;•&nbsp; **[Experience](#experience)** &nbsp;•&nbsp; **[Skills](#skills)** &nbsp;•&nbsp; **[Education](#education)** &nbsp;•&nbsp; **[Certificates](#certificates)** &nbsp;•&nbsp; **[Music](#music)** &nbsp;•&nbsp; **[Events](#events)**
 
-<h3><img src="./assets/h-profile.svg" alt="Operator Profile" width="100%" /></h3>
+<!-- 01: ABOUT -->
+
+<h3 id="about"><img src="./assets/h-profile.svg" alt="About Me" width="100%" /></h3>
 
 <table>
 <tr>
 <td align="center" valign="top" width="840">
 
-**DAVID "TOAN" JUNI** &nbsp;•&nbsp; `BUSINESS ADMINISTRATION // AI & CLOUD DEVELOPER`
+**David "Toan" Juni** &nbsp;•&nbsp; Lexington, Kentucky
 
-Bridging **5+ years of analytical operations** with GPU-accelerated cloud infrastructure and mission-driven web applications. Pursuing a **Bachelor of Liberal Arts (Honors Roll)** at **Harvard University Extension Studies**.
-
-<img src="./assets/b-extension.svg" alt="Harvard Extension School, Bachelor of Liberal Arts student" width="420" />
-
-`LOC: CAMBRIDGE / LEXINGTON, US` &nbsp;|&nbsp; `CLEARANCE: ABA BUSINESS LAW MEMBER` &nbsp;|&nbsp; `STATUS: ACTIVE`
+Business administration student at **Harvard Extension School** who combines **hospital operations**, **data analytics** and **GPU cloud** work. I build web apps, lead a Google developer community and completed a **NASA hackathon project** solo.
 
 </td>
 </tr>
 </table>
 
-<img src="./assets/stats.svg" alt="5+ years in operations, 18 Mars simulator datasets, 15+ students trained, 90% live prototype deployment rate" width="100%" />
+<img src="./assets/stats.svg" alt="150+ calls routed daily, 18 Mars simulator datasets, 15+ students trained, 90% live prototype rate" width="100%" />
 
-<!-- 02: FEATURED PROJECTS -->
+<!-- 02: PROJECTS -->
 
-<h3><img src="./assets/h-featured.svg" alt="Featured Systems" width="100%" /></h3>
+<h3 id="projects"><img src="./assets/h-featured.svg" alt="Featured Projects" width="100%" /></h3>
 
 <table>
 <tr>
@@ -42,7 +40,7 @@ Bridging **5+ years of analytical operations** with GPU-accelerated cloud infras
 
 <a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="./assets/golden-wok.svg" alt="Golden Wok: restaurant website and AI chat assistant, in English, Chinese, Spanish and French" width="100%" /></a>
 
-#### 🥡 Golden Wok: Restaurant Website
+#### Golden Wok: Restaurant Website
 
 `CURRENT PROJECT • LEXINGTON, KENTUCKY • DEC 2026 – PRESENT`
 
@@ -63,11 +61,11 @@ A website for a Chinese restaurant in Lexington, in **four languages** (English,
 
 <a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="./assets/wall-life.svg" alt="Wall-Life: Mars habitat life simulator, built with data from NASA, ESA, JAXA, CSA and DLR" width="100%" /></a>
 
-#### 🪐 Wall-Life: Mars Habitat Simulator
+#### Wall-Life: Mars Habitat Simulator
 
 `NASA SPACE APPS CHALLENGE • SOLO ARCHITECT • NOV 2026`
 
-An interactive, browser-based Mars habitat life simulator integrating **18 datasets** from NASA, ESA, JAXA, CSA, and DLR. Engineered solo against multi-person teams.
+An interactive, browser-based Mars habitat life simulator integrating **18 datasets** from NASA, ESA, JAXA, CSA, and DLR. Designed and built solo, competing against multi-person teams.
 
 <a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="./assets/b-launch.svg" alt="Launch the Wall-Life simulator" height="44" /></a>
 <a href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project"><img src="./assets/b-brief.svg" alt="Wall-Life NASA Space Apps submission" height="44" /></a>
@@ -76,124 +74,94 @@ An interactive, browser-based Mars habitat life simulator integrating **18 datas
 </tr>
 </table>
 
-<!-- 03: LEADERSHIP -->
+<!-- 03: EXPERIENCE -->
 
-<h3><img src="./assets/h-leadership.svg" alt="Active Deployments and Leadership" width="100%" /></h3>
+<h3 id="experience"><img src="./assets/h-leadership.svg" alt="Experience and Leadership" width="100%" /></h3>
 
 <table>
 <tr>
 <td align="center" valign="top" width="50%">
 
-<img src="./assets/a-nvidia.svg" alt="" width="100%" />
+<img src="./assets/a-hospital.svg" alt="" width="100%" />
 
-#### ⚡ NVIDIA 6G Developer Program
+#### Communication Operator
 
-`AI / CLOUD DEVELOPER • JUL 2026 – PRESENT`
+`COMMONSPIRIT HEALTH • AUG 2026 – PRESENT`
 
-Deploy and orchestrate GPU-accelerated workloads utilizing **NVIDIA NGC** containers and **G6 compute instances** powered by **NVIDIA L4 Tensor Core** architecture.
+Route **150+ daily calls** through the central hospital switchboard, monitor emergency alarms and alert the correct code teams.
 
 </td>
 <td align="center" valign="top" width="50%">
 
 <img src="./assets/a-gdg.svg" alt="" width="100%" />
 
-#### 🌐 Google Developer Groups (GDG)
+#### Founder, Google Developer Groups
 
-`FOUNDER • HARVARD UNIVERSITY • AUG 2026 – PRESENT`
+`HARVARD UNIVERSITY • AUG 2026 – PRESENT`
 
-Lead 90-minute technical labs training 15+ students in **Flutter, Firebase, and Google Cloud APIs**, maintaining structured repositories with a **90% live prototype deployment rate**.
+Lead 90-minute workshops that have introduced **15+ students** to Flutter, Firebase and Google Cloud, with **90% of prototypes** deployed live.
 
 </td>
 </tr>
 <tr>
-<td align="center" valign="top" colspan="2">
+<td align="center" valign="top" width="50%">
 
-<img src="./assets/a-case.svg" alt="" width="100%" />
+<img src="./assets/a-nvidia.svg" alt="" width="100%" />
 
-#### 🎯 Harvard Crimson Global Case Comp
+#### NVIDIA 6G Developer Program
 
-`MENTOR & TEACHER • DEC 2026`
+`MEMBER • JUL 2026 – PRESENT`
 
-Guided emerging innovators in structured analytical framing, strategic modeling, and high-stakes venture problem-solving.
+Deploy GPU workloads using **NVIDIA NGC** containers on G6 cloud instances with **NVIDIA L4 Tensor Core** GPUs, and work with **NVIDIA NemoClaw**.
+
+</td>
+<td align="center" valign="top" width="50%">
+
+<img src="./assets/a-mentor.svg" alt="" width="100%" />
+
+#### Harvard Crimson Global Case Competition
+
+`PARTICIPANT AND MENTOR • DEC 2026`
+
+Coached young adults on developing their ideas and strengthening their **problem-solving**.
 
 </td>
 </tr>
 </table>
 
-<!-- 04: RESEARCH -->
+<!-- 04: SKILLS -->
 
-<h3><img src="./assets/h-research.svg" alt="Research Index" width="100%" /></h3>
-
-<table>
-<tr>
-<td align="center" valign="top" width="840">
-
-#### 🎓 Google Scholar: Academic & Research Profile
-
-Public academic profile tracking published papers, research impact, and citation metrics across artificial intelligence, cloud systems, and business law.
-
-<a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="./assets/b-scholar-profile.svg" alt="View Google Scholar profile" height="44" /></a>
-
-</td>
-</tr>
-</table>
-
-<!-- 05: TECH -->
-
-<h3><img src="./assets/h-tech.svg" alt="Tech Arsenal and Cloud Infrastructure" width="100%" /></h3>
+<h3 id="skills"><img src="./assets/h-tech.svg" alt="Skills" width="100%" /></h3>
 
 <img src="./assets/tech.svg" alt="NVIDIA NGC, Google Cloud, Firebase, Flutter, HTML5, CSS3, JavaScript, Git" width="100%" />
 
-<!-- 06: FIELD LOGS (each video URL needs a blank line above and below to show as a player) -->
-
-<h3><img src="./assets/h-logs.svg" alt="Field Logs and Tech Summits" width="100%" /></h3>
-
 <table>
-<tr>
-<td align="center" valign="top" width="50%">
-
-<img src="./artemis-orion.jpg" alt="Artemis III and Orion exhibit" width="380" />
-
-`LOG_01 // ARTEMIS III & ORION CREW SYSTEMS`
-<br/>
-<sub>Aerospace &amp; Space Exploration Systems Exhibition</sub>
-
-</td>
-<td align="center" valign="top" width="50%">
-
-<img src="./imts-summit.jpg" alt="IMTS Smartforce Student Summit" width="380" />
-
-`LOG_02 // IMTS SMARTFORCE SUMMIT • CHICAGO`
-<br/>
-<sub>International Manufacturing Technology Show (100 Years)</sub>
-
-</td>
-</tr>
-<tr>
-<td align="center" valign="top" width="50%">
-
-https://github.com/user-attachments/assets/e2bfa00e-9b16-471c-acfb-8806468ce9fc
-
-`LOG_03 // VR_MIG_WELDING_SIMULATION`
-<br/>
-<sub>Lincoln Electric VRTEX VR Welding (IMTS)</sub>
-
-</td>
-<td align="center" valign="top" width="50%">
-
-https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
-
-`LOG_04 // RACING_SIMULATOR_TELEMETRY`
-<br/>
-<sub>High-Speed Simulation &amp; Control Testing (IMTS)</sub>
-
-</td>
-</tr>
+<tr><th align="left">Area</th><th align="left">Tools and skills</th></tr>
+<tr><td><b>AI and cloud</b></td><td>NVIDIA NGC, NemoClaw, Google Cloud, Firebase, Cloudflare Workers</td></tr>
+<tr><td><b>Web and app</b></td><td>JavaScript, HTML, CSS, Flutter, Git</td></tr>
+<tr><td><b>Data</b></td><td>SQL, Python, Tableau, spreadsheets, statistics, regression analysis, predictive modeling</td></tr>
+<tr><td><b>IT and security</b></td><td>Linux, networking, system administration, SIEM tools, intrusion detection</td></tr>
+<tr><td><b>Operations</b></td><td>Hospital switchboard, emergency code response, workshop delivery, mentoring</td></tr>
 </table>
 
-<!-- 07: CREDENTIALS -->
+<!-- 05: EDUCATION -->
 
-<h3><img src="./assets/h-credentials.svg" alt="Verified Credentials and Honors" width="100%" /></h3>
+<h3 id="education"><img src="./assets/h-education.svg" alt="Education" width="100%" /></h3>
+
+<img src="./assets/b-extension.svg" alt="Harvard Extension School, Bachelor of Liberal Arts student" width="420" />
+
+<table>
+<tr><th align="left">Degree</th><th align="left">Dates</th></tr>
+<tr><td><b>Bachelor of Liberal Arts</b>, Business Administration, honor roll<br/>Harvard University Extension School</td><td>Jan 2026 – May 2030 (expected)</td></tr>
+<tr><td><b>Associate in Business Administration</b><br/>University of Arizona Global Campus</td><td>Jan 2027 – May 2028 (expected)</td></tr>
+<tr><td><b>Honors Diploma</b>, summa cum laude<br/>North Hardin High School, Radcliff, KY</td><td>Apr 2019</td></tr>
+</table>
+
+**Affiliation:** American Bar Association, Business Law Section member (Aug 2022 – Present)
+
+<!-- 06: CERTIFICATES -->
+
+<h3 id="certificates"><img src="./assets/h-credentials.svg" alt="Certificates" width="100%" /></h3>
 
 <table>
 <tr>
@@ -201,7 +169,7 @@ https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 
 <a href="https://coursera.org/verify/professional-cert/2YSZ15JANGJJ"><img src="./assets/c-advanced-data.svg" alt="Verify the Google Advanced Data Analytics certificate on Coursera" width="100%" /></a>
 
-#### 📊 Google Advanced Data Analytics
+#### Google Advanced Data Analytics
 
 `7 COURSES • JUN 2026`
 
@@ -214,7 +182,7 @@ Statistics, regression analysis, predictive modeling, and machine learning.
 
 <a href="https://coursera.org/verify/professional-cert/CZQ62X3Y6R1W"><img src="./assets/c-data.svg" alt="Verify the Google Data Analytics certificate on Coursera" width="100%" /></a>
 
-#### 📈 Google Data Analytics
+#### Google Data Analytics
 
 `9 COURSES • JUN 2026`
 
@@ -229,7 +197,7 @@ Spreadsheets, SQL, Tableau, and Python for preparing, analyzing, and sharing dat
 
 <a href="https://coursera.org/verify/professional-cert/CL7K9UDR2KYM"><img src="./assets/c-cyber.svg" alt="Verify the Google Cybersecurity certificate on Coursera" width="100%" /></a>
 
-#### 🛡️ Google Cybersecurity
+#### Google Cybersecurity
 
 `9 COURSES • JUN 2026`
 
@@ -242,7 +210,7 @@ Python, Linux, SQL, SIEM tools, and intrusion detection systems.
 
 <a href="https://coursera.org/verify/professional-cert/UW8LXQNR2V50"><img src="./assets/c-it.svg" alt="Verify the Google IT Support certificate on Coursera" width="100%" /></a>
 
-#### 🖥️ Google IT Support
+#### Google IT Support
 
 `6 COURSES • JUN 2026`
 
@@ -252,82 +220,23 @@ Networking, operating systems, system administration, and IT security.
 
 </td>
 </tr>
-<tr>
-<td align="center" valign="top" width="50%">
-
-<img src="./assets/c-bls.svg" alt="" width="100%" />
-
-#### 🫀 Basic Life Support (BLS) Provider
-
-`AMERICAN HEART ASSOCIATION • RENEW BY JUN 2027`
-
-Completed the knowledge and hands-on skills evaluations for CPR and AED.
-
-**[View certificate ↗](./certificates/aha-basic-life-support.pdf)**
-
-</td>
-<td align="center" valign="top" width="50%">
-
-<img src="./assets/c-firstaid.svg" alt="" width="100%" />
-
-#### 🩹 First Aid / CPR / AED (Online)
-
-`AMERICAN RED CROSS • VALID UNTIL MAR 2027`
-
-Completed the online course covering adults, children, and babies.
-
-**[View certificate ↗](./certificates/red-cross-first-aid-cpr-aed.pdf)**
-
-</td>
-</tr>
-<tr>
-<td align="center" valign="top" width="50%">
-
-<img src="./assets/c-alcohol.svg" alt="" width="100%" />
-
-#### 🍸 ServSafe Alcohol
-
-`VALID UNTIL JAN 2027`
-
-National Restaurant Association responsible alcohol service program.
-
-**[View certificate ↗](./certificates/servsafe-alcohol.pdf)**
-
-</td>
-<td align="center" valign="top" width="50%">
-
-<img src="./assets/c-food.svg" alt="" width="100%" />
-
-#### 🍽️ Certified Food Service Employee
-
-`VALID UNTIL JAN 2027`
-
-Lexington-Fayette County Health Department food handler course.
-
-**[View certificate ↗](./certificates/food-service-employee.pdf)**
-
-</td>
-</tr>
-<tr>
-<td align="center" valign="top" colspan="2">
-
-<img src="./assets/a-academic.svg" alt="" width="100%" />
-
-#### 🏛️ Affiliations & Academic Standing
-
-`INSTITUTIONAL RECORDS`
-
-**Harvard University Extension Studies**: Honors Roll
-<br/>
-**American Bar Association**: Business Law Section Member
-
-</td>
-</tr>
 </table>
 
-<!-- 08: CERTIFICATE GALLERY -->
+<table>
+<tr><th align="left">More certificates (click to view)</th><th align="left">Date</th></tr>
+<tr><td><a href="./certificates/aha-basic-life-support.pdf"><b>Basic Life Support (BLS) Provider</b></a><br/>American Heart Association</td><td>Renew by Jun 2027</td></tr>
+<tr><td><a href="./certificates/red-cross-first-aid-cpr-aed.pdf"><b>First Aid / CPR / AED (Online)</b></a><br/>American Red Cross</td><td>Valid until Mar 2027</td></tr>
+<tr><td><a href="./certificates/servsafe-alcohol.pdf"><b>ServSafe Alcohol</b></a><br/>National Restaurant Association</td><td>Valid until Jan 2027</td></tr>
+<tr><td><a href="./certificates/food-service-employee.pdf"><b>Certified Food Service Employee</b></a><br/>Lexington-Fayette County Health Department</td><td>Valid until Jan 2027</td></tr>
+<tr><td><a href="./certificates/harvard-crimson-case-competition-2026.pdf"><b>Global Case Competition 2026</b></a><br/>The Harvard Crimson</td><td>2026</td></tr>
+<tr><td><a href="./certificates/harvard-law-zero-l.pdf"><b>Zero-L</b></a><br/>Harvard Law School Online</td><td>Jul 2025</td></tr>
+<tr><td><a href="./certificates/harvard-mental-well-being.pdf"><b>Mental Well-Being Module</b></a><br/>Harvard University (DCE)</td><td>Dec 2025</td></tr>
+<tr><td><a href="./certificates/harvard-title-ix-training.pdf"><b>Non-Discrimination and Title IX</b></a><br/>Harvard University</td><td>Dec 2025</td></tr>
+</table>
 
-<h3><img src="./assets/h-gallery.svg" alt="Certificate Gallery" width="100%" /></h3>
+<details>
+<summary><b>Show pictures of all 12 certificates</b></summary>
+<br/>
 
 <table>
 <tr>
@@ -335,7 +244,7 @@ Lexington-Fayette County Health Department food handler course.
 
 <a href="./certificates/harvard-law-zero-l.pdf"><img src="./assets/g-harvard-law-zero-l.jpg" alt="Zero-L certificate" width="100%" /></a>
 
-#### ⚖️ Zero-L
+#### Zero-L
 
 `HARVARD LAW SCHOOL ONLINE • JUL 2025`
 
@@ -348,7 +257,7 @@ Completed the Zero-L online program.
 
 <a href="./certificates/harvard-crimson-case-competition-2026.pdf"><img src="./assets/g-harvard-crimson-case-competition-2026.jpg" alt="Global Case Competition 2026 certificate" width="100%" /></a>
 
-#### 🎯 Global Case Competition 2026
+#### Global Case Competition 2026
 
 `THE HARVARD CRIMSON • 2026`
 
@@ -363,7 +272,7 @@ Recognized for active participation, analytical thinking, and creative problem-s
 
 <a href="./certificates/harvard-title-ix-training.pdf"><img src="./assets/g-harvard-title-ix-training.jpg" alt="Non-Discrimination and Title IX certificate" width="100%" /></a>
 
-#### 🤝 Non-Discrimination and Title IX
+#### Non-Discrimination and Title IX
 
 `HARVARD UNIVERSITY • DEC 2025`
 
@@ -376,7 +285,7 @@ Student training on university policies and resources.
 
 <a href="./certificates/harvard-mental-well-being.pdf"><img src="./assets/g-harvard-mental-well-being.jpg" alt="Mental Well-Being Module certificate" width="100%" /></a>
 
-#### 🧠 Mental Well-Being Module
+#### Mental Well-Being Module
 
 `HARVARD UNIVERSITY (DCE) • DEC 2025`
 
@@ -452,38 +361,98 @@ Completed the student well-being training module.
 </tr>
 </table>
 
-<!-- 09: AWARDS -->
+</details>
 
-<h3><img src="./assets/h-awards.svg" alt="Awards" width="100%" /></h3>
+<!-- 07: MUSIC -->
+
+<h3 id="music"><img src="./assets/h-awards.svg" alt="Music and Awards" width="100%" /></h3>
 
 <table>
 <tr>
 <td align="center" valign="top" width="50%">
 
-<img src="./assets/a-music.svg" alt="" width="100%" />
+<img src="./assets/a-macys.svg" alt="" width="100%" />
 
-#### 🎷 KMEA District Concert Assessment
+#### Macy's Thanksgiving Day Parade
 
-`ALL DISTINGUISHED RATINGS`
+`NORTH HARDIN HIGH SCHOOL • 2015`
 
-Earned the highest marks from state adjudicators while performing across multiple ensembles on **saxophone, clarinet, and drumline**.
+Played the **saxophone** in the nationally televised parade in New York City.
 
 </td>
 <td align="center" valign="top" width="50%">
 
-<img src="./assets/a-graduation.svg" alt="" width="100%" />
+<img src="./assets/a-disney.svg" alt="" width="100%" />
 
-#### 🎓 High School Honor Diploma
+#### Walt Disney World Parade
 
-`SUMMA CUM LAUDE • 2019`
+`NORTH HARDIN HIGH SCHOOL • 2016`
 
-**North Hardin High School**
-<br/>
-Radcliff, Kentucky
+Played the **saxophone** in the parade at Walt Disney World in Florida.
+
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" colspan="2">
+
+#### All Distinguished Ratings
+
+`KMEA DISTRICT CONCERT ASSESSMENT`
+
+Earned the highest marks from state adjudicators, performing across multiple ensembles on **saxophone, clarinet and drumline**.
 
 </td>
 </tr>
 </table>
+
+<!-- 08: EVENTS (each video URL needs a blank line above and below to show as a player) -->
+
+<h3 id="events"><img src="./assets/h-logs.svg" alt="Events and Photos" width="100%" /></h3>
+
+<table>
+<tr>
+<td align="center" valign="top" width="50%">
+
+<img src="./artemis-orion.jpg" alt="Artemis III and Orion exhibit" width="380" />
+
+**Artemis III and Orion Crew Systems**
+<br/>
+<sub>Aerospace &amp; Space Exploration Systems Exhibition</sub>
+
+</td>
+<td align="center" valign="top" width="50%">
+
+<img src="./imts-summit.jpg" alt="IMTS Smartforce Student Summit" width="380" />
+
+**IMTS Smartforce Student Summit, Chicago**
+<br/>
+<sub>International Manufacturing Technology Show (100 Years)</sub>
+
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+
+https://github.com/user-attachments/assets/e2bfa00e-9b16-471c-acfb-8806468ce9fc
+
+**VR Welding Simulator**
+<br/>
+<sub>Lincoln Electric VRTEX VR Welding (IMTS)</sub>
+
+</td>
+<td align="center" valign="top" width="50%">
+
+https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
+
+**Racing Simulator**
+<br/>
+<sub>High-Speed Simulation &amp; Control Testing (IMTS)</sub>
+
+</td>
+</tr>
+</table>
+
+**Want to work together?** &nbsp; [Email me](mailto:David.Juni.Works@Outlook.com) &nbsp;•&nbsp; [Connect on LinkedIn](https://www.linkedin.com/in/davidjuni) &nbsp;•&nbsp; [View my resume](./2027%20Updated%20Resume.pdf)
 
 <img src="./assets/footer.svg" alt="End of transmission" width="100%" />
 
