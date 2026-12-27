@@ -196,18 +196,109 @@ https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 <tr>
 <td align="center" valign="top" width="50%">
 
-<img src="./assets/a-certs.svg" alt="" width="100%" />
+<a href="https://coursera.org/verify/professional-cert/2YSZ15JANGJJ"><img src="./assets/c-advanced-data.svg" alt="Verify the Google Advanced Data Analytics certificate on Coursera" width="100%" /></a>
 
-#### 📜 Google Career Certificates (2026)
+#### 📊 Google Advanced Data Analytics
 
-`VERIFIED TECHNICAL CREDENTIALS`
+`7 COURSES • JUN 2026`
 
-**Advanced Data Analytics** • **Data Analytics**
-<br/>
-**Cybersecurity** • **IT Support**
+Statistics, regression analysis, predictive modeling, and machine learning.
+
+**[Verify on Coursera ↗](https://coursera.org/verify/professional-cert/2YSZ15JANGJJ)**
 
 </td>
 <td align="center" valign="top" width="50%">
+
+<a href="https://coursera.org/verify/professional-cert/CZQ62X3Y6R1W"><img src="./assets/c-data.svg" alt="Verify the Google Data Analytics certificate on Coursera" width="100%" /></a>
+
+#### 📈 Google Data Analytics
+
+`9 COURSES • JUN 2026`
+
+Spreadsheets, SQL, Tableau, and Python for preparing, analyzing, and sharing data.
+
+**[Verify on Coursera ↗](https://coursera.org/verify/professional-cert/CZQ62X3Y6R1W)**
+
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+
+<a href="https://coursera.org/verify/professional-cert/CL7K9UDR2KYM"><img src="./assets/c-cyber.svg" alt="Verify the Google Cybersecurity certificate on Coursera" width="100%" /></a>
+
+#### 🛡️ Google Cybersecurity
+
+`9 COURSES • JUN 2026`
+
+Python, Linux, SQL, SIEM tools, and intrusion detection systems.
+
+**[Verify on Coursera ↗](https://coursera.org/verify/professional-cert/CL7K9UDR2KYM)**
+
+</td>
+<td align="center" valign="top" width="50%">
+
+<a href="https://coursera.org/verify/professional-cert/UW8LXQNR2V50"><img src="./assets/c-it.svg" alt="Verify the Google IT Support certificate on Coursera" width="100%" /></a>
+
+#### 🖥️ Google IT Support
+
+`6 COURSES • JUN 2026`
+
+Networking, operating systems, system administration, and IT security.
+
+**[Verify on Coursera ↗](https://coursera.org/verify/professional-cert/UW8LXQNR2V50)**
+
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+
+<img src="./assets/c-bls.svg" alt="" width="100%" />
+
+#### 🫀 Basic Life Support (BLS) Provider
+
+`AMERICAN HEART ASSOCIATION • RENEW BY JUN 2027`
+
+Completed the knowledge and hands-on skills evaluations for CPR and AED.
+
+</td>
+<td align="center" valign="top" width="50%">
+
+<img src="./assets/c-firstaid.svg" alt="" width="100%" />
+
+#### 🩹 First Aid / CPR / AED (Online)
+
+`AMERICAN RED CROSS • VALID UNTIL MAR 2027`
+
+Completed the online course covering adults, children, and babies.
+
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+
+<img src="./assets/c-alcohol.svg" alt="" width="100%" />
+
+#### 🍸 ServSafe Alcohol
+
+`VALID UNTIL JAN 2027`
+
+National Restaurant Association responsible alcohol service program.
+
+</td>
+<td align="center" valign="top" width="50%">
+
+<img src="./assets/c-food.svg" alt="" width="100%" />
+
+#### 🍽️ Certified Food Service Employee
+
+`VALID UNTIL JAN 2027`
+
+Lexington-Fayette County Health Department food handler course.
+
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" colspan="2">
 
 <img src="./assets/a-academic.svg" alt="" width="100%" />
 
