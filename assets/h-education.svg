@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="56" viewBox="0 0 900 56" fill="none" role="img" aria-label="EDUCATION"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090D16"/><stop offset=".5" stop-color="#0F172A"/><stop offset="1" stop-color="#060B14"/></linearGradient>
+<linearGradient id="ln"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#818CF8"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#818CF8" stop-opacity="0"/></linearGradient>
+<linearGradient id="txt"><stop stop-color="#F8FAFC"/><stop offset=".45" stop-color="#38BDF8"/><stop offset=".75" stop-color="#818CF8"/><stop offset="1" stop-color="#F8FAFC"/></linearGradient>
+<radialGradient id="mars" cx=".35" cy=".3" r=".8"><stop stop-color="#FDBA8C"/><stop offset=".45" stop-color="#D9532C"/><stop offset="1" stop-color="#3B0F12"/></radialGradient>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#1E293B" stroke-width=".8" stroke-opacity=".55"/></pattern>
+</defs><clipPath id="c"><rect width="900" height="56" rx="10"/></clipPath><style>.m{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace}.s{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif}
+.p{animation:p 3s infinite ease-in-out}@keyframes p{0%,100%{opacity:.25}50%{opacity:1}}
+.d{stroke-dasharray:6 8;animation:d 1.6s infinite linear}@keyframes d{to{stroke-dashoffset:-28}}
+.r{animation:r 24s infinite linear}@keyframes r{to{transform:rotate(360deg)}}
+.sw{animation:sw 6s infinite linear}@keyframes sw{0%{transform:translateX(-200px)}100%{transform:translateX(900px)}}
+.f{animation:f 6s infinite ease-in-out}@keyframes f{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><g clip-path="url(#c)"><rect width="900" height="56" rx="10" fill="url(#bg)"/><rect width="900" height="56" rx="10" fill="url(#grid)"/><path d="M0 0H92L70 56H0Z" fill="url(#ln)"/><text x="37" y="37" class="m" font-size="24" fill="#060B14" text-anchor="middle" font-weight="800">05</text><text x="112" y="35" class="m" font-size="20" fill="#F8FAFC" text-anchor="start" font-weight="700" letter-spacing="2">EDUCATION</text><circle cx="820" cy="28" r="4" fill="#38BDF8" class="p" style="animation-delay:-0s"/><circle cx="838" cy="28" r="4" fill="#818CF8" class="p" style="animation-delay:-1s"/><circle cx="856" cy="28" r="4" fill="#2DD4BF" class="p" style="animation-delay:-2s"/><rect y="53" width="900" height="3" fill="url(#fade)"/><rect y="53" width="160" height="3" fill="#F8FAFC" opacity=".7" class="sw"/></g><rect x="1" y="1" width="898" height="54" rx="9" stroke="#263449" stroke-width="1.5"/></svg>
