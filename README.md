@@ -6,6 +6,7 @@
 
 <a href="./Juni%2C%20David%20%5BNVIDIA%5D.pdf"><img src="./assets/b-resume.svg" alt="NVIDIA resume" height="44" /></a>
 <a href="./Juni%2C%20David%20%5BGoogle%5D.pdf"><img src="./assets/b-resume-google.svg" alt="Google resume" height="44" /></a>
+<a href="./Juni%2C%20David%20%5BSpotify%5D.pdf"><img src="./assets/b-resume-spotify.svg" alt="Spotify resume" height="44" /></a>
 
 <a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/b-linkedin.svg" alt="LinkedIn" height="44" /></a>
 <a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="./assets/b-scholar.svg" alt="Google Scholar" height="44" /></a>
@@ -454,7 +455,7 @@ https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 </tr>
 </table>
 
-**Want to work together?** &nbsp; [Email me](mailto:David.Juni.Works@Outlook.com) &nbsp;•&nbsp; [Connect on LinkedIn](https://www.linkedin.com/in/davidjuni) &nbsp;•&nbsp; [NVIDIA resume](./Juni%2C%20David%20%5BNVIDIA%5D.pdf) &nbsp;•&nbsp; [Google resume](./Juni%2C%20David%20%5BGoogle%5D.pdf)
+**Want to work together?** &nbsp; [Email me](mailto:David.Juni.Works@Outlook.com) &nbsp;•&nbsp; [LinkedIn](https://www.linkedin.com/in/davidjuni) &nbsp;•&nbsp; Resumes: [NVIDIA](./Juni%2C%20David%20%5BNVIDIA%5D.pdf), [Google](./Juni%2C%20David%20%5BGoogle%5D.pdf), [Spotify](./Juni%2C%20David%20%5BSpotify%5D.pdf)
 
 <img src="./assets/footer.svg" alt="End of transmission" width="100%" />
 
