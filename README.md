@@ -223,6 +223,39 @@ https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 </tr>
 </table>
 
+<!-- 08: AWARDS -->
+
+<h3><img src="./assets/h-awards.svg" alt="Awards" width="100%" /></h3>
+
+<table>
+<tr>
+<td align="center" valign="top" width="50%">
+
+<img src="./assets/a-music.svg" alt="" width="100%" />
+
+#### 🎷 KMEA District Concert Assessment
+
+`ALL DISTINGUISHED RATINGS`
+
+Earned the highest marks from state adjudicators while performing across multiple ensembles on **saxophone, clarinet, and drumline**.
+
+</td>
+<td align="center" valign="top" width="50%">
+
+<img src="./assets/a-graduation.svg" alt="" width="100%" />
+
+#### 🎓 High School Honor Diploma
+
+`SUMMA CUM LAUDE • 2019`
+
+**North Hardin High School**
+<br/>
+Radcliff, Kentucky
+
+</td>
+</tr>
+</table>
+
 <img src="./assets/footer.svg" alt="End of transmission" width="100%" />
 
 </div>
