@@ -314,7 +314,70 @@ Lexington-Fayette County Health Department food handler course.
 </tr>
 </table>
 
-<!-- 08: AWARDS -->
+<!-- 08: CERTIFICATE GALLERY -->
+
+<h3><img src="./assets/h-gallery.svg" alt="Certificate Gallery" width="100%" /></h3>
+
+<table>
+<tr>
+<td align="center" valign="top" width="50%">
+
+<a href="./certificates/harvard-law-zero-l.pdf"><img src="./assets/g-harvard-law-zero-l.jpg" alt="Zero-L certificate" width="100%" /></a>
+
+#### ⚖️ Zero-L
+
+`HARVARD LAW SCHOOL ONLINE • JUL 2025`
+
+Completed the Zero-L online program.
+
+**[View certificate ↗](./certificates/harvard-law-zero-l.pdf)**
+
+</td>
+<td align="center" valign="top" width="50%">
+
+<a href="./certificates/harvard-crimson-case-competition-2026.pdf"><img src="./assets/g-harvard-crimson-case-competition-2026.jpg" alt="Global Case Competition 2026 certificate" width="100%" /></a>
+
+#### 🎯 Global Case Competition 2026
+
+`THE HARVARD CRIMSON • 2026`
+
+Recognized for active participation, analytical thinking, and creative problem-solving.
+
+**[View certificate ↗](./certificates/harvard-crimson-case-competition-2026.pdf)**
+
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+
+<a href="./certificates/harvard-title-ix-training.pdf"><img src="./assets/g-harvard-title-ix-training.jpg" alt="Non-Discrimination and Title IX certificate" width="100%" /></a>
+
+#### 🤝 Non-Discrimination and Title IX
+
+`HARVARD UNIVERSITY • DEC 2025`
+
+Student training on university policies and resources.
+
+**[View certificate ↗](./certificates/harvard-title-ix-training.pdf)**
+
+</td>
+<td align="center" valign="top" width="50%">
+
+<a href="./certificates/harvard-mental-well-being.pdf"><img src="./assets/g-harvard-mental-well-being.jpg" alt="Mental Well-Being Module certificate" width="100%" /></a>
+
+#### 🧠 Mental Well-Being Module
+
+`HARVARD UNIVERSITY (DCE) • DEC 2025`
+
+Completed the student well-being training module.
+
+**[View certificate ↗](./certificates/harvard-mental-well-being.pdf)**
+
+</td>
+</tr>
+</table>
+
+<!-- 09: AWARDS -->
 
 <h3><img src="./assets/h-awards.svg" alt="Awards" width="100%" /></h3>
 
