@@ -1,6 +1,6 @@
 <div align="center">
 
-<picture><source media="(max-width: 600px)" srcset="./assets/spotify/banner-phone.svg" /><img src="./assets/spotify/banner.svg" alt="David &quot;Toan&quot; Juni: Business Administration, Data and Cloud" width="100%" /></picture>
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/banner-phone.svg" /><img src="./assets/spotify/banner.svg" alt="David &quot;Toan&quot; Juni: Business Administration, Data and Cloud" width="100%" /></picture>
 
 <a href="./Juni%2C%20David%20%5BSpotify%5D.pdf"><img src="./assets/spotify/btn-spotify-green.svg" alt="Spotify resume" height="44" /></a>
 <a href="./Juni%2C%20David%20%5BGoogle%5D.pdf"><img src="./assets/spotify/b-google.svg" alt="Google resume" height="44" /></a>
@@ -23,17 +23,17 @@
 
 <!-- ABOUT -->
 
-<h3 id="about"><picture><source media="(max-width: 600px)" srcset="./assets/spotify/h-about-phone.svg" /><img src="./assets/spotify/h-about.svg" alt="About Me" width="100%" /></picture></h3>
+<h3 id="about"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-about-phone.svg" /><img src="./assets/spotify/h-about.svg" alt="About Me" width="100%" /></picture></h3>
 
 Business administration student at **Harvard Extension School** who combines **hospital operations**, **data analytics** and **GPU cloud** work.<br/>
 I build web apps, lead a Google developer community and completed a NASA hackathon project solo.<br/>
 <sub>Lexington, Kentucky</sub>
 
-<picture><source media="(max-width: 600px)" srcset="./assets/spotify/wrapped-phone.svg" /><img src="./assets/spotify/wrapped.svg" alt="2026 Wrapped: 150+ calls routed daily, 15+ workshop students, 18 space datasets, 4 Google certificates" width="100%" /></picture>
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/wrapped-phone.svg" /><img src="./assets/spotify/wrapped.svg" alt="2026 Wrapped: 150+ calls routed daily, 15+ workshop students, 18 space datasets, 4 Google certificates" width="100%" /></picture>
 
 <!-- PROJECTS -->
 
-<h3 id="projects"><picture><source media="(max-width: 600px)" srcset="./assets/spotify/h-projects-phone.svg" /><img src="./assets/spotify/h-projects.svg" alt="Projects" width="100%" /></picture></h3>
+<h3 id="projects"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-projects-phone.svg" /><img src="./assets/spotify/h-projects.svg" alt="Projects" width="100%" /></picture></h3>
 
 <table>
 <tr>
@@ -108,7 +108,7 @@ Work with **NVIDIA NemoClaw**, an open-source stack that adds privacy and securi
 
 <!-- EXPERIENCE -->
 
-<h3 id="experience"><picture><source media="(max-width: 600px)" srcset="./assets/spotify/h-experience-phone.svg" /><img src="./assets/spotify/h-experience.svg" alt="Experience" width="100%" /></picture></h3>
+<h3 id="experience"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-experience-phone.svg" /><img src="./assets/spotify/h-experience.svg" alt="Experience" width="100%" /></picture></h3>
 
 <table>
 <tr>
@@ -132,7 +132,7 @@ Alert the correct **code teams** to respond to emergencies.
 
 <!-- LEADERSHIP -->
 
-<h3 id="leadership"><picture><source media="(max-width: 600px)" srcset="./assets/spotify/h-leadership-phone.svg" /><img src="./assets/spotify/h-leadership.svg" alt="Leadership" width="100%" /></picture></h3>
+<h3 id="leadership"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-leadership-phone.svg" /><img src="./assets/spotify/h-leadership.svg" alt="Leadership" width="100%" /></picture></h3>
 
 <table>
 <tr>
@@ -171,7 +171,7 @@ Recognized for **analytical thinking** and creative problem-solving.
 
 <!-- SKILLS -->
 
-<h3 id="skills"><picture><source media="(max-width: 600px)" srcset="./assets/spotify/h-skills-phone.svg" /><img src="./assets/spotify/h-skills.svg" alt="Skills" width="100%" /></picture></h3>
+<h3 id="skills"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-skills-phone.svg" /><img src="./assets/spotify/h-skills.svg" alt="Skills" width="100%" /></picture></h3>
 
 <table>
 <tr>
@@ -239,7 +239,7 @@ Recognized for **analytical thinking** and creative problem-solving.
 
 <!-- EDUCATION -->
 
-<h3 id="education"><picture><source media="(max-width: 600px)" srcset="./assets/spotify/h-education-phone.svg" /><img src="./assets/spotify/h-education.svg" alt="Education" width="100%" /></picture></h3>
+<h3 id="education"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-education-phone.svg" /><img src="./assets/spotify/h-education.svg" alt="Education" width="100%" /></picture></h3>
 
 <table>
 <tr>
@@ -283,7 +283,7 @@ Graduated with highest honors.
 
 <!-- CERTIFICATES -->
 
-<h3 id="certificates"><picture><source media="(max-width: 600px)" srcset="./assets/spotify/h-certificates-phone.svg" /><img src="./assets/spotify/h-certificates.svg" alt="Certificates" width="100%" /></picture></h3>
+<h3 id="certificates"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-certificates-phone.svg" /><img src="./assets/spotify/h-certificates.svg" alt="Certificates" width="100%" /></picture></h3>
 
 **Google Professional Certificates**
 
@@ -583,7 +583,7 @@ Completed the student well-being training module.
 
 <!-- MUSIC -->
 
-<h3 id="music"><picture><source media="(max-width: 600px)" srcset="./assets/spotify/h-music-phone.svg" /><img src="./assets/spotify/h-music.svg" alt="Music and Performance" width="100%" /></picture></h3>
+<h3 id="music"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-music-phone.svg" /><img src="./assets/spotify/h-music.svg" alt="Music and Performance" width="100%" /></picture></h3>
 
 <table>
 <tr>
@@ -628,7 +628,7 @@ Earned the highest marks from state adjudicators on **saxophone, clarinet and dr
 
 <!-- EVENTS (each video URL needs a blank line above and below to show as a player) -->
 
-<h3 id="events"><picture><source media="(max-width: 600px)" srcset="./assets/spotify/h-events-phone.svg" /><img src="./assets/spotify/h-events.svg" alt="Affiliations and Events" width="100%" /></picture></h3>
+<h3 id="events"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/spotify/h-events-phone.svg" /><img src="./assets/spotify/h-events.svg" alt="Affiliations and Events" width="100%" /></picture></h3>
 
 <table>
 <tr>
