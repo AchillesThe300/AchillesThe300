@@ -29,9 +29,30 @@ Bridging **5+ years of analytical operations** with GPU-accelerated cloud infras
 
 <img src="./assets/stats.svg" alt="5+ years in operations, 18 Mars simulator datasets, 50+ builders trained, 90% live prototype deployment rate" width="100%" />
 
-<!-- 02: FEATURED PROJECT -->
+<!-- 02: FEATURED PROJECTS -->
 
-<h3><img src="./assets/h-featured.svg" alt="Featured System" width="100%" /></h3>
+<h3><img src="./assets/h-featured.svg" alt="Featured Systems" width="100%" /></h3>
+
+<table>
+<tr>
+<td align="center" valign="top" width="840">
+
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="./assets/golden-wok.svg" alt="Golden Wok: restaurant website and AI chat assistant, in English, Chinese, Spanish and French" width="100%" /></a>
+
+#### 🥡 Golden Wok: Restaurant Website
+
+`CURRENT PROJECT • LEXINGTON, KENTUCKY • DEC 2026 – PRESENT`
+
+A website for a Chinese restaurant in Lexington, in **four languages** (English, 中文, Español, Français). Customers can browse the menu, build a pickup or delivery order, see live open hours, and ask an **AI chat assistant** that runs on a **Cloudflare Worker**.
+
+`HTML` &nbsp; `CSS` &nbsp; `JAVASCRIPT` &nbsp; `CLOUDFLARE WORKERS` &nbsp; `ANTHROPIC API`
+
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="./assets/b-gw-site.svg" alt="Visit the Golden Wok website" height="44" /></a>
+<a href="https://github.com/AchillesThe300/Golden-Wok-Website"><img src="./assets/b-gw-code.svg" alt="View the Golden Wok code on GitHub" height="44" /></a>
+
+</td>
+</tr>
+</table>
 
 <table>
 <tr>
