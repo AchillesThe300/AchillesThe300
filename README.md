@@ -59,7 +59,7 @@ A website for a Chinese restaurant in Lexington, in **four languages** (English,
 <tr>
 <td align="center" valign="top" width="840">
 
-<a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="./assets/wall-life.svg" alt="Wall-Life: Mars habitat life simulator, built with data from NASA, ESA, JAXA, CSA and DLR" width="100%" /></a>
+<a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="./assets/wall-life.svg" alt="NASA logo. Wall-Life: Mars habitat life simulator, built with data from NASA, ESA, JAXA, CSA and DLR" width="100%" /></a>
 
 #### Wall-Life: Mars Habitat Simulator
 
@@ -106,7 +106,7 @@ Lead 90-minute workshops that have introduced **15+ students** to Flutter, Fireb
 <tr>
 <td align="center" valign="top" width="50%">
 
-<img src="./assets/a-nvidia.svg" alt="" width="100%" />
+<img src="./assets/a-nvidia.svg" alt="NVIDIA logo" width="100%" />
 
 #### NVIDIA 6G Developer Program
 
