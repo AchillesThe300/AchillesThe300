@@ -31,11 +31,11 @@ Business administration student at **Harvard Extension School** who combines **h
 I build web apps, lead a Google developer community and completed a NASA hackathon project solo.<br/>
 <sub>Lexington, Kentucky</sub>
 
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/now-playing-50-phone.svg" /><img src="./assets/stage/now-playing-50.svg" alt="Now playing: Communication Operator at CommonSpirit Health; Founder of Google Developer Groups at Harvard; GPU Cloud and AI Agents in the NVIDIA 6G Developer Program; Bachelor of Liberal Arts at Harvard Extension School" width="100%" /></picture>
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/now-playing-v3-phone.svg" /><img src="./assets/stage/now-playing-v3.svg" alt="Now playing: Communication Operator at CommonSpirit Health; Founder of Google Developer Groups at Harvard; GPU Cloud and AI Agents in the NVIDIA 6G Developer Program; Bachelor of Liberal Arts at Harvard Extension School" width="100%" /></picture>
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/wrapped-v2-phone.svg" /><img src="./assets/stage/wrapped-v2.svg" alt="2026 Wrapped: 50+ calls routed daily, 15+ workshop students, 18 space datasets, 4 Google certificates" width="100%" /></picture>
 
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/releases-phone.svg" /><img src="./assets/stage/releases.svg" alt="2026 releases: Jan Harvard Extension, Bachelor of Liberal Arts; Jun 4 Google certificates, Data, security and IT; Jul NVIDIA 6G Program, GPU cloud and AI agents; Aug CommonSpirit Health, Communication Operator; Aug Google Dev Groups, Founder at Harvard; Nov Wall-Life, NASA Space Apps Challenge; Dec Golden Wok, Website and AI assistant; Dec Harvard Crimson, Case competition mentor" width="100%" /></picture>
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/releases-v3-phone.svg" /><img src="./assets/stage/releases-v3.svg" alt="2026 releases: Jan Harvard Extension, Bachelor of Liberal Arts; Jun 4 Google certificates, Data, security and IT; Jul NVIDIA 6G Program, GPU cloud and AI agents; Aug CommonSpirit Health, Communication Operator; Aug Google Dev Groups, Founder at Harvard; Nov Wall-Life, NASA Space Apps Challenge; Dec Golden Wok, Website and AI assistant; Dec Harvard Crimson, Case competition mentor" width="100%" /></picture>
 
 <!-- PROJECTS -->
 
@@ -183,7 +183,7 @@ Recognized for **analytical thinking** and creative problem-solving.
 <tr>
 <td align="center" width="840">
 
-<img src="./assets/stage/t-data.svg" alt="Data:" height="34" />
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/s-data-phone.svg" /><img src="./assets/stage/s-data.svg" alt="Data:" width="100%" /></picture><br/>
 <img src="./assets/stage/t-sql.svg" alt="SQL" height="34" />
 <img src="./assets/stage/t-python.svg" alt="Python" height="34" />
 <img src="./assets/stage/t-tableau.svg" alt="Tableau" height="34" />
@@ -197,7 +197,7 @@ Recognized for **analytical thinking** and creative problem-solving.
 <tr>
 <td align="center" width="840">
 
-<img src="./assets/stage/t-ai-and-cloud.svg" alt="AI and cloud:" height="34" />
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/s-ai-and-cloud-phone.svg" /><img src="./assets/stage/s-ai-and-cloud.svg" alt="AI and cloud:" width="100%" /></picture><br/>
 <img src="./assets/stage/t-google-cloud.svg" alt="Google Cloud" height="34" />
 <img src="./assets/stage/t-firebase.svg" alt="Firebase" height="34" />
 <img src="./assets/stage/t-cloudflare-workers.svg" alt="Cloudflare Workers" height="34" />
@@ -209,7 +209,7 @@ Recognized for **analytical thinking** and creative problem-solving.
 <tr>
 <td align="center" width="840">
 
-<img src="./assets/stage/t-web-and-app.svg" alt="Web and app:" height="34" />
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/s-web-and-app-phone.svg" /><img src="./assets/stage/s-web-and-app.svg" alt="Web and app:" width="100%" /></picture><br/>
 <img src="./assets/stage/t-javascript.svg" alt="JavaScript" height="34" />
 <img src="./assets/stage/t-html.svg" alt="HTML" height="34" />
 <img src="./assets/stage/t-css.svg" alt="CSS" height="34" />
@@ -221,7 +221,7 @@ Recognized for **analytical thinking** and creative problem-solving.
 <tr>
 <td align="center" width="840">
 
-<img src="./assets/stage/t-it-and-security.svg" alt="IT and security:" height="34" />
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/s-it-and-security-phone.svg" /><img src="./assets/stage/s-it-and-security.svg" alt="IT and security:" width="100%" /></picture><br/>
 <img src="./assets/stage/t-linux.svg" alt="Linux" height="34" />
 <img src="./assets/stage/t-networking.svg" alt="Networking" height="34" />
 <img src="./assets/stage/t-system-administration.svg" alt="System administration" height="34" />
@@ -233,7 +233,7 @@ Recognized for **analytical thinking** and creative problem-solving.
 <tr>
 <td align="center" width="840">
 
-<img src="./assets/stage/t-operations.svg" alt="Operations:" height="34" />
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/s-operations-phone.svg" /><img src="./assets/stage/s-operations.svg" alt="Operations:" width="100%" /></picture><br/>
 <img src="./assets/stage/t-hospital-switchboard.svg" alt="Hospital switchboard" height="34" />
 <img src="./assets/stage/t-emergency-code-response.svg" alt="Emergency code response" height="34" />
 <img src="./assets/stage/t-workshop-delivery.svg" alt="Workshop delivery" height="34" />
@@ -654,7 +654,7 @@ Explored how **automation and digital tools** are shaping modern production and 
 <tr>
 <td align="center" valign="top" width="408">
 
-<a href="./artemis-orion.jpg"><img src="./assets/stage/artemis-orion.webp" alt="Artemis III and Orion exhibit" width="100%" /></a>
+<a href="./artemis-orion.jpg"><img src="./assets/stage/artemis-orion-framed.webp" alt="Artemis III and Orion exhibit" width="100%" /></a>
 
 **Artemis III and Orion Crew Systems**
 <br/>
@@ -668,7 +668,7 @@ Explored how **automation and digital tools** are shaping modern production and 
 <tr>
 <td align="center" valign="top" width="408">
 
-<a href="./imts-summit.jpg"><img src="./assets/stage/imts-summit.webp" alt="IMTS Smartforce Student Summit" width="100%" /></a>
+<a href="./imts-summit.jpg"><img src="./assets/stage/imts-summit-framed.webp" alt="IMTS Smartforce Student Summit" width="100%" /></a>
 
 **IMTS Smartforce Student Summit, Chicago**
 <br/>
@@ -684,6 +684,8 @@ Explored how **automation and digital tools** are shaping modern production and 
 <tr>
 <td align="center" valign="top" width="408">
 
+<img src="./assets/stage/v-vr.svg" alt="A VR headset and a welding helmet" width="100%" />
+
 https://github.com/user-attachments/assets/e2bfa00e-9b16-471c-acfb-8806468ce9fc
 
 **VR Welding Simulator**
@@ -698,6 +700,8 @@ https://github.com/user-attachments/assets/e2bfa00e-9b16-471c-acfb-8806468ce9fc
 <tr>
 <td align="center" valign="top" width="408">
 
+<img src="./assets/stage/v-race.svg" alt="A race car and a checkered flag" width="100%" />
+
 https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 
 **Racing Simulator**
@@ -710,8 +714,8 @@ https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 
 <br clear="all" />
 
-**Let’s make something together** &nbsp; [Email](mailto:David.Juni.Works@Outlook.com) &nbsp;•&nbsp; [LinkedIn](https://www.linkedin.com/in/davidjuni) &nbsp;•&nbsp; Resumes: [Spotify](./Juni%2C%20David%20%5BSpotify%5D.pdf), [Google](./Juni%2C%20David%20%5BGoogle%5D.pdf), [NVIDIA](./Juni%2C%20David%20%5BNVIDIA%5D.pdf), [Hospital](./Juni%2C%20David%20%5BMyChart%5D.pdf) &nbsp;•&nbsp; [Cover letter](./Juni%2C%20David%20%5BCover%20Letter%5D.pdf)
+**Let’s make something together** &nbsp; [Email](mailto:David.Juni.Works@Outlook.com) &nbsp;•&nbsp; [LinkedIn](https://www.linkedin.com/in/davidjuni) &nbsp;•&nbsp; Resumes: [Spotify](./Juni%2C%20David%20%5BSpotify%5D.pdf), [Google](./Juni%2C%20David%20%5BGoogle%5D.pdf), [NVIDIA](./Juni%2C%20David%20%5BNVIDIA%5D.pdf), [Hospital](./Juni%2C%20David%20%5BMyChart%5D.pdf) &nbsp;•&nbsp; [Cover&nbsp;letter](./Juni%2C%20David%20%5BCover%20Letter%5D.pdf)
 
-<img src="./assets/stage/player.svg" alt="Thanks for listening. David Juni" width="100%" />
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/player-v3-phone.svg" /><img src="./assets/stage/player-v3.svg" alt="Thanks for listening. David Juni" width="100%" /></picture>
 
 </div>
