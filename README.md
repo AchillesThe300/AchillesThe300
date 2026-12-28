@@ -651,7 +651,7 @@ Explored how **automation and digital tools** are shaping modern production and 
 <!-- Four separate boxes: side by side on a computer, stacked on a phone -->
 <table align="left">
 <tr>
-<td align="center" valign="top" width="386">
+<td align="center" valign="top" width="408">
 
 <img src="./artemis-orion.jpg" alt="Artemis III and Orion exhibit" width="100%" />
 
@@ -665,7 +665,7 @@ Explored how **automation and digital tools** are shaping modern production and 
 
 <table align="right">
 <tr>
-<td align="center" valign="top" width="386">
+<td align="center" valign="top" width="408">
 
 <img src="./imts-summit.jpg" alt="IMTS Smartforce Student Summit" width="100%" />
 
@@ -681,7 +681,7 @@ Explored how **automation and digital tools** are shaping modern production and 
 
 <table align="left">
 <tr>
-<td align="center" valign="top" width="386">
+<td align="center" valign="top" width="408">
 
 https://github.com/user-attachments/assets/e2bfa00e-9b16-471c-acfb-8806468ce9fc
 
@@ -695,7 +695,7 @@ https://github.com/user-attachments/assets/e2bfa00e-9b16-471c-acfb-8806468ce9fc
 
 <table align="right">
 <tr>
-<td align="center" valign="top" width="386">
+<td align="center" valign="top" width="408">
 
 https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 
