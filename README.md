@@ -2,15 +2,16 @@
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/banner-phone.svg" /><img src="./assets/stage/banner.svg" alt="David &quot;Toan&quot; Juni: Business Administration, Data and Cloud" width="100%" /></picture>
 
-<a href="./Juni%2C%20David%20%5BSpotify%5D.pdf"><img src="./assets/stage/btn-spotify.svg" alt="Spotify resume" height="44" /></a>
-<a href="./Juni%2C%20David%20%5BGoogle%5D.pdf"><img src="./assets/stage/btn-google.svg" alt="Google resume" height="44" /></a>
-<a href="./Juni%2C%20David%20%5BNVIDIA%5D.pdf"><img src="./assets/stage/btn-nvidia.svg" alt="NVIDIA resume" height="44" /></a>
-<a href="./Juni%2C%20David%20%5BMyChart%5D.pdf"><img src="./assets/stage/btn-hospital.svg" alt="Hospital resume" height="44" /></a>
+<a href="./Juni%2C%20David%20%5BSpotify%5D.pdf"><img src="./assets/stage/btn-spotify.svg" alt="Spotify resume" height="39" /></a>
+<a href="./Juni%2C%20David%20%5BGoogle%5D.pdf"><img src="./assets/stage/btn-google.svg" alt="Google resume" height="39" /></a>
+<a href="./Juni%2C%20David%20%5BNVIDIA%5D.pdf"><img src="./assets/stage/btn-nvidia.svg" alt="NVIDIA resume" height="39" /></a>
+<a href="./Juni%2C%20David%20%5BMyChart%5D.pdf"><img src="./assets/stage/btn-hospital.svg" alt="Hospital resume" height="39" /></a>
+<a href="./Juni%2C%20David%20%5BCover%20Letter%5D.pdf"><img src="./assets/stage/btn-cover-letter.svg" alt="Cover letter" height="39" /></a>
 
-<a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/stage/b-linkedin.svg" alt="LinkedIn" height="44" /></a>
-<a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="./assets/stage/b-scholar.svg" alt="Google Scholar" height="44" /></a>
-<a href="https://orcid.org/0009-0002-7580-9704"><img src="./assets/stage/b-orcid.svg" alt="ORCID" height="44" /></a>
-<a href="mailto:David.Juni.Works@Outlook.com"><img src="./assets/stage/b-email.svg" alt="Email" height="44" /></a>
+<a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/stage/b-linkedin.svg" alt="LinkedIn" height="39" /></a>
+<a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="./assets/stage/b-scholar.svg" alt="Google Scholar" height="39" /></a>
+<a href="https://orcid.org/0009-0002-7580-9704"><img src="./assets/stage/b-orcid.svg" alt="ORCID" height="39" /></a>
+<a href="mailto:David.Juni.Works@Outlook.com"><img src="./assets/stage/b-email.svg" alt="Email" height="39" /></a>
 
 <a href="#about"><img src="./assets/stage/n-about.svg" alt="About" height="32" /></a>
 <a href="#projects"><img src="./assets/stage/n-projects.svg" alt="Projects" height="32" /></a>
@@ -709,7 +710,7 @@ https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 
 <br clear="all" />
 
-**Let’s make something together** &nbsp; [Email](mailto:David.Juni.Works@Outlook.com) &nbsp;•&nbsp; [LinkedIn](https://www.linkedin.com/in/davidjuni) &nbsp;•&nbsp; Resumes: [Spotify](./Juni%2C%20David%20%5BSpotify%5D.pdf), [Google](./Juni%2C%20David%20%5BGoogle%5D.pdf), [NVIDIA](./Juni%2C%20David%20%5BNVIDIA%5D.pdf), [Hospital](./Juni%2C%20David%20%5BMyChart%5D.pdf)
+**Let’s make something together** &nbsp; [Email](mailto:David.Juni.Works@Outlook.com) &nbsp;•&nbsp; [LinkedIn](https://www.linkedin.com/in/davidjuni) &nbsp;•&nbsp; Resumes: [Spotify](./Juni%2C%20David%20%5BSpotify%5D.pdf), [Google](./Juni%2C%20David%20%5BGoogle%5D.pdf), [NVIDIA](./Juni%2C%20David%20%5BNVIDIA%5D.pdf), [Hospital](./Juni%2C%20David%20%5BMyChart%5D.pdf) &nbsp;•&nbsp; [Cover letter](./Juni%2C%20David%20%5BCover%20Letter%5D.pdf)
 
 <img src="./assets/stage/player.svg" alt="Thanks for listening. David Juni" width="100%" />
 
