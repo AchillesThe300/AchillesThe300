@@ -1,6 +1,6 @@
 <div align="center">
 
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/banner-phone.svg" /><img src="./assets/stage/banner.svg" alt="David &quot;Toan&quot; Juni: Business Administration, Data and Cloud" width="100%" /></picture>
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/banner-v2-phone.svg" /><img src="./assets/stage/banner-v2.svg" alt="David &quot;Toan&quot; Juni: Business Administration, Data and Cloud" width="100%" /></picture>
 
 <a href="./Juni%2C%20David%20%5BSpotify%5D.pdf"><img src="./assets/stage/btn-spotify.svg" alt="Spotify resume" height="39" /></a>
 <a href="./Juni%2C%20David%20%5BGoogle%5D.pdf"><img src="./assets/stage/btn-google.svg" alt="Google resume" height="39" /></a>
@@ -25,7 +25,7 @@
 
 <!-- ABOUT -->
 
-<h3 id="about"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-about-phone.svg" /><img src="./assets/stage/h-about.svg" alt="About Me" width="100%" /></picture></h3>
+<h3 id="about"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-about-v2-phone.svg" /><img src="./assets/stage/h-about-v2.svg" alt="About Me" width="100%" /></picture></h3>
 
 Business administration student at **Harvard Extension School** who combines **hospital operations**, **data analytics** and **GPU cloud** work.<br/>
 I build web apps, lead a Google developer community and completed a NASA hackathon project solo.<br/>
@@ -33,13 +33,13 @@ I build web apps, lead a Google developer community and completed a NASA hackath
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/now-playing-50-phone.svg" /><img src="./assets/stage/now-playing-50.svg" alt="Now playing: Communication Operator at CommonSpirit Health; Founder of Google Developer Groups at Harvard; GPU Cloud and AI Agents in the NVIDIA 6G Developer Program; Bachelor of Liberal Arts at Harvard Extension School" width="100%" /></picture>
 
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/wrapped-50-phone.svg" /><img src="./assets/stage/wrapped-50.svg" alt="2026 Wrapped: 50+ calls routed daily, 15+ workshop students, 18 space datasets, 4 Google certificates" width="100%" /></picture>
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/wrapped-v2-phone.svg" /><img src="./assets/stage/wrapped-v2.svg" alt="2026 Wrapped: 50+ calls routed daily, 15+ workshop students, 18 space datasets, 4 Google certificates" width="100%" /></picture>
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/releases-phone.svg" /><img src="./assets/stage/releases.svg" alt="2026 releases: Jan Harvard Extension, Bachelor of Liberal Arts; Jun 4 Google certificates, Data, security and IT; Jul NVIDIA 6G Program, GPU cloud and AI agents; Aug CommonSpirit Health, Communication Operator; Aug Google Dev Groups, Founder at Harvard; Nov Wall-Life, NASA Space Apps Challenge; Dec Golden Wok, Website and AI assistant; Dec Harvard Crimson, Case competition mentor" width="100%" /></picture>
 
 <!-- PROJECTS -->
 
-<h3 id="projects"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-projects-phone.svg" /><img src="./assets/stage/h-projects.svg" alt="Projects" width="100%" /></picture></h3>
+<h3 id="projects"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-projects-v2-phone.svg" /><img src="./assets/stage/h-projects-v2.svg" alt="Projects" width="100%" /></picture></h3>
 
 <table>
 <tr>
@@ -114,13 +114,13 @@ Work with **NVIDIA NemoClaw**, an open-source stack that adds privacy and securi
 
 <!-- EXPERIENCE -->
 
-<h3 id="experience"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-experience-phone.svg" /><img src="./assets/stage/h-experience.svg" alt="Experience" width="100%" /></picture></h3>
+<h3 id="experience"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-experience-v2-phone.svg" /><img src="./assets/stage/h-experience-v2.svg" alt="Experience" width="100%" /></picture></h3>
 
 <table>
 <tr>
 <td align="center" valign="top" colspan="2" width="840">
 
-<img src="./assets/stage/k-commonspirit.svg" alt="CommonSpirit Health" width="100%" />
+<img src="./assets/stage/k-commonspirit-v2.svg" alt="CommonSpirit Health" width="100%" />
 
 **Communication Operator**<br/>
 CommonSpirit Health, Lexington, KY<br/>
@@ -138,13 +138,13 @@ Alert the correct **code teams** to respond to emergencies.
 
 <!-- LEADERSHIP -->
 
-<h3 id="leadership"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-leadership-phone.svg" /><img src="./assets/stage/h-leadership.svg" alt="Leadership" width="100%" /></picture></h3>
+<h3 id="leadership"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-leadership-v2-phone.svg" /><img src="./assets/stage/h-leadership-v2.svg" alt="Leadership" width="100%" /></picture></h3>
 
 <table>
 <tr>
 <td align="center" valign="top" width="840">
 
-<img src="./assets/stage/k-google-wide.svg" alt="Google" width="100%" />
+<img src="./assets/stage/k-google-wide-v2.svg" alt="Google" width="100%" />
 
 **Founder, Google Developer Groups on Campus**<br/>
 Harvard University<br/>
@@ -161,7 +161,7 @@ Maintain structured project repositories, with **90% of workshop prototypes** de
 <tr>
 <td align="center" valign="top" width="840">
 
-<img src="./assets/stage/k-crimson-wide.svg" alt="Harvard Crimson Global Case Competition" width="100%" />
+<img src="./assets/stage/k-crimson-wide-v2.svg" alt="Harvard Crimson Global Case Competition" width="100%" />
 
 **Participant and Mentor**<br/>
 Harvard Crimson Global Case Competition<br/>
@@ -177,7 +177,7 @@ Recognized for **analytical thinking** and creative problem-solving.
 
 <!-- SKILLS -->
 
-<h3 id="skills"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-skills-phone.svg" /><img src="./assets/stage/h-skills.svg" alt="Skills" width="100%" /></picture></h3>
+<h3 id="skills"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-skills-v2-phone.svg" /><img src="./assets/stage/h-skills-v2.svg" alt="Skills" width="100%" /></picture></h3>
 
 <table>
 <tr>
@@ -245,13 +245,13 @@ Recognized for **analytical thinking** and creative problem-solving.
 
 <!-- EDUCATION -->
 
-<h3 id="education"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-education-phone.svg" /><img src="./assets/stage/h-education.svg" alt="Education" width="100%" /></picture></h3>
+<h3 id="education"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-education-v2-phone.svg" /><img src="./assets/stage/h-education-v2.svg" alt="Education" width="100%" /></picture></h3>
 
 <table>
 <tr>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/stage/k-hes.svg" alt="Harvard Extension School" width="100%" />
+<img src="./assets/stage/k-hes-v2.svg" alt="Harvard Extension School" width="100%" />
 
 **Bachelor of Liberal Arts**<br/>
 Harvard University Extension School<br/>
@@ -262,7 +262,7 @@ Field of study: Business Administration. Honor roll.
 </td>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/stage/k-uagc.svg" alt="The University of Arizona Global Campus" width="100%" />
+<img src="./assets/stage/k-uagc-v2.svg" alt="The University of Arizona Global Campus" width="100%" />
 
 **Associate in Business Administration**<br/>
 University of Arizona Global Campus<br/>
@@ -273,7 +273,7 @@ University of Arizona Global Campus<br/>
 <tr>
 <td align="center" valign="top" colspan="2" width="840">
 
-<img src="./assets/stage/k-diploma.svg" alt="Honors medal" width="100%" />
+<img src="./assets/stage/k-diploma-v2.svg" alt="Honors medal" width="100%" />
 
 **Honors Diploma, Summa Cum Laude**<br/>
 North Hardin High School, Radcliff, KY<br/>
@@ -287,7 +287,7 @@ Graduated with highest honors.
 
 <!-- CERTIFICATES -->
 
-<h3 id="certificates"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-certificates-phone.svg" /><img src="./assets/stage/h-certificates.svg" alt="Certificates" width="100%" /></picture></h3>
+<h3 id="certificates"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-certificates-v2-phone.svg" /><img src="./assets/stage/h-certificates-v2.svg" alt="Certificates" width="100%" /></picture></h3>
 
 **Google Professional Certificates**
 
@@ -295,7 +295,7 @@ Graduated with highest honors.
 <tr>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/stage/k-advanced.svg" alt="" width="100%" />
+<img src="./assets/stage/k-advanced-v2.svg" alt="" width="100%" />
 
 **Advanced Data Analytics**<br/>
 <sub>Google, Jun 2026</sub>
@@ -307,7 +307,7 @@ Statistics, regression, predictive modeling and machine learning.
 </td>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/stage/k-data.svg" alt="" width="100%" />
+<img src="./assets/stage/k-data-v2.svg" alt="" width="100%" />
 
 **Data Analytics**<br/>
 <sub>Google, Jun 2026</sub>
@@ -321,7 +321,7 @@ Spreadsheets, SQL, Tableau and Python, with a case study.
 <tr>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/stage/k-cyber.svg" alt="" width="100%" />
+<img src="./assets/stage/k-cyber-v2.svg" alt="" width="100%" />
 
 **Cybersecurity**<br/>
 <sub>Google, Jun 2026</sub>
@@ -333,7 +333,7 @@ Python, Linux, SQL, SIEM tools and intrusion detection.
 </td>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/stage/k-it.svg" alt="" width="100%" />
+<img src="./assets/stage/k-it-v2.svg" alt="" width="100%" />
 
 **IT Support**<br/>
 <sub>Google, Jun 2026</sub>
@@ -352,7 +352,7 @@ Networking, operating systems and system administration.
 <tr>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/stage/k-aha.svg" alt="American Heart Association" width="100%" />
+<img src="./assets/stage/k-aha-v2.svg" alt="American Heart Association" width="100%" />
 
 **<a href="./certificates/aha-basic-life-support.pdf">Basic Life Support (BLS) Provider</a>**<br/>
 American Heart Association<br/>
@@ -363,7 +363,7 @@ Completed the knowledge and hands-on skills evaluations for CPR and AED.
 </td>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/stage/k-zerol.svg" alt="Zero-L" width="100%" />
+<img src="./assets/stage/k-zerol-v2.svg" alt="Zero-L" width="100%" />
 
 **<a href="./certificates/harvard-law-zero-l.pdf">Zero-L</a>**<br/>
 Harvard Law School Online<br/>
@@ -376,7 +376,7 @@ Online introduction to the foundations of U.S. law.
 <tr>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/stage/k-harvard.svg" alt="Harvard University" width="100%" />
+<img src="./assets/stage/k-harvard-v2.svg" alt="Harvard University" width="100%" />
 
 **<a href="./certificates/harvard-title-ix-training.pdf">Non-Discrimination and Title IX</a>**<br/>
 Harvard University<br/>
@@ -387,7 +387,7 @@ Completed student training on university policies and resources.
 </td>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/stage/k-calm.svg" alt="Well-being" width="100%" />
+<img src="./assets/stage/k-calm-v2.svg" alt="Well-being" width="100%" />
 
 **<a href="./certificates/harvard-mental-well-being.pdf">Mental Well-Being Module</a>**<br/>
 Harvard University (DCE)<br/>
@@ -407,7 +407,7 @@ Completed the student well-being training module.
 <tr>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/stage/k-crimson.svg" alt="Harvard Crimson Global Case Competition" width="100%" />
+<img src="./assets/stage/k-crimson-v2.svg" alt="Harvard Crimson Global Case Competition" width="100%" />
 
 **<a href="./certificates/harvard-crimson-case-competition-2026.pdf">Global Case Competition 2026</a>**<br/>
 The Harvard Crimson<br/>
@@ -418,7 +418,7 @@ Recognized for participation, analytical thinking and creative problem-solving.
 </td>
 <td align="center" valign="top" width="420">
 
-<img src="./assets/stage/k-glass.svg" alt="Alcohol service" width="100%" />
+<img src="./assets/stage/k-glass-v2.svg" alt="Alcohol service" width="100%" />
 
 **<a href="./certificates/servsafe-alcohol.pdf">ServSafe Alcohol</a>**<br/>
 National Restaurant Association<br/>
@@ -431,7 +431,7 @@ Responsible alcohol service program.
 <tr>
 <td align="center" valign="top" colspan="2" width="840">
 
-<img src="./assets/stage/k-food.svg" alt="Food service" width="50%" />
+<img src="./assets/stage/k-food-v2.svg" alt="Food service" width="50%" />
 
 **<a href="./certificates/food-service-employee.pdf">Certified Food Service Employee</a>**<br/>
 Lexington-Fayette County Health Department<br/>
@@ -569,7 +569,7 @@ Completed the student well-being training module.
 
 <!-- MUSIC -->
 
-<h3 id="music"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-music-phone.svg" /><img src="./assets/stage/h-music.svg" alt="Music and Performance" width="100%" /></picture></h3>
+<h3 id="music"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-music-v2-phone.svg" /><img src="./assets/stage/h-music-v2.svg" alt="Music and Performance" width="100%" /></picture></h3>
 
 <table>
 <tr>
@@ -600,7 +600,7 @@ Played the **saxophone** in the parade at Walt Disney World in Florida.
 <tr>
 <td align="center" valign="top" colspan="2" width="840">
 
-<img src="./assets/stage/k-kmea.svg" alt="Kentucky Music Educators Association" width="100%" />
+<img src="./assets/stage/k-kmea-v2.svg" alt="Kentucky Music Educators Association" width="100%" />
 
 **All Distinguished Ratings**<br/>
 KMEA District Concert Assessment<br/>
@@ -614,13 +614,13 @@ Earned the highest marks from state adjudicators on **saxophone, clarinet and dr
 
 <!-- EVENTS (each video URL needs a blank line above and below to show as a player) -->
 
-<h3 id="events"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-events-phone.svg" /><img src="./assets/stage/h-events.svg" alt="Affiliations and Events" width="100%" /></picture></h3>
+<h3 id="events"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-events-v2-phone.svg" /><img src="./assets/stage/h-events-v2.svg" alt="Affiliations and Events" width="100%" /></picture></h3>
 
 <table>
 <tr>
 <td align="center" valign="top" width="840">
 
-<img src="./assets/stage/k-aba-wide.svg" alt="American Bar Association" width="100%" />
+<img src="./assets/stage/k-aba-wide-v2.svg" alt="American Bar Association" width="100%" />
 
 **Business Law Section Member**<br/>
 American Bar Association<br/>
@@ -635,7 +635,7 @@ Belong to a national network of business law professionals.
 <tr>
 <td align="center" valign="top" width="840">
 
-<img src="./assets/stage/k-imts-wide.svg" alt="IMTS" width="100%" />
+<img src="./assets/stage/k-imts-wide-v2.svg" alt="IMTS" width="100%" />
 
 **IMTS Smartforce Student Summit**<br/>
 International Manufacturing Technology Show<br/>
@@ -654,7 +654,7 @@ Explored how **automation and digital tools** are shaping modern production and 
 <tr>
 <td align="center" valign="top" width="408">
 
-<img src="./artemis-orion.jpg" alt="Artemis III and Orion exhibit" width="100%" />
+<a href="./artemis-orion.jpg"><img src="./assets/stage/artemis-orion.webp" alt="Artemis III and Orion exhibit" width="100%" /></a>
 
 **Artemis III and Orion Crew Systems**
 <br/>
@@ -668,7 +668,7 @@ Explored how **automation and digital tools** are shaping modern production and 
 <tr>
 <td align="center" valign="top" width="408">
 
-<img src="./imts-summit.jpg" alt="IMTS Smartforce Student Summit" width="100%" />
+<a href="./imts-summit.jpg"><img src="./assets/stage/imts-summit.webp" alt="IMTS Smartforce Student Summit" width="100%" /></a>
 
 **IMTS Smartforce Student Summit, Chicago**
 <br/>
