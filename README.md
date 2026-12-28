@@ -72,7 +72,7 @@ Added an **AI chat assistant** using JavaScript, Cloudflare Workers and the Anth
 <tr>
 <td align="center" valign="top" width="840">
 
-<a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="./assets/stage/p-wall-life.svg" alt="NASA logo. Wall-Life: Mars habitat simulator" width="100%" /></a>
+<a href="https://achillesthe300.github.io/NASA-Wall-Life/"><img src="./assets/stage/p-wall-life.svg" alt="NASA logo. Wall-Life: Mars habitat simulator" width="100%" /></a>
 
 **Wall-Life: Mars Habitat Simulator**<br/>
 NASA Space Apps Challenge &nbsp;•&nbsp; Nov 2026
@@ -88,7 +88,7 @@ Completed the whole project **solo** while competing against multi-person teams.
 <tr>
 <td align="center">
 
-<a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="./assets/stage/b-launch.svg" alt="Launch the Wall-Life simulator" height="48" /></a>
+<a href="https://achillesthe300.github.io/NASA-Wall-Life/"><img src="./assets/stage/b-launch.svg" alt="Launch the Wall-Life simulator" height="48" /></a>
 <a href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project"><img src="./assets/stage/b-brief.svg" alt="Wall-Life mission brief" height="48" /></a>
 
 </td>
