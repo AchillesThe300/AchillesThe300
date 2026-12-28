@@ -648,9 +648,10 @@ Explored how **automation and digital tools** are shaping modern production and 
 </tr>
 </table>
 
-<table>
+<!-- Four separate boxes: side by side on a computer, stacked on a phone -->
+<table align="left">
 <tr>
-<td align="center" valign="top" width="50%">
+<td align="center" valign="top" width="408">
 
 <img src="./artemis-orion.jpg" alt="Artemis III and Orion exhibit" width="100%" />
 
@@ -659,7 +660,12 @@ Explored how **automation and digital tools** are shaping modern production and 
 <sub>Aerospace &amp; Space Exploration Systems Exhibition</sub>
 
 </td>
-<td align="center" valign="top" width="50%">
+</tr>
+</table>
+
+<table align="right">
+<tr>
+<td align="center" valign="top" width="408">
 
 <img src="./imts-summit.jpg" alt="IMTS Smartforce Student Summit" width="100%" />
 
@@ -669,8 +675,13 @@ Explored how **automation and digital tools** are shaping modern production and 
 
 </td>
 </tr>
+</table>
+
+<br clear="all" />
+
+<table align="left">
 <tr>
-<td align="center" valign="top" width="50%">
+<td align="center" valign="top" width="408">
 
 https://github.com/user-attachments/assets/e2bfa00e-9b16-471c-acfb-8806468ce9fc
 
@@ -679,7 +690,12 @@ https://github.com/user-attachments/assets/e2bfa00e-9b16-471c-acfb-8806468ce9fc
 <sub>Lincoln Electric VRTEX VR Welding (IMTS)</sub>
 
 </td>
-<td align="center" valign="top" width="50%">
+</tr>
+</table>
+
+<table align="right">
+<tr>
+<td align="center" valign="top" width="408">
 
 https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 
@@ -690,6 +706,8 @@ https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 </td>
 </tr>
 </table>
+
+<br clear="all" />
 
 **Let’s make something together** &nbsp; [Email](mailto:David.Juni.Works@Outlook.com) &nbsp;•&nbsp; [LinkedIn](https://www.linkedin.com/in/davidjuni) &nbsp;•&nbsp; Resumes: [Spotify](./Juni%2C%20David%20%5BSpotify%5D.pdf), [Google](./Juni%2C%20David%20%5BGoogle%5D.pdf), [NVIDIA](./Juni%2C%20David%20%5BNVIDIA%5D.pdf), [Hospital](./Juni%2C%20David%20%5BMyChart%5D.pdf)
 
