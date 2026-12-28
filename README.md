@@ -2,16 +2,16 @@
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/banner-v2-phone.svg" /><img src="./assets/stage/banner-v2.svg" alt="David &quot;Toan&quot; Juni: Business Administration, Data and Cloud" width="100%" /></picture>
 
-<a href="./Juni%2C%20David%20%5BSpotify%5D.pdf"><img src="./assets/stage/btn-spotify.svg" alt="Spotify Resume" height="42" /></a>
-<a href="./Juni%2C%20David%20%5BGoogle%5D.pdf"><img src="./assets/stage/btn-google.svg" alt="Google Resume" height="42" /></a>
-<a href="./Juni%2C%20David%20%5BNVIDIA%5D.pdf"><img src="./assets/stage/btn-nvidia.svg" alt="NVIDIA Resume" height="42" /></a>
-<a href="./Juni%2C%20David%20%5BMyChart%5D.pdf"><img src="./assets/stage/btn-mychart.svg" alt="MyChart Resume" height="42" /></a>
-<a href="./Juni%2C%20David%20%5BCover%20Letter%5D.pdf"><img src="./assets/stage/btn-cover-letter.svg" alt="Cover Letter" height="42" /></a>
+<a href="./Juni%2C%20David%20%5BSpotify%5D.pdf"><img src="./assets/stage/btn-spotify.svg" alt="Spotify Resume" height="44" /></a>
+<a href="./Juni%2C%20David%20%5BGoogle%5D.pdf"><img src="./assets/stage/btn-google.svg" alt="Google Resume" height="44" /></a>
+<a href="./Juni%2C%20David%20%5BNVIDIA%5D.pdf"><img src="./assets/stage/btn-nvidia.svg" alt="NVIDIA Resume" height="44" /></a>
+<a href="./Juni%2C%20David%20%5BMyChart%5D.pdf"><img src="./assets/stage/btn-mychart.svg" alt="MyChart Resume" height="44" /></a>
+<a href="./Juni%2C%20David%20%5BCover%20Letter%5D.pdf"><img src="./assets/stage/btn-cover-letter.svg" alt="Cover Letter" height="44" /></a>
 
-<a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/stage/b-linkedin.svg" alt="LinkedIn" height="42" /></a>
-<a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="./assets/stage/b-scholar.svg" alt="Google Scholar" height="42" /></a>
-<a href="https://orcid.org/0009-0002-7580-9704"><img src="./assets/stage/b-orcid.svg" alt="ORCID" height="42" /></a>
-<a href="mailto:David.Juni.Works@Outlook.com"><img src="./assets/stage/b-email.svg" alt="Email" height="42" /></a>
+<a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/stage/b-linkedin.svg" alt="LinkedIn" height="44" /></a>
+<a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="./assets/stage/b-scholar.svg" alt="Google Scholar" height="44" /></a>
+<a href="https://orcid.org/0009-0002-7580-9704"><img src="./assets/stage/b-orcid.svg" alt="ORCID" height="44" /></a>
+<a href="mailto:David.Juni.Works@Outlook.com"><img src="./assets/stage/b-email.svg" alt="Email" height="44" /></a>
 
 <a href="#about"><img src="./assets/stage/n-about.svg" alt="About" height="38" /></a>
 <a href="#projects"><img src="./assets/stage/n-projects.svg" alt="Projects" height="38" /></a>
@@ -61,8 +61,8 @@ Added an **AI chat assistant** using JavaScript, Cloudflare Workers and the Anth
 <tr>
 <td align="center">
 
-<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="./assets/stage/b-site.svg" alt="Visit the Golden Wok website" height="44" /></a>
-<a href="https://github.com/AchillesThe300/Golden-Wok-Website"><img src="./assets/stage/b-code.svg" alt="View the Golden Wok code" height="44" /></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="./assets/stage/b-site.svg" alt="Visit the Golden Wok website" height="48" /></a>
+<a href="https://github.com/AchillesThe300/Golden-Wok-Website"><img src="./assets/stage/b-code.svg" alt="View the Golden Wok code" height="48" /></a>
 
 </td>
 </tr>
@@ -88,8 +88,8 @@ Completed the whole project **solo** while competing against multi-person teams.
 <tr>
 <td align="center">
 
-<a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="./assets/stage/b-launch.svg" alt="Launch the Wall-Life simulator" height="44" /></a>
-<a href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project"><img src="./assets/stage/b-brief.svg" alt="Wall-Life mission brief" height="44" /></a>
+<a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="./assets/stage/b-launch.svg" alt="Launch the Wall-Life simulator" height="48" /></a>
+<a href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project"><img src="./assets/stage/b-brief.svg" alt="Wall-Life mission brief" height="48" /></a>
 
 </td>
 </tr>
@@ -184,13 +184,13 @@ Recognized for **analytical thinking** and creative problem-solving.
 <td align="center" width="840">
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/s-data-phone.svg" /><img src="./assets/stage/s-data.svg" alt="Data:" width="100%" /></picture><br/>
-<img src="./assets/stage/t-sql.svg" alt="SQL" height="34" />
-<img src="./assets/stage/t-python.svg" alt="Python" height="34" />
-<img src="./assets/stage/t-tableau.svg" alt="Tableau" height="34" />
-<img src="./assets/stage/t-spreadsheets.svg" alt="Spreadsheets" height="34" />
-<img src="./assets/stage/t-statistics.svg" alt="Statistics" height="34" />
-<img src="./assets/stage/t-regression-analysis.svg" alt="Regression analysis" height="34" />
-<img src="./assets/stage/t-predictive-modeling.svg" alt="Predictive modeling" height="34" />
+<img src="./assets/stage/t-sql.svg" alt="SQL" height="38" />
+<img src="./assets/stage/t-python.svg" alt="Python" height="38" />
+<img src="./assets/stage/t-tableau.svg" alt="Tableau" height="38" />
+<img src="./assets/stage/t-spreadsheets.svg" alt="Spreadsheets" height="38" />
+<img src="./assets/stage/t-statistics.svg" alt="Statistics" height="38" />
+<img src="./assets/stage/t-regression-analysis.svg" alt="Regression analysis" height="38" />
+<img src="./assets/stage/t-predictive-modeling.svg" alt="Predictive modeling" height="38" />
 
 </td>
 </tr>
@@ -198,11 +198,11 @@ Recognized for **analytical thinking** and creative problem-solving.
 <td align="center" width="840">
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/s-ai-and-cloud-phone.svg" /><img src="./assets/stage/s-ai-and-cloud.svg" alt="AI and cloud:" width="100%" /></picture><br/>
-<img src="./assets/stage/t-google-cloud.svg" alt="Google Cloud" height="34" />
-<img src="./assets/stage/t-firebase.svg" alt="Firebase" height="34" />
-<img src="./assets/stage/t-cloudflare-workers.svg" alt="Cloudflare Workers" height="34" />
-<img src="./assets/stage/t-nvidia-ngc.svg" alt="NVIDIA NGC" height="34" />
-<img src="./assets/stage/t-nemoclaw.svg" alt="NemoClaw" height="34" />
+<img src="./assets/stage/t-google-cloud.svg" alt="Google Cloud" height="38" />
+<img src="./assets/stage/t-firebase.svg" alt="Firebase" height="38" />
+<img src="./assets/stage/t-cloudflare-workers.svg" alt="Cloudflare Workers" height="38" />
+<img src="./assets/stage/t-nvidia-ngc.svg" alt="NVIDIA NGC" height="38" />
+<img src="./assets/stage/t-nemoclaw.svg" alt="NemoClaw" height="38" />
 
 </td>
 </tr>
@@ -210,11 +210,11 @@ Recognized for **analytical thinking** and creative problem-solving.
 <td align="center" width="840">
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/s-web-and-app-phone.svg" /><img src="./assets/stage/s-web-and-app.svg" alt="Web and app:" width="100%" /></picture><br/>
-<img src="./assets/stage/t-javascript.svg" alt="JavaScript" height="34" />
-<img src="./assets/stage/t-html.svg" alt="HTML" height="34" />
-<img src="./assets/stage/t-css.svg" alt="CSS" height="34" />
-<img src="./assets/stage/t-flutter.svg" alt="Flutter" height="34" />
-<img src="./assets/stage/t-git.svg" alt="Git" height="34" />
+<img src="./assets/stage/t-javascript.svg" alt="JavaScript" height="38" />
+<img src="./assets/stage/t-html.svg" alt="HTML" height="38" />
+<img src="./assets/stage/t-css.svg" alt="CSS" height="38" />
+<img src="./assets/stage/t-flutter.svg" alt="Flutter" height="38" />
+<img src="./assets/stage/t-git.svg" alt="Git" height="38" />
 
 </td>
 </tr>
@@ -222,11 +222,11 @@ Recognized for **analytical thinking** and creative problem-solving.
 <td align="center" width="840">
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/s-it-and-security-phone.svg" /><img src="./assets/stage/s-it-and-security.svg" alt="IT and security:" width="100%" /></picture><br/>
-<img src="./assets/stage/t-linux.svg" alt="Linux" height="34" />
-<img src="./assets/stage/t-networking.svg" alt="Networking" height="34" />
-<img src="./assets/stage/t-system-administration.svg" alt="System administration" height="34" />
-<img src="./assets/stage/t-siem-tools.svg" alt="SIEM tools" height="34" />
-<img src="./assets/stage/t-intrusion-detection.svg" alt="Intrusion detection" height="34" />
+<img src="./assets/stage/t-linux.svg" alt="Linux" height="38" />
+<img src="./assets/stage/t-networking.svg" alt="Networking" height="38" />
+<img src="./assets/stage/t-system-administration.svg" alt="System administration" height="38" />
+<img src="./assets/stage/t-siem-tools.svg" alt="SIEM tools" height="38" />
+<img src="./assets/stage/t-intrusion-detection.svg" alt="Intrusion detection" height="38" />
 
 </td>
 </tr>
@@ -234,10 +234,10 @@ Recognized for **analytical thinking** and creative problem-solving.
 <td align="center" width="840">
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/s-operations-phone.svg" /><img src="./assets/stage/s-operations.svg" alt="Operations:" width="100%" /></picture><br/>
-<img src="./assets/stage/t-hospital-switchboard.svg" alt="Hospital switchboard" height="34" />
-<img src="./assets/stage/t-emergency-code-response.svg" alt="Emergency code response" height="34" />
-<img src="./assets/stage/t-workshop-delivery.svg" alt="Workshop delivery" height="34" />
-<img src="./assets/stage/t-mentoring.svg" alt="Mentoring" height="34" />
+<img src="./assets/stage/t-hospital-switchboard.svg" alt="Hospital switchboard" height="38" />
+<img src="./assets/stage/t-emergency-code-response.svg" alt="Emergency code response" height="38" />
+<img src="./assets/stage/t-workshop-delivery.svg" alt="Workshop delivery" height="38" />
+<img src="./assets/stage/t-mentoring.svg" alt="Mentoring" height="38" />
 
 </td>
 </tr>
@@ -302,7 +302,8 @@ Graduated with highest honors.
 
 Statistics, regression, predictive modeling and machine learning.
 
-**[View&nbsp;↗](./certificates/google-advanced-data-analytics.pdf)** &nbsp;•&nbsp; **[Verify&nbsp;↗](https://coursera.org/verify/professional-cert/2YSZ15JANGJJ)**
+<a href="./certificates/google-advanced-data-analytics.pdf"><img src="./assets/stage/b-view.svg" alt="View the certificate" height="38" /></a>
+<a href="https://coursera.org/verify/professional-cert/2YSZ15JANGJJ"><img src="./assets/stage/b-verify.svg" alt="Verify on Coursera" height="38" /></a>
 
 </td>
 <td align="center" valign="top" width="420">
@@ -314,7 +315,8 @@ Statistics, regression, predictive modeling and machine learning.
 
 Spreadsheets, SQL, Tableau and Python, with a case study.
 
-**[View&nbsp;↗](./certificates/google-data-analytics.pdf)** &nbsp;•&nbsp; **[Verify&nbsp;↗](https://coursera.org/verify/professional-cert/CZQ62X3Y6R1W)**
+<a href="./certificates/google-data-analytics.pdf"><img src="./assets/stage/b-view.svg" alt="View the certificate" height="38" /></a>
+<a href="https://coursera.org/verify/professional-cert/CZQ62X3Y6R1W"><img src="./assets/stage/b-verify.svg" alt="Verify on Coursera" height="38" /></a>
 
 </td>
 </tr>
@@ -328,7 +330,8 @@ Spreadsheets, SQL, Tableau and Python, with a case study.
 
 Python, Linux, SQL, SIEM tools and intrusion detection.
 
-**[View&nbsp;↗](./certificates/google-cybersecurity.pdf)** &nbsp;•&nbsp; **[Verify&nbsp;↗](https://coursera.org/verify/professional-cert/CL7K9UDR2KYM)**
+<a href="./certificates/google-cybersecurity.pdf"><img src="./assets/stage/b-view.svg" alt="View the certificate" height="38" /></a>
+<a href="https://coursera.org/verify/professional-cert/CL7K9UDR2KYM"><img src="./assets/stage/b-verify.svg" alt="Verify on Coursera" height="38" /></a>
 
 </td>
 <td align="center" valign="top" width="420">
@@ -340,7 +343,8 @@ Python, Linux, SQL, SIEM tools and intrusion detection.
 
 Networking, operating systems and system administration.
 
-**[View&nbsp;↗](./certificates/google-it-support.pdf)** &nbsp;•&nbsp; **[Verify&nbsp;↗](https://coursera.org/verify/professional-cert/UW8LXQNR2V50)**
+<a href="./certificates/google-it-support.pdf"><img src="./assets/stage/b-view.svg" alt="View the certificate" height="38" /></a>
+<a href="https://coursera.org/verify/professional-cert/UW8LXQNR2V50"><img src="./assets/stage/b-verify.svg" alt="Verify on Coursera" height="38" /></a>
 
 </td>
 </tr>
@@ -714,7 +718,16 @@ https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 
 <br clear="all" />
 
-**Let’s make something together** &nbsp; [Email](mailto:David.Juni.Works@Outlook.com) &nbsp;•&nbsp; [LinkedIn](https://www.linkedin.com/in/davidjuni) &nbsp;•&nbsp; Resumes: [Spotify](./Juni%2C%20David%20%5BSpotify%5D.pdf), [Google](./Juni%2C%20David%20%5BGoogle%5D.pdf), [NVIDIA](./Juni%2C%20David%20%5BNVIDIA%5D.pdf), [MyChart](./Juni%2C%20David%20%5BMyChart%5D.pdf) &nbsp;•&nbsp; [Cover&nbsp;Letter](./Juni%2C%20David%20%5BCover%20Letter%5D.pdf)
+**Let’s make something together**
+
+<a href="mailto:David.Juni.Works@Outlook.com"><img src="./assets/stage/b-email.svg" alt="Email" height="42" /></a>
+<a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/stage/b-linkedin.svg" alt="LinkedIn" height="42" /></a>
+
+<a href="./Juni%2C%20David%20%5BSpotify%5D.pdf"><img src="./assets/stage/btn-spotify.svg" alt="Spotify Resume" height="42" /></a>
+<a href="./Juni%2C%20David%20%5BGoogle%5D.pdf"><img src="./assets/stage/btn-google.svg" alt="Google Resume" height="42" /></a>
+<a href="./Juni%2C%20David%20%5BNVIDIA%5D.pdf"><img src="./assets/stage/btn-nvidia.svg" alt="NVIDIA Resume" height="42" /></a>
+<a href="./Juni%2C%20David%20%5BMyChart%5D.pdf"><img src="./assets/stage/btn-mychart.svg" alt="MyChart Resume" height="42" /></a>
+<a href="./Juni%2C%20David%20%5BCover%20Letter%5D.pdf"><img src="./assets/stage/btn-cover-letter.svg" alt="Cover Letter" height="42" /></a>
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/player-v3-phone.svg" /><img src="./assets/stage/player-v3.svg" alt="Thanks for listening. David Juni" width="100%" /></picture>
 
