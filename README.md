@@ -2,16 +2,16 @@
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/banner-v2-phone.svg" /><img src="./assets/stage/banner-v2.svg" alt="David &quot;Toan&quot; Juni: Business Administration, Data and Cloud" width="100%" /></picture>
 
-<a href="./Juni%2C%20David%20%5BSpotify%5D.pdf"><img src="./assets/stage/btn-spotify.svg" alt="Spotify Resume" height="42" /></a>
-<a href="./Juni%2C%20David%20%5BGoogle%5D.pdf"><img src="./assets/stage/btn-google.svg" alt="Google Resume" height="42" /></a>
-<a href="./Juni%2C%20David%20%5BNVIDIA%5D.pdf"><img src="./assets/stage/btn-nvidia.svg" alt="NVIDIA Resume" height="42" /></a>
-<a href="./Juni%2C%20David%20%5BMyChart%5D.pdf"><img src="./assets/stage/btn-mychart.svg" alt="MyChart Resume" height="42" /></a>
-<a href="./Juni%2C%20David%20%5BCover%20Letter%5D.pdf"><img src="./assets/stage/btn-cover-letter.svg" alt="Cover Letter" height="42" /></a>
+<a href="./Juni%2C%20David%20%5BSpotify%5D.pdf"><img src="./assets/stage/btn-spotify.svg" alt="Spotify Resume" height="44" /></a>
+<a href="./Juni%2C%20David%20%5BGoogle%5D.pdf"><img src="./assets/stage/btn-google.svg" alt="Google Resume" height="44" /></a>
+<a href="./Juni%2C%20David%20%5BNVIDIA%5D.pdf"><img src="./assets/stage/btn-nvidia.svg" alt="NVIDIA Resume" height="44" /></a>
+<a href="./Juni%2C%20David%20%5BMyChart%5D.pdf"><img src="./assets/stage/btn-mychart.svg" alt="MyChart Resume" height="44" /></a>
+<a href="./Juni%2C%20David%20%5BCover%20Letter%5D.pdf"><img src="./assets/stage/btn-cover-letter.svg" alt="Cover Letter" height="44" /></a>
 
-<a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/stage/b-linkedin.svg" alt="LinkedIn" height="42" /></a>
-<a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="./assets/stage/b-scholar.svg" alt="Google Scholar" height="42" /></a>
-<a href="https://orcid.org/0009-0002-7580-9704"><img src="./assets/stage/b-orcid.svg" alt="ORCID" height="42" /></a>
-<a href="mailto:David.Juni.Works@Outlook.com"><img src="./assets/stage/b-email.svg" alt="Email" height="42" /></a>
+<a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/stage/b-linkedin.svg" alt="LinkedIn" height="44" /></a>
+<a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="./assets/stage/b-scholar.svg" alt="Google Scholar" height="44" /></a>
+<a href="https://orcid.org/0009-0002-7580-9704"><img src="./assets/stage/b-orcid.svg" alt="ORCID" height="44" /></a>
+<a href="mailto:David.Juni.Works@Outlook.com"><img src="./assets/stage/b-email.svg" alt="Email" height="44" /></a>
 
 <a href="#about"><img src="./assets/stage/n-about.svg" alt="About" height="38" /></a>
 <a href="#projects"><img src="./assets/stage/n-projects.svg" alt="Projects" height="38" /></a>
@@ -61,8 +61,8 @@ Added an **AI chat assistant** using JavaScript, Cloudflare Workers and the Anth
 <tr>
 <td align="center">
 
-<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="./assets/stage/b-site.svg" alt="Visit the Golden Wok website" height="44" /></a>
-<a href="https://github.com/AchillesThe300/Golden-Wok-Website"><img src="./assets/stage/b-code.svg" alt="View the Golden Wok code" height="44" /></a>
+<a href="https://achillesthe300.github.io/Golden-Wok-Website/"><img src="./assets/stage/b-site.svg" alt="Visit the Golden Wok website" height="48" /></a>
+<a href="https://github.com/AchillesThe300/Golden-Wok-Website"><img src="./assets/stage/b-code.svg" alt="View the Golden Wok code" height="48" /></a>
 
 </td>
 </tr>
@@ -88,8 +88,8 @@ Completed the whole project **solo** while competing against multi-person teams.
 <tr>
 <td align="center">
 
-<a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="./assets/stage/b-launch.svg" alt="Launch the Wall-Life simulator" height="44" /></a>
-<a href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project"><img src="./assets/stage/b-brief.svg" alt="Wall-Life mission brief" height="44" /></a>
+<a href="https://sites.google.com/view/wall-life/full-page-embed"><img src="./assets/stage/b-launch.svg" alt="Launch the Wall-Life simulator" height="48" /></a>
+<a href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project"><img src="./assets/stage/b-brief.svg" alt="Wall-Life mission brief" height="48" /></a>
 
 </td>
 </tr>
