@@ -72,12 +72,14 @@ Added an **AI chat assistant** using JavaScript, Cloudflare Workers and the Anth
 <tr>
 <td align="center" valign="top" width="840">
 
-<a href="https://achillesthe300.github.io/NASA-Wall-Life/"><img src="./assets/stage/p-wall-life.svg" alt="NASA logo. Wall-Life: Mars habitat simulator" width="100%" /></a>
+<a href="https://walllifegame.com/"><img src="./assets/stage/p-wall-life.svg" alt="NASA logo. Wall-Life: Mars habitat simulator" width="100%" /></a>
 
 **Wall-Life: Mars Habitat Simulator**<br/>
-NASA Space Apps Challenge &nbsp;•&nbsp; Nov 2026
+[NASA Space Apps Challenge](https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project) &nbsp;•&nbsp; Nov 2026 &nbsp;•&nbsp; [walllifegame.com](https://walllifegame.com/)
 
-Designed and built an **interactive simulator** of life in a Mars habitat that runs in a web browser.
+Designed and built a **3D life simulation** of a family on Mars that runs in a web browser. Get a job, furnish a home, raise children, drive a rover and fly to **six other worlds**.
+
+<a href="https://walllifegame.com/"><img src="https://raw.githubusercontent.com/AchillesThe300/NASA-Wall-Life/main/images/readme/preview.webp" alt="Moving preview: walking through the colony, cooking at home, driving the rover, flying through asteroids and landing on Europa" width="78%" /></a>
 
 Combined **18 datasets** from **five space agencies**: NASA, ESA, JAXA, CSA and DLR.
 
@@ -88,7 +90,7 @@ Completed the whole project **solo** while competing against multi-person teams.
 <tr>
 <td align="center">
 
-<a href="https://achillesthe300.github.io/NASA-Wall-Life/"><img src="./assets/stage/b-launch.svg" alt="Launch the Wall-Life simulator" height="48" /></a>
+<a href="https://walllifegame.com/"><img src="./assets/stage/b-launch.svg" alt="Launch the Wall-Life simulator" height="48" /></a>
 <a href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project"><img src="./assets/stage/b-brief.svg" alt="Wall-Life mission brief" height="48" /></a>
 
 </td>
