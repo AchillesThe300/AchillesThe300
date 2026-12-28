@@ -77,9 +77,9 @@ Added an **AI chat assistant** using JavaScript, Cloudflare Workers and the Anth
 **Wall-Life: Mars Habitat Simulator**<br/>
 [NASA Space Apps Challenge](https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project) &nbsp;•&nbsp; Nov 2026 &nbsp;•&nbsp; [walllifegame.com](https://walllifegame.com/)
 
-Designed and built a **3D life simulation** of a family on Mars that runs in a web browser. Get a job, furnish a home, raise children, drive a rover and fly to **six other worlds**.
+Designed and built a **3D life simulation** of a family on Mars that runs in a web browser. Get a job, make friends, raise children, build anywhere on the map, drive a rover and fly to **eight other worlds**.
 
-<a href="https://walllifegame.com/"><img src="https://raw.githubusercontent.com/AchillesThe300/NASA-Wall-Life/main/images/readme/preview.webp" alt="Moving preview: walking through the colony, cooking at home, driving the rover, flying through asteroids and landing on Europa" width="78%" /></a>
+<a href="https://walllifegame.com/"><img src="https://raw.githubusercontent.com/AchillesThe300/NASA-Wall-Life/main/images/readme/preview.webp" alt="Moving preview: falling through the Martian sky, setting down a building, two people laughing, picking food in the greenhouse, driving the rover and flying through asteroids" width="78%" /></a>
 
 Combined **18 datasets** from **five space agencies**: NASA, ESA, JAXA, CSA and DLR.
 
