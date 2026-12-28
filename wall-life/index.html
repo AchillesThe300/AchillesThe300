@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wall-Life | NASA Space Apps Mars Habitat Life Simulator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #040914;
+      --bg-panel: rgba(8, 18, 38, 0.88);
+      --border-cyan: rgba(56, 189, 248, 0.32);
+      --glow-cyan: rgba(14, 165, 233, 0.35);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-deep);
+      color: #f1f5f9;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(14, 165, 233, 0.2) 0%, transparent 60%),
+        linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* HUD Corner Brackets & Deck Card Styling */
+    .hud-frame {
+      position: relative;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-cyan);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .hud-brackets::before,
+    .hud-brackets::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: #38bdf8;
+      pointer-events: none;
+    }
+    .hud-brackets::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid #38bdf8;
+      border-left: 2px solid #38bdf8;
+      border-top-left-radius: 12px;
+    }
+    .hud-brackets::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid #38bdf8;
+      border-right: 2px solid #38bdf8;
+      border-bottom-right-radius: 12px;
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+      border: 1px solid #7dd3fc;
+      box-shadow: 0 4px 18px rgba(14, 165, 233, 0.42);
+      transition: all 0.2s ease;
+    }
+    .btn-cyan:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(56, 189, 248, 0.65);
+      filter: brightness(1.08);
+    }
+    .btn-cyan:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #050b18; }
+    ::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-sky-500 selection:text-white">
+
+  <!-- TOP NASA MISSION CONTROL HEADER -->
+  <header class="w-full border-b border-sky-500/25 bg-slate-950/85 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left Branding -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/50 flex items-center justify-center shadow-lg shadow-sky-500/20">
+          <svg class="w-6 h-6 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" stroke-dasharray="4 2"></circle>
+            <path d="M12 2v4m0 12v4M2 12h4m12 0h4"></path>
+            <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[10px] font-mono-tech uppercase tracking-widest px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40">
+              NASA SPACE APPS CHALLENGE
+            </span>
+            <span class="text-slate-600 hidden sm:inline">|</span>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">WALL-LIFE</h1>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">
+            Landing Zone: <span id="hdr-site" class="text-sky-300 font-semibold">Jezero Crater</span> • Pioneer: <span id="hdr-pioneer" class="text-white font-semibold">David Juni</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Center/Right Sol Clock, Speed Controls & Engineering Modal Trigger -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Sol & Time-of-Day Pill -->
+        <div class="px-3 py-1.5 rounded-xl bg-slate-900/95 border border-sky-500/30 flex items-center gap-2.5">
+          <div>
+            <div class="text-[10px] font-mono-tech uppercase text-sky-400">Martian Sol</div>
+            <div class="text-xs sm:text-sm font-bold font-mono-tech text-white">
+              SOL <span id="sol-display">01</span><span class="text-slate-500">/30</span>
+              <span id="day-phase" class="text-[11px] text-amber-300 ml-1">☀ Day</span>
+            </div>
+          </div>
+          <div class="h-6 w-px bg-slate-800"></div>
+          <div id="weather-badge" class="flex items-center gap-1.5 text-xs font-medium text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>Clear</span>
+          </div>
+        </div>
+
+        <!-- Speed Controls: Pause, 1x, 2x, 4x -->
+        <div class="flex items-center rounded-xl bg-slate-900/95 border border-slate-700 p-1 text-xs font-mono-tech">
+          <button onclick="setSimSpeed(0)" id="spd-0" class="px-2 py-1 rounded-lg text-slate-300 hover:text-white transition" title="Pause">⏸</button>
+          <button onclick="setSimSpeed(1)" id="spd-1" class="px-2 py-1 rounded-lg bg-sky-500 text-white font-bold transition" title="1x Speed">1x</button>
+          <button onclick="setSimSpeed(2)" id="spd-2" class="px-2 py-1 rounded-lg text-slate-300 hover:text-white transition" title="2x Speed">2x</button>
+          <button onclick="setSimSpeed(4)" id="spd-4" class="px-2 py-1 rounded-lg text-slate-300 hover:text-white transition" title="4x Speed">4x</button>
+        </div>
+
+        <button onclick="advanceOneSol()" class="btn-cyan px-3 py-2 rounded-xl text-xs font-bold text-white">
+          +1 Sol
+        </button>
+
+        <button onclick="openConceptsModal()" class="px-3 py-2 rounded-xl bg-slate-900/95 hover:bg-sky-500/20 border border-sky-400/40 text-xs font-semibold text-sky-300 transition flex items-center gap-1.5">
+          <span>⚙️ NASA Concepts</span>
+          <span id="hdr-concepts-count" class="px-1.5 py-0.5 rounded bg-sky-500/25 text-white font-mono-tech text-[10px]">1/6</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 space-y-4">
+
+    <!-- 4-PILLAR TRADE-OFF HUD BAR (PAGE 4 OF PDF) -->
+    <section aria-label="Four-Pillar Trade-Off HUD" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <!-- 01 Budget & Payload Mass -->
+      <div class="hud-frame hud-brackets rounded-2xl p-3.5 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[11px] font-mono-tech uppercase tracking-wider text-sky-400">01 | Budget &amp; Payload Mass</span>
+          <span id="hud-mass-badge" class="text-[11px] font-mono-tech text-slate-300">0 / 50t</span>
+        </div>
+        <div class="flex items-baseline justify-between mb-2">
+          <div id="hud-budget" class="text-xl font-extrabold text-white">$100M</div>
+          <div class="text-xs text-slate-400">Rocket Cap: <span id="hud-mass-cap" class="text-sky-300 font-semibold">50t</span></div>
+        </div>
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="bar-budget" class="h-full bg-sky-400 transition-all duration-300" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <!-- 02 Power Grid -->
+      <div class="hud-frame hud-brackets rounded-2xl p-3.5 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[11px] font-mono-tech uppercase tracking-wider text-amber-400">02 | Power Grid</span>
+          <span id="hud-power-net" class="text-xs font-mono-tech font-bold text-emerald-400">+0 kW</span>
+        </div>
+        <div class="flex items-baseline justify-between mb-2">
+          <div class="text-xl font-extrabold text-white"><span id="hud-power-gen">0</span> <span class="text-xs font-normal text-slate-400">kW Gen</span></div>
+          <div class="text-xs text-slate-400">Load: <span id="hud-power-use" class="text-slate-200 font-semibold">0</span> kW</div>
+        </div>
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="bar-power" class="h-full bg-amber-400 transition-all duration-300" style="width: 80%"></div>
+        </div>
+      </div>
+
+      <!-- 03 Resource Sustainability -->
+      <div class="hud-frame hud-brackets rounded-2xl p-3.5 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[11px] font-mono-tech uppercase tracking-wider text-emerald-400">03 | Resource Sustainability</span>
+          <span id="hud-loop-pct" class="text-xs font-mono-tech font-bold text-emerald-300">68%</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1 text-center my-1 bg-slate-950/75 rounded-lg py-1 px-1.5 border border-slate-800">
+          <div>
+            <div class="text-[10px] text-slate-400">O₂ Air</div>
+            <div id="hud-o2" class="text-xs font-bold text-sky-300">75%</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-400">H₂O Water</div>
+            <div id="hud-water" class="text-xs font-bold text-cyan-300">70%</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-400">Food</div>
+            <div id="hud-food" class="text-xs font-bold text-emerald-300">65%</div>
+          </div>
+        </div>
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mt-1">
+          <div id="bar-sustain" class="h-full bg-emerald-400 transition-all duration-300" style="width: 68%"></div>
+        </div>
+      </div>
+
+      <!-- 04 Crew Well-Being & Community -->
+      <div class="hud-frame hud-brackets rounded-2xl p-3.5 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[11px] font-mono-tech uppercase tracking-wider text-purple-400">04 | Crew &amp; Community</span>
+          <span id="hud-bond-badge" class="text-xs font-mono-tech font-bold text-pink-300">Bond 30%</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1 text-center my-1 bg-slate-950/75 rounded-lg py-1 px-1.5 border border-slate-800">
+          <div>
+            <div class="text-[10px] text-slate-400">Health</div>
+            <div id="hud-health" class="text-xs font-bold text-emerald-300">95%</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-400">Sleep</div>
+            <div id="hud-sleep" class="text-xs font-bold text-indigo-300">88%</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-400">Morale</div>
+            <div id="hud-morale" class="text-xs font-bold text-purple-300">86%</div>
+          </div>
+        </div>
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mt-1">
+          <div id="bar-morale" class="h-full bg-purple-400 transition-all duration-300" style="width: 86%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTER STAGE: SIMS-STYLE MARS HABITAT CANVAS + COLONIST INSPECTOR & BUILDER -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+      <!-- LEFT 8 COLS: HABITAT CANVAS & BUILDABLE MODULE CATALOG -->
+      <div class="lg:col-span-8 flex flex-col gap-4">
+        <div class="hud-frame rounded-2xl p-3.5 sm:p-4 relative">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                <span>Pressurized Mars Habitat &amp; Exterior Surface Grid</span>
+                <span class="text-[10px] font-mono-tech px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-400/30">
+                  Interactive Sandbox
+                </span>
+              </h2>
+              <p class="text-xs text-slate-400">
+                Top row: <span class="text-amber-300">Exterior Surface Pads</span> (Solar, Nuclear, ISRU) • Bottom rows: <span class="text-sky-300">Pressurized Habitat Domes</span> • Click any colonist to inspect &amp; assign tasks.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="selectedModuleId = null; renderModulePalette();" id="btn-inspect-mode"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 hover:border-sky-400 transition">
+                🔍 Inspect / Recycle
+              </button>
+            </div>
+          </div>
+
+          <!-- Responsive HTML5 Canvas -->
+          <div id="canvas-wrapper" class="w-full rounded-xl overflow-hidden border border-sky-500/35 bg-[#070b16] relative" style="height: 390px;">
+            <canvas id="mars-canvas" class="block w-full h-full cursor-pointer"></canvas>
+            <!-- Floating Simulation Toast -->
+            <div id="canvas-toast" class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-slate-950/95 border border-sky-400/70 text-xs font-semibold text-sky-200 shadow-xl opacity-0 transition-opacity duration-300">
+              Module Constructed
+            </div>
+          </div>
+        </div>
+
+        <!-- Buildable Habitat Modules Palette -->
+        <div class="hud-frame rounded-2xl p-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <h3 class="text-xs font-mono-tech uppercase tracking-wider text-sky-400 font-bold">
+              Habitat &amp; Surface Modules (Hover for Trade-Off Specs • Click Pad to Build)
+            </h3>
+            <span id="module-hover-preview" class="text-xs text-slate-300 font-medium">
+              Select a module below to preview Cost, Mass, Power &amp; Loop impact.
+            </span>
+          </div>
+          <div id="module-palette" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT 4 COLS: COLONIST INSPECTOR, COMMUNITY ROSTER & TELEMETRY LOG -->
+      <div class="lg:col-span-4 flex flex-col gap-4">
+
+        <!-- Selected Colonist Inspector & Task Assignment -->
+        <div class="hud-frame rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-xs font-mono-tech uppercase tracking-wider text-purple-400 font-bold">
+              Colonist &amp; Family Inspector
+            </h3>
+            <button onclick="hostCommunityGathering()" class="text-[11px] px-2.5 py-1 rounded-lg bg-pink-500/20 hover:bg-pink-500/30 border border-pink-400/40 text-pink-200 font-semibold transition">
+              ❤️ Family Dinner (-$2M)
+            </button>
+          </div>
+
+          <!-- Active Colonist Detail Card -->
+          <div id="colonist-inspector" class="p-3 rounded-xl bg-slate-950/85 border border-sky-500/30 mb-3">
+            <!-- Populated via JS -->
+          </div>
+
+          <!-- All Colonists Quick Switcher -->
+          <div class="text-[11px] font-mono-tech uppercase text-slate-400 mb-1.5 flex items-center justify-between">
+            <span>Colony Roster (<span id="roster-count">4</span>/<span id="roster-cap">6</span> Capacity)</span>
+            <span class="text-pink-300">Click to Inspect</span>
+          </div>
+          <div id="colonist-roster" class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Mission Control Telemetry Log -->
+        <div class="hud-frame rounded-2xl p-4 flex-1 flex flex-col min-h-[190px]">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-mono-tech uppercase tracking-wider text-sky-400 font-bold">
+              Live Telemetry &amp; Life Events
+            </h3>
+            <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+          </div>
+          <div id="telemetry-log" class="flex-1 overflow-y-auto space-y-1.5 text-xs font-mono-tech text-slate-300 pr-1 max-h-48">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full border-t border-sky-500/20 bg-slate-950/85 py-3 px-4 sm:px-6 mt-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-white">WALL-LIFE</span>
+        <span>•</span>
+        <span>Created by <strong class="text-sky-300">David Juni</strong> • <strong class="text-white">Harvard University</strong></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="openOnboardingWizard()" class="text-sky-400 hover:text-sky-300 underline">
+          Restart 6-Step Player Journey
+        </button>
+        <span>•</span>
+        <button onclick="openConceptsModal()" class="text-sky-400 hover:text-sky-300 underline">
+          Behind The Game (NASA Engineering)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 1 MODAL: 6-STEP PLAYER JOURNEY ("FROM EARTH TO MARS HABITAT")   -->
+  <!-- ===================================================================== -->
+  <div id="wizard-modal" class="fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="hud-frame hud-brackets rounded-3xl max-w-3xl w-full p-6 sm:p-8 my-auto space-y-5">
+
+      <!-- Top Header & Quick Launch Preset for Judges -->
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+        <div>
+          <div class="text-[11px] font-mono-tech uppercase tracking-widest text-sky-400">
+            NASA International Space Apps Challenge • Interactive Onboarding
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">
+            From Earth to Mars Habitat
+          </h2>
+        </div>
+        <button onclick="quickLaunchPreset()" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-xs font-bold text-emerald-300 transition">
+          ⚡ Quick Launch Preset (1-Click)
+        </button>
+      </div>
+
+      <!-- 6-Step Timeline Indicator (Matching Page 5 of PDF) -->
+      <div class="grid grid-cols-6 gap-1.5 text-center">
+        <button onclick="goToWizardStep(1)" id="step-pill-1" class="p-2 rounded-xl border border-sky-400 bg-sky-500/20 transition">
+          <div class="text-xs font-mono-tech font-bold text-sky-300">01</div>
+          <div class="text-[10px] font-semibold text-white truncate">Gender</div>
+        </button>
+        <button onclick="goToWizardStep(2)" id="step-pill-2" class="p-2 rounded-xl border border-slate-800 bg-slate-900/70 transition">
+          <div class="text-xs font-mono-tech font-bold text-slate-400">02</div>
+          <div class="text-[10px] font-semibold text-slate-300 truncate">Start Life</div>
+        </button>
+        <button onclick="goToWizardStep(3)" id="step-pill-3" class="p-2 rounded-xl border border-slate-800 bg-slate-900/70 transition">
+          <div class="text-xs font-mono-tech font-bold text-slate-400">03</div>
+          <div class="text-[10px] font-semibold text-slate-300 truncate">Grow</div>
+        </button>
+        <button onclick="goToWizardStep(4)" id="step-pill-4" class="p-2 rounded-xl border border-slate-800 bg-slate-900/70 transition">
+          <div class="text-xs font-mono-tech font-bold text-slate-400">04</div>
+          <div class="text-[10px] font-semibold text-slate-300 truncate">Family</div>
+        </button>
+        <button onclick="goToWizardStep(5)" id="step-pill-5" class="p-2 rounded-xl border border-slate-800 bg-slate-900/70 transition">
+          <div class="text-xs font-mono-tech font-bold text-slate-400">05</div>
+          <div class="text-[10px] font-semibold text-slate-300 truncate">Land Mars</div>
+        </button>
+        <button onclick="goToWizardStep(6)" id="step-pill-6" class="p-2 rounded-xl border border-slate-800 bg-slate-900/70 transition">
+          <div class="text-xs font-mono-tech font-bold text-slate-400">06</div>
+          <div class="text-[10px] font-semibold text-slate-300 truncate">Build</div>
+        </button>
+      </div>
+
+      <!-- STEP CONTENT CONTAINER -->
+      <div id="wizard-step-body" class="min-h-[235px] flex flex-col justify-center">
+        <!-- Populated dynamically per step -->
+      </div>
+
+      <!-- Wizard Navigation Footer -->
+      <div class="flex items-center justify-between pt-3 border-t border-slate-800">
+        <button onclick="prevWizardStep()" id="btn-wiz-prev" class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white disabled:opacity-40">
+          ← Previous Step
+        </button>
+        <div class="text-xs text-slate-400 hidden sm:block">
+          Created by <strong class="text-white">David Juni</strong> • Harvard University
+        </div>
+        <button onclick="nextWizardStep()" id="btn-wiz-next" class="btn-cyan px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white">
+          Next Step →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: BEHIND THE GAME — 6 NASA ENGINEERING CONCEPTS (PAGE 6 OF PDF)  -->
+  <!-- ===================================================================== -->
+  <div id="concepts-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="hud-frame hud-brackets rounded-3xl max-w-4xl w-full p-6 sm:p-8 my-auto space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <div class="text-xs font-mono-tech uppercase tracking-widest text-sky-400">Behind The Game</div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white">Engineering Concepts in Mission Design</h3>
+        </div>
+        <button onclick="closeConceptsModal()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-slate-300 hover:text-white">
+          ✕ Close
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-300">
+        As you build modules, manage power/mass limits, harvest Martian ice, and survive space hazards in <strong class="text-white">Wall-Life</strong>, each core NASA mission engineering concept unlocks below:
+      </p>
+
+      <div id="concepts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: DYNAMIC NASA HAZARD / MISSION DESCOPING / COMMUNITY DILEMMA    -->
+  <!-- ===================================================================== -->
+  <div id="dilemma-modal" class="hidden fixed inset-0 z-50 bg-slate-950/88 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="hud-frame border-amber-400/70 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <span id="dil-badge" class="text-xs font-mono-tech uppercase px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">
+          NASA DONKI Alert
+        </span>
+        <span id="dil-concept" class="text-xs font-mono-tech text-sky-400">
+          Concept: Risk Management
+        </span>
+      </div>
+      <h3 id="dil-title" class="text-xl font-extrabold text-white">Solar Flare Warning</h3>
+      <p id="dil-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+      <div id="dil-choices" class="space-y-2.5 pt-2"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: END-OF-MISSION NASA ENGINEERING & COMMUNITY SCORECARD          -->
+  <!-- ===================================================================== -->
+  <div id="scorecard-modal" class="hidden fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="hud-frame hud-brackets rounded-3xl max-w-2xl w-full p-6 sm:p-8 text-center space-y-5 my-auto">
+      <div id="sc-badge" class="inline-block px-3 py-1 rounded-full text-xs font-mono-tech uppercase tracking-widest bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+        Sol 30 Milestone Reached
+      </div>
+      <h2 id="sc-title" class="text-2xl sm:text-3xl font-extrabold text-white">
+        NASA Engineering &amp; Community Scorecard
+      </h2>
+      <p id="sc-summary" class="text-sm text-slate-300 max-w-lg mx-auto"></p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="p-3 rounded-2xl bg-slate-900/90 border border-sky-500/30">
+          <div class="text-[11px] font-mono-tech text-slate-400">Cost &amp; Mass Eff.</div>
+          <div id="sc-cost" class="text-lg font-extrabold text-sky-400">88%</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-900/90 border border-emerald-500/30">
+          <div class="text-[11px] font-mono-tech text-slate-400">Loop Closure</div>
+          <div id="sc-loop" class="text-lg font-extrabold text-emerald-400">82%</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-900/90 border border-amber-500/30">
+          <div class="text-[11px] font-mono-tech text-slate-400">NASA Concepts</div>
+          <div id="sc-concepts" class="text-lg font-extrabold text-amber-400">6 / 6</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-900/90 border border-purple-500/30">
+          <div class="text-[11px] font-mono-tech text-slate-400">Community Bond</div>
+          <div id="sc-community" class="text-lg font-extrabold text-purple-400">90%</div>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-400/40 text-xs text-sky-200">
+        <strong>Final Evaluation Rating:</strong> <span id="sc-rank" class="font-bold text-white">Artemis Master Systems Architect</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button onclick="continueSandbox()" class="flex-1 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-sky-400/40 text-xs sm:text-sm font-bold text-sky-300">
+          Continue Endless Sandbox
+        </button>
+        <button onclick="openOnboardingWizard()" class="btn-cyan flex-1 py-3 rounded-xl text-xs sm:text-sm font-extrabold text-white">
+          New Mission Journey
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT SIMULATION ENGINE                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // --- 1. LANDING SITES (STEP 05 OF PLAYER JOURNEY) ---
+    const LANDING_SITES = [
+      {
+        id: 'jezero',
+        name: 'Jezero Crater',
+        lat: '18.38° N, 77.58° E',
+        solar: 'High (88%)',
+        ice: 'Moderate (72%)',
+        dustRisk: 'Low',
+        bonusBudget: 0,
+        bonusLoop: 4,
+        desc: 'Ancient lakebed rich in clay minerals and delta sediments. Balanced solar energy and subsurface ice.'
+      },
+      {
+        id: 'arcadia',
+        name: 'Arcadia Planitia',
+        lat: '46.7° N, 192.0° E',
+        solar: 'Moderate (70%)',
+        ice: 'Very High (95%)',
+        dustRisk: 'Moderate',
+        bonusBudget: 0,
+        bonusLoop: 12,
+        desc: 'Shallow buried water ice sheets ideal for In-Situ Resource Utilization (ISRU) and long-term farming.'
+      },
+      {
+        id: 'gale',
+        name: 'Gale Crater',
+        lat: '5.4° S, 137.8° E',
+        solar: 'Very High (94%)',
+        ice: 'Low (55%)',
+        dustRisk: 'High',
+        bonusBudget: 10,
+        bonusLoop: 0,
+        desc: 'Equatorial site with abundant solar irradiance and rich Curiosity rover survey data (+$10M grant).'
+      }
+    ];
+
+    // --- 2. PARTNER / CO-PIONEER OPTIONS (STEP 04: CREATE A FAMILY & CREW) ---
+    const PARTNERS = [
+      { id: 'maya', name: 'Dr. Maya Lin', role: 'Astro-Botanist', avatar: '👩‍🔬', perk: '+10% Food & Oxygen Loop' },
+      { id: 'mateo', name: 'Eng. Mateo Silva', role: 'Systems Engineer', avatar: '👨‍🔧', perk: '+12 kW Base Grid Efficiency' },
+      { id: 'priya', name: 'Dr. Priya Nair', role: 'Flight Surgeon', avatar: '👩‍⚕️', perk: '+10% Crew Health & Sleep' },
+      { id: 'sam', name: 'Lt. Sam Vance', role: 'ISRU Geologist', avatar: '🧑‍🚀', perk: '+$4M/Sol Regolith Extraction' }
+    ];
+
+    // --- 3. BUILDABLE HABITAT & EXTERIOR MODULES ---
+    // zone: 'exterior' (Row 0, slots 0-3) or 'interior' (Rows 1-2, slots 4-11)
+    const MODULES = [
+      {
+        id: 'solar',
+        name: 'Solar Array',
+        zone: 'exterior',
+        icon: '☀️',
+        cost: 8,
+        mass: 3,
+        power: 20,
+        o2: 0,
+        water: 0,
+        food: 0,
+        morale: 0,
+        cap: 0,
+        color: '#38bdf8',
+        desc: 'Exterior clean solar power (+20 kW). Drops 65% during dust storms.'
+      },
+      {
+        id: 'nuclear',
+        name: 'Kilopower Reactor',
+        zone: 'exterior',
+        icon: '⚛️',
+        cost: 22,
+        mass: 8,
+        power: 42,
+        o2: 0,
+        water: 0,
+        food: 0,
+        morale: -2,
+        cap: 0,
+        color: '#f59e0b',
+        desc: 'Exterior fission power (+42 kW) immune to night & dust storms.'
+      },
+      {
+        id: 'isru',
+        name: 'ISRU Ice Extractor',
+        zone: 'exterior',
+        icon: '⛏️',
+        cost: 14,
+        mass: 6,
+        power: -10,
+        o2: 14,
+        water: 24,
+        food: 0,
+        morale: 2,
+        cap: 0,
+        color: '#eab308',
+        desc: 'Harvests Martian regolith ice for H₂O, O₂ & +$3M/Sol value.'
+      },
+      {
+        id: 'hydro',
+        name: 'Hydroponic Dome',
+        zone: 'interior',
+        icon: '🌿',
+        cost: 12,
+        mass: 5,
+        power: -8,
+        o2: 18,
+        water: -4,
+        food: 28,
+        morale: 6,
+        cap: 0,
+        color: '#10b981',
+        desc: 'Pressurized greenhouse producing fresh food, O₂ & morale.'
+      },
+      {
+        id: 'eclss',
+        name: 'ECLSS Recycler',
+        zone: 'interior',
+        icon: '💧',
+        cost: 10,
+        mass: 4,
+        power: -7,
+        o2: 14,
+        water: 28,
+        food: 0,
+        morale: 0,
+        cap: 0,
+        color: '#06b6d4',
+        desc: 'Closed-loop air & water recycling unit (98% recovery).'
+      },
+      {
+        id: 'quarters',
+        name: 'Family Habitat',
+        zone: 'interior',
+        icon: '🏠',
+        cost: 11,
+        mass: 6,
+        power: -6,
+        o2: -3,
+        water: -3,
+        food: 0,
+        morale: 14,
+        cap: 2,
+        color: '#a855f7',
+        desc: 'Private family suites (+2 Colony Capacity) & restful sleep.'
+      },
+      {
+        id: 'commons',
+        name: 'Commons & MedBay',
+        zone: 'interior',
+        icon: '🩺',
+        cost: 14,
+        mass: 5,
+        power: -8,
+        o2: 0,
+        water: -2,
+        food: 0,
+        morale: 12,
+        cap: 0,
+        color: '#f43f5e',
+        desc: 'Community hub & radiation clinic boosting health & bonds.'
+      }
+    ];
+
+    // --- 4. PAGE 6 OF PDF: 6 NASA ENGINEERING CONCEPTS ---
+    const ENGINEERING_CONCEPTS = [
+      {
+        id: 'mission_design',
+        num: '01',
+        title: 'Mission Design',
+        desc: 'Set colony goals, crew roles, and survival criteria before launch.',
+        unlocked: true
+      },
+      {
+        id: 'systems_eng',
+        num: '02',
+        title: 'Systems Engineering',
+        desc: 'Balance habitat power, oxygen, food, and launch mass in real time.',
+        unlocked: false
+      },
+      {
+        id: 'risk_mgmt',
+        num: '03',
+        title: 'Risk Management',
+        desc: 'Prepare your crew for solar storms, dust events, and equipment failures.',
+        unlocked: false
+      },
+      {
+        id: 'descoping',
+        num: '04',
+        title: 'Mission Descoping',
+        desc: 'Make trade-offs while protecting essential scientific goals.',
+        unlocked: false
+      },
+      {
+        id: 'isru',
+        num: '05',
+        title: 'In-Situ Resource Utilization (ISRU)',
+        desc: 'Harvest Martian ice, soil, and solar energy to build a self-sustaining base.',
+        unlocked: false
+      },
+      {
+        id: 'collab',
+        num: '06',
+        title: 'Collaboration',
+        desc: 'Coordinate engineers, botanists, and medics to keep your community thriving.',
+        unlocked: false
+      }
+    ];
+
+    // --- 5. DYNAMIC NASA HAZARDS & MISSION DESCOPING DILEMMAS ---
+    const DILEMMAS = [
+      {
+        badge: 'NASA DONKI Space Weather Alert',
+        concept: 'Risk Management',
+        conceptId: 'risk_mgmt',
+        title: 'X-Class Solar Flare & Radiation Storm',
+        desc: 'NASA solar satellites detect a fast coronal mass ejection approaching Mars. Radiation will surge for 24 hours.',
+        choices: [
+          {
+            label: 'Recall Crew Indoors & Activate Magnetic Shielding (-10 kW, -$4M)',
+            apply: (s) => {
+              s.budget = Math.max(0, s.budget - 4);
+              s.colonists.forEach(c => { c.task = 'Sheltering in Habitat'; c.morale = Math.min(100, c.morale + 3); });
+            },
+            log: 'Crew sheltered safely inside pressurized core during X-Class solar storm.'
+          },
+          {
+            label: 'Keep Surface ISRU & Labs Operating (Health -12%, +$7M Science Grant)',
+            apply: (s) => {
+              s.budget += 7;
+              s.colonists.forEach(c => { c.health = Math.max(20, c.health - 12); });
+            },
+            log: 'Maintained surface operations through solar flare; crew experienced mild radiation fatigue.'
+          }
+        ]
+      },
+      {
+        badge: 'Martian Atmospheric Advisory',
+        concept: 'Systems Engineering',
+        conceptId: 'systems_eng',
+        title: 'Global Martian Dust Storm',
+        desc: 'Thick atmospheric dust has enveloped the region, cutting Solar Array output by 65% for the next 3 Sols.',
+        choices: [
+          {
+            label: 'Ration Non-Essential Habitat Power (-6% Morale, Zero Budget Cost)',
+            apply: (s) => {
+              s.dustSols = 3;
+              s.colonists.forEach(c => { c.morale = Math.max(15, c.morale - 6); });
+            },
+            log: 'Initiated smart grid rationing to weather the 3-Sol Martian dust storm.'
+          },
+          {
+            label: 'Burn Emergency Methane Fuel Cells (-$8M Budget, +5% Crew Morale)',
+            apply: (s) => {
+              s.dustSols = 3;
+              s.budget = Math.max(0, s.budget - 8);
+              s.colonists.forEach(c => { c.morale = Math.min(100, c.morale + 5); });
+            },
+            log: 'Activated backup fuel cells during dust storm—full power & comfort maintained.'
+          }
+        ]
+      },
+      {
+        badge: 'NASA Mission Descoping Review',
+        concept: 'Mission Descoping',
+        conceptId: 'descoping',
+        title: 'Resupply Launch Payload Overweight',
+        desc: 'Your next Earth-to-Mars cargo lander exceeded mass limits. Mission Control asks you to descope one payload item.',
+        choices: [
+          {
+            label: 'Descope Crew Recreation & Luxury Rations (+$12M Budget, -8% Morale)',
+            apply: (s) => {
+              s.budget += 12;
+              s.colonists.forEach(c => { c.morale = Math.max(15, c.morale - 8); });
+            },
+            log: 'Descoped non-essential comforts to preserve $12M for life support.'
+          },
+          {
+            label: 'Keep Crew Care Packages & Pay Booster Upgrade (-$7M Budget, +10% Bond)',
+            apply: (s) => {
+              s.budget = Math.max(0, s.budget - 7);
+              s.communityBond = Math.min(100, s.communityBond + 10);
+              s.colonists.forEach(c => { c.morale = Math.min(100, c.morale + 8); });
+            },
+            log: 'Protected crew morale & family care packages during payload review.'
+          }
+        ]
+      },
+      {
+        badge: 'Community Milestone',
+        concept: 'Collaboration',
+        conceptId: 'collab',
+        title: 'First Martian Harvest & Community Celebration',
+        desc: 'Your greenhouse crops and habitat bonds have flourished! How would your crew like to mark this historic Sol?',
+        choices: [
+          {
+            label: 'Host Colony-Wide Community Feast (+15% Community Bond, +10% Morale)',
+            apply: (s) => {
+              s.communityBond = Math.min(100, s.communityBond + 15);
+              s.colonists.forEach(c => { c.morale = Math.min(100, c.morale + 10); });
+            },
+            log: 'Celebrated first Martian harvest—community morale & family bonds soared!'
+          },
+          {
+            label: 'Broadcast Live STEM Lesson to Students on Earth (+$10M NASA Outreach Grant)',
+            apply: (s) => {
+              s.budget += 10;
+              s.communityBond = Math.min(100, s.communityBond + 8);
+            },
+            log: 'Streamed live Mars habitat tour to classrooms on Earth (+$10M grant).'
+          }
+        ]
+      }
+    ];
+
+    // --- 6. APPLICATION STATE ---
+    let wizardStep = 1;
+    let wizardConfig = {
+      gender: 'Male',
+      name: 'David Juni',
+      trait: 'Analytical',
+      career: 'engineer',
+      partnerId: 'maya',
+      familyMode: 'family', // 'couple' (2) or 'family' (4)
+      siteId: 'jezero'
+    };
+
+    let selectedModuleId = 'solar';
+    let selectedColonistIdx = 0;
+    let simSpeed = 1; // 0 = paused, 1 = 1x, 2 = 2x, 4 = 4x
+    let solProgress = 0; // 0 to 1 per Sol
+
+    // Grid: 12 slots (0-3 = Exterior Surface Row, 4-11 = Pressurized Interior 4x2 Grid)
+    let state = {
+      sol: 1,
+      budget: 100,
+      maxMass: 50,
+      dustSols: 0,
+      communityBond: 30,
+      site: LANDING_SITES[0],
+      career: 'engineer',
+      partner: PARTNERS[0],
+      grid: Array(12).fill(null),
+      colonists: [],
+      endlessMode: false,
+      scorecardShown: false
+    };
+
+    // --- 7. STAGE 1: 6-STEP PLAYER JOURNEY WIZARD ---
+    function openOnboardingWizard() {
+      simSpeed = 0;
+      updateSpeedButtons();
+      document.getElementById('scorecard-modal').classList.add('hidden');
+      document.getElementById('wizard-modal').classList.remove('hidden');
+      wizardStep = 1;
+      renderWizardStep();
+    }
+
+    function quickLaunchPreset() {
+      wizardConfig = {
+        gender: 'Male',
+        name: 'David Juni',
+        trait: 'Analytical',
+        career: 'engineer',
+        partnerId: 'maya',
+        familyMode: 'family',
+        siteId: 'jezero'
+      };
+      startMarsSimulation();
+    }
+
+    function goToWizardStep(step) {
+      wizardStep = step;
+      renderWizardStep();
+    }
+
+    function nextWizardStep() {
+      if (wizardStep < 6) {
+        wizardStep += 1;
+        renderWizardStep();
+      } else {
+        startMarsSimulation();
+      }
+    }
+
+    function prevWizardStep() {
+      if (wizardStep > 1) {
+        wizardStep -= 1;
+        renderWizardStep();
+      }
+    }
+
+    function renderWizardStep() {
+      // Update top 6 step pills
+      for (let i = 1; i <= 6; i++) {
+        const pill = document.getElementById(`step-pill-${i}`);
+        if (i === wizardStep) {
+          pill.className = 'p-2 rounded-xl border-2 border-sky-400 bg-sky-500/25 transition';
+        } else if (i < wizardStep) {
+          pill.className = 'p-2 rounded-xl border border-emerald-400/50 bg-emerald-500/15 transition';
+        } else {
+          pill.className = 'p-2 rounded-xl border border-slate-800 bg-slate-900/70 transition';
+        }
+      }
+
+      document.getElementById('btn-wiz-prev').disabled = wizardStep === 1;
+      document.getElementById('btn-wiz-next').textContent = wizardStep === 6 ? '🚀 Land on Mars & Build →' : 'Next Step →';
+
+      const body = document.getElementById('wizard-step-body');
+
+      if (wizardStep === 1) {
+        const genders = [
+          { id: 'Male', icon: '👨‍🚀', desc: 'Pioneer Avatar A' },
+          { id: 'Female', icon: '👩‍🚀', desc: 'Pioneer Avatar B' },
+          { id: 'Non-Binary', icon: '🧑‍🚀', desc: 'Pioneer Avatar C' }
+        ];
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="text-xs font-mono-tech uppercase text-sky-400">Step 01 of 06 • Identity</div>
+            <h3 class="text-lg font-bold text-white">Choose a Gender</h3>
+            <p class="text-xs text-slate-300">Customize your citizen's identity before beginning your journey from Earth to Mars.</p>
+            <div class="grid grid-cols-3 gap-3 pt-2">
+              ${genders.map(g => `
+                <button type="button" onclick="wizardConfig.gender='${g.id}'; renderWizardStep();"
+                  class="p-4 rounded-2xl border text-center transition ${
+                    wizardConfig.gender === g.id
+                      ? 'bg-sky-500/25 border-sky-400 shadow-lg shadow-sky-500/20'
+                      : 'bg-slate-900/80 border-slate-800 hover:border-sky-500/40'
+                  }">
+                  <div class="text-3xl mb-1.5">${g.icon}</div>
+                  <div class="text-sm font-bold text-white">${g.id}</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">${g.desc}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (wizardStep === 2) {
+        const traits = [
+          { id: 'Analytical', desc: '+10% Power & Science Telemetry efficiency' },
+          { id: 'Curious', desc: '+15% ISRU & Discovery yield on Mars' },
+          { id: 'Resilient', desc: '+15% Crew Health & Radiation resistance' }
+        ];
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="text-xs font-mono-tech uppercase text-sky-400">Step 02 of 06 • Begin as a New Citizen</div>
+            <h3 class="text-lg font-bold text-white">Start Your Life</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div>
+                <label class="block text-xs font-mono-tech text-slate-300 mb-1">Citizen Name</label>
+                <input type="text" value="${wizardConfig.name}" maxlength="22"
+                  oninput="wizardConfig.name = this.value"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-sky-500/40 text-white text-sm focus:outline-none focus:border-sky-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-mono-tech text-slate-300 mb-1">Core Citizen Trait</label>
+                <div class="space-y-1.5">
+                  ${traits.map(t => `
+                    <button type="button" onclick="wizardConfig.trait='${t.id}'; renderWizardStep();"
+                      class="w-full text-left px-3 py-2 rounded-xl border text-xs transition ${
+                        wizardConfig.trait === t.id
+                          ? 'bg-sky-500/25 border-sky-400 text-white'
+                          : 'bg-slate-900/80 border-slate-800 text-slate-300'
+                      }">
+                      <strong>${t.id}:</strong> ${t.desc}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (wizardStep === 3) {
+        const careers = [
+          { id: 'engineer', title: '⚙️ Systems Engineer', perk: '+15% Power Gen & +8t Rocket Payload Cap' },
+          { id: 'botanist', title: '🌿 Astro-Botanist', perk: '+20% Hydroponic Food & Oxygen Output' },
+          { id: 'medic', title: '🩺 Flight Surgeon / Medic', perk: '+20% Crew Health & Sleep Recovery' },
+          { id: 'planner', title: '📊 Mission Planner', perk: '+$25M Starting Budget & Better Descoping' }
+        ];
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="text-xs font-mono-tech uppercase text-sky-400">Step 03 of 06 • Choosing Your Education &amp; Career Path</div>
+            <h3 class="text-lg font-bold text-white">Grow — NASA Specialization Track</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              ${careers.map(c => `
+                <button type="button" onclick="wizardConfig.career='${c.id}'; renderWizardStep();"
+                  class="text-left p-3.5 rounded-2xl border transition ${
+                    wizardConfig.career === c.id
+                      ? 'bg-sky-500/25 border-sky-400'
+                      : 'bg-slate-900/80 border-slate-800 hover:border-sky-500/40'
+                  }">
+                  <div class="text-sm font-bold text-white">${c.title}</div>
+                  <div class="text-xs text-sky-200 mt-1">${c.perk}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (wizardStep === 4) {
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="text-xs font-mono-tech uppercase text-pink-400">Step 04 of 06 • Build Relationships &amp; Start a Family</div>
+            <h3 class="text-lg font-bold text-white">Create a Family &amp; Founding Crew</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <div class="text-xs font-mono-tech text-slate-300 mb-1.5">Choose Partner / Co-Pioneer</div>
+                <div class="space-y-1.5">
+                  ${PARTNERS.map(p => `
+                    <button type="button" onclick="wizardConfig.partnerId='${p.id}'; renderWizardStep();"
+                      class="w-full text-left p-2.5 rounded-xl border flex items-center justify-between transition ${
+                        wizardConfig.partnerId === p.id
+                          ? 'bg-pink-500/20 border-pink-400'
+                          : 'bg-slate-900/80 border-slate-800'
+                      }">
+                      <div class="flex items-center gap-2">
+                        <span class="text-lg">${p.avatar}</span>
+                        <div>
+                          <div class="text-xs font-bold text-white">${p.name}</div>
+                          <div class="text-[10px] text-slate-300">${p.role} • ${p.perk}</div>
+                        </div>
+                      </div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              <div>
+                <div class="text-xs font-mono-tech text-slate-300 mb-1.5">Starting Household &amp; Crew Size</div>
+                <div class="space-y-2">
+                  <button type="button" onclick="wizardConfig.familyMode='couple'; renderWizardStep();"
+                    class="w-full text-left p-3 rounded-xl border transition ${
+                      wizardConfig.familyMode === 'couple'
+                        ? 'bg-sky-500/25 border-sky-400'
+                        : 'bg-slate-900/80 border-slate-800'
+                    }">
+                    <div class="text-xs font-bold text-white">👫 Founding Couple (2 Colonists)</div>
+                    <div class="text-[11px] text-slate-300 mt-0.5">Lower O₂, water &amp; food demand; high starting Community Bond (+45%).</div>
+                  </button>
+                  <button type="button" onclick="wizardConfig.familyMode='family'; renderWizardStep();"
+                    class="w-full text-left p-3 rounded-xl border transition ${
+                      wizardConfig.familyMode === 'family'
+                        ? 'bg-sky-500/25 border-sky-400'
+                        : 'bg-slate-900/80 border-slate-800'
+                    }">
+                    <div class="text-xs font-bold text-white">👨‍👩‍👧‍👦 Founding Family &amp; Crew (4 Colonists)</div>
+                    <div class="text-[11px] text-slate-300 mt-0.5">Includes youth cadet &amp; specialist. Higher life-support demand but faster community expansion!</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (wizardStep === 5) {
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="text-xs font-mono-tech uppercase text-amber-400">Step 05 of 06 • Land on Mars to Explore &amp; Research</div>
+            <h3 class="text-lg font-bold text-white">Fresh Beginning — Scan Martian Landing Zone</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              ${LANDING_SITES.map(site => `
+                <button type="button" onclick="wizardConfig.siteId='${site.id}'; renderWizardStep();"
+                  class="text-left p-3.5 rounded-2xl border flex flex-col justify-between transition ${
+                    wizardConfig.siteId === site.id
+                      ? 'bg-amber-500/20 border-amber-400'
+                      : 'bg-slate-900/80 border-slate-800 hover:border-amber-400/40'
+                  }">
+                  <div>
+                    <div class="text-sm font-bold text-white">${site.name}</div>
+                    <div class="text-[10px] font-mono-tech text-amber-300 mb-2">${site.lat}</div>
+                    <p class="text-[11px] text-slate-300 leading-snug mb-2">${site.desc}</p>
+                  </div>
+                  <div class="text-[10px] font-mono-tech space-y-0.5 pt-2 border-t border-slate-800 text-slate-300">
+                    <div>☀️ Solar: <strong class="text-white">${site.solar}</strong></div>
+                    <div>🧊 ISRU Ice: <strong class="text-cyan-300">${site.ice}</strong></div>
+                    <div>🌪 Dust Risk: <strong class="text-amber-300">${site.dustRisk}</strong></div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (wizardStep === 6) {
+        const partner = PARTNERS.find(p => p.id === wizardConfig.partnerId) || PARTNERS[0];
+        const site = LANDING_SITES.find(s => s.id === wizardConfig.siteId) || LANDING_SITES[0];
+        body.innerHTML = `
+          <div class="space-y-3 text-center">
+            <div class="text-xs font-mono-tech uppercase text-emerald-400">Step 06 of 06 • Build Your Community</div>
+            <h3 class="text-xl font-extrabold text-white">EDL Touchdown Confirmed — Ready to Build!</h3>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
+              You are landing at <strong class="text-amber-300">${site.name}</strong> with <strong class="text-pink-300">${partner.name}</strong>.
+              Manage daily astronaut routines, balance NASA engineering trade-offs, and grow your community through <strong class="text-white">Sol 30</strong>.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-left bg-slate-950/80 p-3.5 rounded-2xl border border-sky-500/30 text-xs">
+              <div><span class="text-slate-400 block text-[10px] font-mono-tech">PIONEER</span><strong class="text-white">${wizardConfig.name || 'David Juni'}</strong></div>
+              <div><span class="text-slate-400 block text-[10px] font-mono-tech">SPECIALIZATION</span><strong class="text-sky-300 capitalize">${wizardConfig.career}</strong></div>
+              <div><span class="text-slate-400 block text-[10px] font-mono-tech">FAMILY / CREW</span><strong class="text-pink-300">${wizardConfig.familyMode === 'couple' ? '2 Pioneers' : '4 Family Crew'}</strong></div>
+              <div><span class="text-slate-400 block text-[10px] font-mono-tech">LANDING ZONE</span><strong class="text-amber-300">${site.name}</strong></div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function startMarsSimulation() {
+      const site = LANDING_SITES.find(s => s.id === wizardConfig.siteId) || LANDING_SITES[0];
+      const partner = PARTNERS.find(p => p.id === wizardConfig.partnerId) || PARTNERS[0];
+      const pioneerName = (wizardConfig.name || 'David Juni').trim();
+      const mainAvatar = wizardConfig.gender === 'Female' ? '👩‍🚀' : wizardConfig.gender === 'Non-Binary' ? '🧑‍🚀' : '👨‍🚀';
+
+      state.sol = 1;
+      state.site = site;
+      state.career = wizardConfig.career;
+      state.partner = partner;
+      state.budget = 100 + (wizardConfig.career === 'planner' ? 25 : 0) + site.bonusBudget;
+      state.maxMass = 50 + (wizardConfig.career === 'engineer' ? 8 : 0);
+      state.dustSols = 0;
+      state.communityBond = wizardConfig.familyMode === 'couple' ? 45 : 35;
+      state.endlessMode = false;
+      state.scorecardShown = false;
+
+      // Reset 12-slot grid: 0-3 Exterior Surface, 4-11 Pressurized Interior
+      state.grid = Array(12).fill(null);
+      state.grid[0] = { ...MODULES[0] }; // Solar Array (Exterior)
+      state.grid[4] = { ...MODULES[4] }; // ECLSS Recycler (Interior)
+      state.grid[5] = { ...MODULES[5] }; // Family Habitat (Interior)
+
+      // Build initial Colonists & Family Roster
+      const baseCrew = [
+        {
+          name: pioneerName,
+          role: `${wizardConfig.career.toUpperCase()} • Pioneer`,
+          avatar: mainAvatar,
+          health: 96,
+          food: 88,
+          sleep: 90,
+          morale: 88,
+          task: 'Auto: Systems Check',
+          priority: 'auto',
+          targetSlot: 4,
+          x: 200,
+          y: 220
+        },
+        {
+          name: partner.name,
+          role: `${partner.role} • Partner`,
+          avatar: partner.avatar,
+          health: 95,
+          food: 86,
+          sleep: 88,
+          morale: 90,
+          task: 'Auto: Life Support',
+          priority: 'auto',
+          targetSlot: 5,
+          x: 280,
+          y: 220
+        }
+      ];
+
+      if (wizardConfig.familyMode === 'family') {
+        baseCrew.push(
+          {
+            name: 'Leo Juni',
+            role: 'Junior Cadet • Family',
+            avatar: '👦',
+            health: 98,
+            food: 84,
+            sleep: 92,
+            morale: 92,
+            task: 'Auto: STEM Research',
+            priority: 'auto',
+            targetSlot: 5,
+            x: 340,
+            y: 240
+          },
+          {
+            name: 'Dr. Elena Rostova',
+            role: 'Habitat Architect',
+            avatar: '👩‍💻',
+            health: 94,
+            food: 85,
+            sleep: 86,
+            morale: 85,
+            task: 'Auto: Grid Telemetry',
+            priority: 'auto',
+            targetSlot: 4,
+            x: 240,
+            y: 260
+          }
+        );
+      }
+
+      state.colonists = baseCrew;
+      selectedColonistIdx = 0;
+
+      // Reset NASA concepts
+      ENGINEERING_CONCEPTS.forEach((c, idx) => { c.unlocked = idx === 0; });
+
+      document.getElementById('hdr-site').textContent = site.name;
+      document.getElementById('hdr-pioneer').textContent = pioneerName;
+      document.getElementById('wizard-modal').classList.add('hidden');
+      document.getElementById('telemetry-log').innerHTML = '';
+
+      addTelemetry(`EDL Touchdown at ${site.name}! ${pioneerName} & ${partner.name} pressurized the starter habitat.`);
+      renderModulePalette();
+      renderConceptsGrid();
+      updateAllUI();
+      resizeCanvas();
+      setSimSpeed(1);
+    }
+
+    // --- 8. REAL-TIME METRICS & TRADE-OFF ENGINE ---
+    function getColonyCapacity() {
+      let cap = 2; // Base airlock capacity
+      state.grid.forEach(m => {
+        if (m && m.cap) cap += m.cap;
+      });
+      return Math.max(4, cap);
+    }
+
+    function computeSystemState() {
+      let mass = 0;
+      let powerGen = 0;
+      let powerUse = 0;
+      let o2Score = 32;
+      let waterScore = 32;
+      let foodScore = 28;
+      let moduleTypes = new Set();
+
+      const isNight = solProgress > 0.68;
+
+      state.grid.forEach(mod => {
+        if (!mod) return;
+        moduleTypes.add(mod.id);
+        mass += mod.mass;
+
+        let p = mod.power;
+        if (p > 0) {
+          if (state.career === 'engineer') p = Math.round(p * 1.15);
+          if (state.partner.id === 'mateo') p += 4;
+          if (mod.id === 'solar') {
+            if (isNight) p = Math.round(p * 0.25); // Battery reserve during Martian night
+            if (state.dustSols > 0) p = Math.round(p * 0.35);
+          }
+          powerGen += p;
+        } else {
+          powerUse += Math.abs(p);
+        }
+
+        let o2 = mod.o2;
+        let food = mod.food;
+        if (mod.id === 'hydro' && state.career === 'botanist') {
+          o2 = Math.round(o2 * 1.2);
+          food = Math.round(food * 1.2);
+        }
+        if (state.partner.id === 'maya' && mod.id === 'hydro') {
+          food += 5;
+          o2 += 4;
+        }
+
+        o2Score += o2;
+        waterScore += mod.water;
+        foodScore += food;
+      });
+
+      // Task bonuses from colonists
+      state.colonists.forEach(col => {
+        if (col.priority === 'farming') { foodScore += 6; o2Score += 4; }
+        if (col.priority === 'power') { powerGen += 5; }
+        if (col.priority === 'isru') { waterScore += 6; }
+      });
+
+      const demand = state.colonists.length * 6;
+      const o2Pct = Math.max(10, Math.min(100, o2Score - demand + 22));
+      const waterPct = Math.max(10, Math.min(100, waterScore - demand + 22));
+      const foodPct = Math.max(10, Math.min(100, foodScore - demand + 22));
+      const loopClosure = Math.min(100, Math.round((o2Pct + waterPct + foodPct) / 3) + state.site.bonusLoop);
+
+      // Unlock NASA engineering concepts dynamically
+      if (moduleTypes.size >= 3) unlockConcept('systems_eng');
+      if (moduleTypes.has('isru')) unlockConcept('isru');
+      if (state.communityBond >= 55) unlockConcept('collab');
+
+      return {
+        mass,
+        powerGen,
+        powerUse,
+        netPower: powerGen - powerUse,
+        o2Pct,
+        waterPct,
+        foodPct,
+        loopClosure,
+        isNight
+      };
+    }
+
+    function updateAllUI() {
+      const sys = computeSystemState();
+
+      // Pillar 1: Budget & Payload Mass
+      document.getElementById('hud-budget').textContent = `$${state.budget}M`;
+      document.getElementById('hud-mass-badge').textContent = `${sys.mass} / ${state.maxMass}t`;
+      document.getElementById('hud-mass-cap').textContent = `${state.maxMass}t`;
+      document.getElementById('bar-budget').style.width = `${Math.max(0, Math.min(100, (state.budget / 125) * 100))}%`;
+
+      // Pillar 2: Power Grid
+      const netEl = document.getElementById('hud-power-net');
+      netEl.textContent = `${sys.netPower >= 0 ? '+' : ''}${sys.netPower} kW`;
+      netEl.className = `text-xs font-mono-tech font-bold ${sys.netPower >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+      document.getElementById('hud-power-gen').textContent = sys.powerGen;
+      document.getElementById('hud-power-use').textContent = sys.powerUse;
+      const pRatio = sys.powerUse === 0 ? 100 : Math.min(100, Math.round((sys.powerGen / (sys.powerUse + 8)) * 100));
+      const barPower = document.getElementById('bar-power');
+      barPower.style.width = `${pRatio}%`;
+      barPower.className = `h-full transition-all duration-300 ${sys.netPower >= 0 ? 'bg-amber-400' : 'bg-rose-500'}`;
+
+      // Pillar 3: Resource Sustainability
+      document.getElementById('hud-loop-pct').textContent = `${sys.loopClosure}%`;
+      document.getElementById('hud-o2').textContent = `${sys.o2Pct}%`;
+      document.getElementById('hud-water').textContent = `${sys.waterPct}%`;
+      document.getElementById('hud-food').textContent = `${sys.foodPct}%`;
+      document.getElementById('bar-sustain').style.width = `${sys.loopClosure}%`;
+
+      // Pillar 4: Crew Well-Being & Community
+      const avgHealth = Math.round(state.colonists.reduce((a, c) => a + c.health, 0) / state.colonists.length);
+      const avgSleep = Math.round(state.colonists.reduce((a, c) => a + c.sleep, 0) / state.colonists.length);
+      const avgMorale = Math.round(state.colonists.reduce((a, c) => a + c.morale, 0) / state.colonists.length);
+
+      document.getElementById('hud-health').textContent = `${avgHealth}%`;
+      document.getElementById('hud-sleep').textContent = `${avgSleep}%`;
+      document.getElementById('hud-morale').textContent = `${avgMorale}%`;
+      document.getElementById('hud-bond-badge').textContent = `Bond ${state.communityBond}%`;
+      document.getElementById('bar-morale').style.width = `${avgMorale}%`;
+
+      // Header Clocks & Weather
+      document.getElementById('sol-display').textContent = String(state.sol).padStart(2, '0');
+      document.getElementById('day-phase').textContent = sys.isNight ? '🌙 Night' : '☀ Day';
+      document.getElementById('day-phase').className = `text-[11px] ml-1 ${sys.isNight ? 'text-indigo-300' : 'text-amber-300'}`;
+
+      const weatherEl = document.getElementById('weather-badge');
+      if (state.dustSols > 0) {
+        weatherEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span><span class="text-amber-300">Dust (${state.dustSols}d)</span>`;
+      } else {
+        weatherEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span><span class="text-emerald-300">Clear</span>`;
+      }
+
+      renderColonistPanel();
+    }
+
+    // --- 9. BUILDABLE MODULE PALETTE & SLOT PLACEMENT ---
+    function renderModulePalette() {
+      const container = document.getElementById('module-palette');
+      const inspectBtn = document.getElementById('btn-inspect-mode');
+      inspectBtn.className = !selectedModuleId
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold border-2 border-sky-400 bg-sky-500/20 text-white transition'
+        : 'px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 hover:border-sky-400 transition';
+
+      container.innerHTML = MODULES.map(mod => {
+        const isSel = selectedModuleId === mod.id;
+        return `
+          <button onclick="selectedModuleId='${mod.id}'; renderModulePalette();"
+            onmouseenter="previewModule('${mod.id}')"
+            class="p-2.5 rounded-xl text-left border transition flex flex-col justify-between ${
+              isSel
+                ? 'bg-sky-500/25 border-sky-400 shadow-md shadow-sky-500/20'
+                : 'bg-slate-900/85 border-slate-800 hover:border-sky-500/40'
+            }">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-lg">${mod.icon}</span>
+              <span class="text-[10px] font-mono-tech font-bold text-sky-300">$${mod.cost}M</span>
+            </div>
+            <div class="text-xs font-bold text-white leading-tight">${mod.name}</div>
+            <div class="flex items-center justify-between text-[10px] font-mono-tech text-slate-400 mt-1">
+              <span>${mod.mass}t</span>
+              <span class="${mod.zone === 'exterior' ? 'text-amber-300' : 'text-sky-300'}">${mod.zone === 'exterior' ? 'EXT' : 'INT'}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function previewModule(modId) {
+      const mod = MODULES.find(m => m.id === modId);
+      if (!mod) return;
+      document.getElementById('module-hover-preview').innerHTML =
+        `<strong class="text-white">${mod.name}:</strong> ${mod.desc} <span class="text-sky-300 font-mono-tech">($${mod.cost}M | ${mod.mass}t | ${mod.power >= 0 ? '+' + mod.power : mod.power}kW)</span>`;
+    }
+
+    function onGridSlotClick(slotIdx) {
+      const isExteriorSlot = slotIdx < 4;
+      const existing = state.grid[slotIdx];
+      const sys = computeSystemState();
+
+      // Inspect / Recycle mode
+      if (!selectedModuleId) {
+        if (existing) {
+          const refund = Math.floor(existing.cost * 0.5);
+          state.budget += refund;
+          state.grid[slotIdx] = null;
+          showCanvasToast(`♻️ Recycled ${existing.name} (+$${refund}M)`);
+          addTelemetry(`Recycled ${existing.name} on Slot ${slotIdx + 1} (+$${refund}M).`);
+          updateAllUI();
+        } else {
+          showCanvasToast('Empty Slot — Select a module below to build.');
+        }
+        return;
+      }
+
+      const mod = MODULES.find(m => m.id === selectedModuleId);
+      if (!mod) return;
+
+      // Enforce Exterior vs Interior placement logic
+      if (mod.zone === 'exterior' && !isExteriorSlot) {
+        showCanvasToast(`⚠️ ${mod.name} must be placed on the top Exterior Surface row!`);
+        return;
+      }
+      if (mod.zone === 'interior' && isExteriorSlot) {
+        showCanvasToast(`⚠️ ${mod.name} must be placed inside the Pressurized Habitat!`)
+        return;
+      }
+
+      if (existing) {
+        showCanvasToast(`Slot occupied by ${existing.name}. Use Inspect/Recycle first.`);
+        return;
+      }
+
+      if (state.budget < mod.cost) {
+        showCanvasToast(`Insufficient Budget ($${mod.cost}M required).`);
+        return;
+      }
+
+      if (sys.mass + mod.mass > state.maxMass) {
+        showCanvasToast(`Rocket Payload Cap Exceeded (${state.maxMass}t max)!`);
+        return;
+      }
+
+      state.budget -= mod.cost;
+      state.grid[slotIdx] = { ...mod };
+      state.colonists.forEach(c => {
+        c.morale = Math.min(100, Math.max(10, c.morale + Math.max(0, Math.floor(mod.morale / 2))));
+      });
+
+      showCanvasToast(`${mod.icon} ${mod.name} Built!`);
+      addTelemetry(`Constructed ${mod.name} (-$${mod.cost}M, +${mod.mass}t).`);
+      updateAllUI();
+    }
+
+    // --- 10. SIMS-STYLE COLONIST INSPECTOR & TASK PRIORITIES ---
+    function renderColonistPanel() {
+      const col = state.colonists[selectedColonistIdx] || state.colonists[0];
+      if (!col) return;
+
+      const inspector = document.getElementById('colonist-inspector');
+      const priorities = [
+        { id: 'auto', label: 'Auto Routine' },
+        { id: 'farming', label: '🌿 Crops (+Food/O₂)' },
+        { id: 'power', label: '⚡ Grid (+Power)' },
+        { id: 'isru', label: '⛏️ ISRU (+Water)' },
+        { id: 'rest', label: '💤 Rest (+Sleep)' }
+      ];
+
+      inspector.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/50 flex items-center justify-center text-xl">
+              ${col.avatar}
+            </div>
+            <div>
+              <div class="text-sm font-extrabold text-white">${col.name}</div>
+              <div class="text-[11px] text-sky-300">${col.role}</div>
+            </div>
+          </div>
+          <span class="text-[10px] font-mono-tech px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+            ${col.task}
+          </span>
+        </div>
+
+        <!-- Sims-style 4 Need Bars -->
+        <div class="grid grid-cols-2 gap-2 text-[11px] mb-2.5">
+          <div>
+            <div class="flex justify-between text-slate-300 mb-0.5"><span>Health</span><strong>${Math.round(col.health)}%</strong></div>
+            <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-emerald-400" style="width:${col.health}%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-slate-300 mb-0.5"><span>Nutrition</span><strong>${Math.round(col.food)}%</strong></div>
+            <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-amber-400" style="width:${col.food}%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-slate-300 mb-0.5"><span>Sleep / Rest</span><strong>${Math.round(col.sleep)}%</strong></div>
+            <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-indigo-400" style="width:${col.sleep}%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-slate-300 mb-0.5"><span>Morale</span><strong>${Math.round(col.morale)}%</strong></div>
+            <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-purple-400" style="width:${col.morale}%"></div></div>
+          </div>
+        </div>
+
+        <!-- Priority Assignment Buttons -->
+        <div>
+          <div class="text-[10px] font-mono-tech uppercase text-slate-400 mb-1">Assign Priority Task:</div>
+          <div class="flex flex-wrap gap-1">
+            ${priorities.map(pr => `
+              <button onclick="assignColonistPriority(${selectedColonistIdx}, '${pr.id}')"
+                class="px-2 py-1 rounded-lg text-[10px] font-semibold border transition ${
+                  col.priority === pr.id
+                    ? 'bg-sky-500 text-white border-sky-300'
+                    : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-sky-400'
+                }">
+                ${pr.label}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      // Roster List
+      document.getElementById('roster-count').textContent = state.colonists.length;
+      document.getElementById('roster-cap').textContent = getColonyCapacity();
+
+      const roster = document.getElementById('colonist-roster');
+      roster.innerHTML = state.colonists.map((c, i) => `
+        <button onclick="selectedColonistIdx=${i}; renderColonistPanel();"
+          class="w-full p-2 rounded-xl border text-left flex items-center justify-between transition ${
+            i === selectedColonistIdx
+              ? 'bg-sky-500/20 border-sky-400'
+              : 'bg-slate-900/75 border-slate-800 hover:border-sky-500/40'
+          }">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-base">${c.avatar}</span>
+            <div class="truncate">
+              <div class="text-xs font-bold text-white truncate">${c.name}</div>
+              <div class="text-[10px] text-slate-400 truncate">${c.task}</div>
+            </div>
+          </div>
+          <span class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded ${
+            c.morale >= 75 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'
+          }">
+            ${Math.round(c.morale)}% 😊
+          </span>
+        </button>
+      `).join('');
+    }
+
+    function assignColonistPriority(idx, priority) {
+      const col = state.colonists[idx];
+      if (!col) return;
+      col.priority = priority;
+      const labels = {
+        auto: 'Auto Routine',
+        farming: 'Tending Hydroponics',
+        power: 'Maintaining Power Grid',
+        isru: 'Operating ISRU Drill',
+        rest: 'Resting in Quarters'
+      };
+      col.task = labels[priority] || 'Auto Routine';
+      updateAllUI();
+    }
+
+    function hostCommunityGathering() {
+      if (state.budget < 2) {
+        showCanvasToast('Need $2M for Family & Community Dinner!');
+        return;
+      }
+      state.budget -= 2;
+      state.communityBond = Math.min(100, state.communityBond + 10);
+      state.colonists.forEach(c => {
+        c.morale = Math.min(100, c.morale + 9);
+        c.food = Math.min(100, c.food + 8);
+      });
+      showCanvasToast('❤️ Family & Community Dinner! Morale & Bond Up');
+      addTelemetry('Hosted habitat community dinner (+10% Community Bond, +9% Morale).');
+      updateAllUI();
+    }
+
+    // --- 11. SOL PROGRESSION & SIMULATION LOOP ---
+    function setSimSpeed(spd) {
+      simSpeed = spd;
+      updateSpeedButtons();
+    }
+
+    function updateSpeedButtons() {
+      [0, 1, 2, 4].forEach(s => {
+        const btn = document.getElementById(`spd-${s}`);
+        if (s === simSpeed) {
+          btn.className = 'px-2 py-1 rounded-lg bg-sky-500 text-white font-bold transition';
+        } else {
+          btn.className = 'px-2 py-1 rounded-lg text-slate-300 hover:text-white transition';
+        }
+      });
+    }
+
+    function advanceOneSol() {
+      solProgress = 0;
+      completeSolCycle();
+    }
+
+    function completeSolCycle() {
+      const sys = computeSystemState();
+      state.sol += 1;
+      if (state.dustSols > 0) state.dustSols -= 1;
+
+      // ISRU revenue
+      const isruCount = state.grid.filter(m => m && m.id === 'isru').length;
+      if (isruCount > 0) {
+        const rev = isruCount * (state.partner.id === 'sam' ? 4 : 3);
+        state.budget += rev;
+        addTelemetry(`ISRU extractors harvested water ice & propellant (+$${rev}M).`);
+      }
+
+      // Update each colonist's daily Sims needs
+      const hasQuarters = state.grid.some(m => m && m.id === 'quarters');
+      const hasMedbay = state.grid.some(m => m && m.id === 'commons');
+
+      state.colonists.forEach((col, i) => {
+        // Nutrition & Loop Closure
+        if (sys.foodPct >= 65) {
+          col.food = Math.min(100, col.food + 4);
+        } else {
+          col.food = Math.max(15, col.food - 8);
+          col.health = Math.max(15, col.health - 4);
+        }
+
+        // Sleep & Rest
+        if (col.priority === 'rest' || hasQuarters) {
+          col.sleep = Math.min(100, col.sleep + (col.priority === 'rest' ? 14 : 4));
+        } else {
+          col.sleep = Math.max(20, col.sleep - 6);
+        }
+
+        // Power & Medical Recovery
+        if (sys.netPower < 0) {
+          col.morale = Math.max(10, col.morale - 7);
+          col.health = Math.max(15, col.health - 4);
+        } else {
+          col.morale = Math.min(100, col.morale + 2);
+          if (hasMedbay || state.career === 'medic') {
+            col.health = Math.min(100, col.health + 4);
+          }
+        }
+
+        // Auto-assign daily routine task & destination slot
+        if (col.priority === 'auto') {
+          const routines = [
+            { label: 'Tending Hydroponics', pref: 'hydro' },
+            { label: 'Checking ECLSS Air', pref: 'eclss' },
+            { label: 'Family & Crew Rest', pref: 'quarters' },
+            { label: 'Community Commons', pref: 'commons' }
+          ];
+          const r = routines[(state.sol + i) % routines.length];
+          col.task = r.label;
+          const matchingSlot = state.grid.findIndex(m => m && m.id === r.pref);
+          col.targetSlot = matchingSlot !== -1 ? matchingSlot : (4 + ((state.sol + i) % 8));
+        } else {
+          const prefMap = { farming: 'hydro', power: 'solar', isru: 'isru', rest: 'quarters' };
+          const slot = state.grid.findIndex(m => m && m.id === prefMap[col.priority]);
+          if (slot !== -1) col.targetSlot = slot;
+        }
+      });
+
+      if (sys.netPower < 0) {
+        addTelemetry(`⚠️ Power deficit (${sys.netPower} kW)! Add Solar Arrays or Kilopower Reactor.`);
+      }
+
+      // Community Bond & Family Growth Milestone
+      const avgMorale = state.colonists.reduce((a, c) => a + c.morale, 0) / state.colonists.length;
+      if (avgMorale >= 75) {
+        state.communityBond = Math.min(100, state.communityBond + 4);
+      }
+
+      // Grow community/family when Community Bond >= 75% and Family Habitat capacity allows
+      if (state.communityBond >= 75 && state.colonists.length < getColonyCapacity() && state.sol % 6 === 0) {
+        const newMembers = [
+          { name: 'Nova Juni', role: 'First Mars-Born Child • Family', avatar: '👶' },
+          { name: 'Dr. Tariq Al-Mansoor', role: 'New Pioneer Recruit', avatar: '🧑‍🔬' }
+        ];
+        const newcomer = newMembers[(state.colonists.length) % newMembers.length];
+        state.colonists.push({
+          ...newcomer,
+          health: 98,
+          food: 90,
+          sleep: 95,
+          morale: 95,
+          task: 'Exploring Mars Home',
+          priority: 'auto',
+          targetSlot: 5,
+          x: 260,
+          y: 250
+        });
+        addTelemetry(`🎉 Historic Milestone! ${newcomer.name} joined your Martian community!`);
+        showCanvasToast(`🎉 New Community Member: ${newcomer.name}!`);
+      }
+
+      // Trigger Dynamic NASA Hazards & Mission Descoping Dilemmas
+      if ([4, 10, 17, 24].includes(state.sol)) {
+        setSimSpeed(0);
+        triggerDilemma(state.sol);
+      }
+
+      updateAllUI();
+
+      // Sol 30 Scorecard Check
+      if (state.sol >= 30 && !state.endlessMode && !state.scorecardShown) {
+        state.scorecardShown = true;
+        setSimSpeed(0);
+        showScorecard();
+      }
+    }
+
+    function triggerDilemma(solNum) {
+      const idx = solNum === 4 ? 0 : solNum === 10 ? 1 : solNum === 17 ? 2 : 3;
+      const d = DILEMMAS[idx];
+      document.getElementById('dil-badge').textContent = d.badge;
+      document.getElementById('dil-concept').textContent = `Concept: ${d.concept}`;
+      document.getElementById('dil-title').textContent = d.title;
+      document.getElementById('dil-desc').textContent = d.desc;
+
+      document.getElementById('dil-choices').innerHTML = d.choices.map((ch, cIdx) => `
+        <button onclick="resolveDilemma(${idx}, ${cIdx})"
+          class="w-full text-left p-3.5 rounded-xl bg-slate-900/95 hover:bg-sky-500/20 border border-sky-500/35 hover:border-sky-400 text-xs sm:text-sm font-semibold text-white transition">
+          ${ch.label}
+        </button>
+      `).join('');
+
+      document.getElementById('dilemma-modal').classList.remove('hidden');
+    }
+
+    function resolveDilemma(dIdx, cIdx) {
+      const d = DILEMMAS[dIdx];
+      const choice = d.choices[cIdx];
+      choice.apply(state);
+      unlockConcept(d.conceptId);
+      addTelemetry(`[${d.concept}] ${choice.log}`);
+      document.getElementById('dilemma-modal').classList.add('hidden');
+      updateAllUI();
+      setSimSpeed(1);
+    }
+
+    // --- 12. CONCEPTS MODAL & END-OF-MISSION SCORECARD ---
+    function unlockConcept(id) {
+      const found = ENGINEERING_CONCEPTS.find(c => c.id === id);
+      if (found && !found.unlocked) {
+        found.unlocked = true;
+        renderConceptsGrid();
+      }
+    }
+
+    function renderConceptsGrid() {
+      const unlockedCount = ENGINEERING_CONCEPTS.filter(c => c.unlocked).length;
+      document.getElementById('hdr-concepts-count').textContent = `${unlockedCount}/6`;
+
+      const grid = document.getElementById('concepts-grid');
+      grid.innerHTML = ENGINEERING_CONCEPTS.map(c => `
+        <div class="p-4 rounded-2xl border transition ${
+          c.unlocked
+            ? 'bg-sky-500/15 border-sky-400/60 shadow-lg shadow-sky-500/10'
+            : 'bg-slate-900/75 border-slate-800 opacity-70'
+        }">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-mono-tech font-bold text-sky-400">${c.num}</span>
+            <span class="text-[10px] font-mono-tech px-2 py-0.5 rounded-full ${
+              c.unlocked ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-slate-800 text-slate-400'
+            }">
+              ${c.unlocked ? '✓ MASTERED' : 'IN PROGRESS'}
+            </span>
+          </div>
+          <h4 class="text-sm font-bold text-white mb-1">${c.title}</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">${c.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function openConceptsModal() {
+      renderConceptsGrid();
+      document.getElementById('concepts-modal').classList.remove('hidden');
+    }
+
+    function closeConceptsModal() {
+      document.getElementById('concepts-modal').classList.add('hidden');
+    }
+
+    function showScorecard() {
+      const sys = computeSystemState();
+      const unlockedCount = ENGINEERING_CONCEPTS.filter(c => c.unlocked).length;
+      const costEff = Math.min(100, Math.round((state.budget / 100) * 60 + ((state.maxMass - sys.mass) / state.maxMass) * 40 + 25));
+
+      document.getElementById('sc-summary').textContent =
+        `${wizardConfig.name || 'David Juni'} & ${state.partner.name} led ${state.colonists.length} colonists through 30 Sols at ${state.site.name}, turning abstract NASA mission planning into a thriving Martian community.`;
+      document.getElementById('sc-cost').textContent = `${costEff}%`;
+      document.getElementById('sc-loop').textContent = `${sys.loopClosure}%`;
+      document.getElementById('sc-concepts').textContent = `${unlockedCount} / 6`;
+      document.getElementById('sc-community').textContent = `${state.communityBond}%`;
+
+      const rank = sys.loopClosure >= 78 && state.communityBond >= 70
+        ? 'Artemis Master Systems Architect'
+        : 'Mars Habitat Pioneer Director';
+      document.getElementById('sc-rank').textContent = rank;
+
+      document.getElementById('scorecard-modal').classList.remove('hidden');
+    }
+
+    function continueSandbox() {
+      state.endlessMode = true;
+      document.getElementById('scorecard-modal').classList.add('hidden');
+      setSimSpeed(1);
+    }
+
+    function addTelemetry(msg) {
+      const box = document.getElementById('telemetry-log');
+      const div = document.createElement('div');
+      div.className = 'p-1.5 rounded-lg bg-slate-900/80 border-l-2 border-sky-400';
+      div.innerHTML = `<span class="text-sky-400 font-bold">[SOL ${String(state.sol).padStart(2, '0')}]</span> ${msg}`;
+      box.prepend(div);
+    }
+
+    let toastTimer;
+    function showCanvasToast(msg) {
+      const el = document.getElementById('canvas-toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2300);
+    }
+
+    // --- 13. HTML5 CANVAS RENDERER (EXTERIOR SURFACE + PRESSURIZED HABITAT + SIMS COLONISTS) ---
+    const canvas = document.getElementById('mars-canvas');
+    const ctx = canvas.getContext('2d');
+    let slotBoxes = [];
+    let hoverSlot = -1;
+    let lastFrameTime = 0;
+
+    function resizeCanvas() {
+      const wrap = document.getElementById('canvas-wrapper');
+      if (!wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      hoverSlot = slotBoxes.findIndex(b => mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h);
+    });
+
+    canvas.addEventListener('mouseleave', () => { hoverSlot = -1; });
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+
+      // First check if user clicked a colonist avatar
+      const clickedCol = state.colonists.findIndex(c => Math.hypot(mx - c.x, my - c.y) < 18);
+      if (clickedCol !== -1) {
+        selectedColonistIdx = clickedCol;
+        renderColonistPanel();
+        showCanvasToast(`Inspecting ${state.colonists[clickedCol].name}`);
+        return;
+      }
+
+      // Otherwise check habitat/surface slot
+      const clickedSlot = slotBoxes.findIndex(b => mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h);
+      if (clickedSlot !== -1) {
+        onGridSlotClick(clickedSlot);
+      }
+    });
+
+    function renderLoop(timestamp) {
+      if (!lastFrameTime) lastFrameTime = timestamp;
+      const dt = (timestamp - lastFrameTime) / 1000;
+      lastFrameTime = timestamp;
+
+      // Advance Sol timer based on speed
+      if (simSpeed > 0 && document.getElementById('wizard-modal').classList.contains('hidden')) {
+        solProgress += dt * 0.14 * simSpeed;
+        if (solProgress >= 1) {
+          solProgress = 0;
+          completeSolCycle();
+        } else {
+          // Update Day/Night badge smoothly
+          const isNight = solProgress > 0.68;
+          const phaseEl = document.getElementById('day-phase');
+          phaseEl.textContent = isNight ? '🌙 Night' : '☀ Day';
+          phaseEl.className = `text-[11px] ml-1 ${isNight ? 'text-indigo-300' : 'text-amber-300'}`;
+        }
+      }
+
+      drawScene(timestamp);
+      requestAnimationFrame(renderLoop);
+    }
+
+    function drawScene(timestamp) {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (!w || !h) return;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const isNight = solProgress > 0.68;
+
+      // 1. Martian Sky
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.25);
+      skyGrad.addColorStop(0, '#030712');
+      skyGrad.addColorStop(1, state.dustSols > 0 ? '#78350f' : isNight ? '#0f172a' : '#1e3a8a');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, h * 0.25);
+
+      // Stars
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      for (let i = 0; i < 24; i++) {
+        ctx.fillRect((i * 89) % w, (i * 37) % (h * 0.2), 1.5, 1.5);
+      }
+
+      // 2. Martian Regolith Ground
+      const groundGrad = ctx.createLinearGradient(0, h * 0.22, 0, h);
+      groundGrad.addColorStop(0, isNight ? '#451a03' : '#9a3412');
+      groundGrad.addColorStop(0.3, isNight ? '#290d02' : '#5c1d0c');
+      groundGrad.addColorStop(1, '#140704');
+      ctx.fillStyle = groundGrad;
+      ctx.fillRect(0, h * 0.22, w, h * 0.78);
+
+      // Blueprint perspective lines on terrain
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 42) {
+        ctx.beginPath();
+        ctx.moveTo(gx, h * 0.22);
+        ctx.lineTo(gx, h);
+        ctx.stroke();
+      }
+
+      // 3. Layout 12 Slots: Top Row (0-3) Exterior Surface, Bottom 2 Rows (4-11) Pressurized Habitat Shell
+      const cols = 4;
+      const padX = Math.max(18, w * 0.045);
+      const gap = 10;
+      const slotW = (w - padX * 2 - gap * (cols - 1)) / cols;
+      const extY = h * 0.14;
+      const extH = h * 0.21;
+
+      const habTop = h * 0.41;
+      const habH = h * 0.54;
+      const intH = (habH - gap - 22) / 2;
+
+      // Draw Pressurized Habitat Hull Enclosure around Slots 4-11
+      ctx.save();
+      ctx.fillStyle = 'rgba(6, 15, 34, 0.86)';
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(padX - 8, habTop - 16, w - (padX - 8) * 2, habH + 14, 18);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = 'bold 10px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#7dd3fc';
+      ctx.textAlign = 'left';
+      ctx.fillText('PRESSURIZED HABITAT LIFE-SUPPORT SHELL (101.3 kPa)', padX + 4, habTop - 3);
+      ctx.restore();
+
+      slotBoxes = [];
+      // Row 0: Exterior Surface Pads (0-3)
+      for (let c = 0; c < cols; c++) {
+        slotBoxes.push({
+          x: padX + c * (slotW + gap),
+          y: extY,
+          w: slotW,
+          h: extH,
+          zone: 'exterior'
+        });
+      }
+      // Rows 1 & 2: Interior Habitat Modules (4-11)
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < cols; c++) {
+          slotBoxes.push({
+            x: padX + c * (slotW + gap),
+            y: habTop + 8 + r * (intH + gap),
+            w: slotW,
+            h: intH,
+            zone: 'interior'
+          });
+        }
+      }
+
+      // Draw Pressurized Airlock Connectors between adjacent interior modules
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
+      ctx.lineWidth = 5;
+      for (let i = 4; i < 12; i++) {
+        if (!state.grid[i]) continue;
+        if (i % cols < cols - 1 && state.grid[i + 1]) {
+          ctx.beginPath();
+          ctx.moveTo(slotBoxes[i].x + slotBoxes[i].w, slotBoxes[i].y + slotBoxes[i].h / 2);
+          ctx.lineTo(slotBoxes[i + 1].x, slotBoxes[i + 1].y + slotBoxes[i + 1].h / 2);
+          ctx.stroke();
+        }
+        if (i + cols < 12 && state.grid[i + cols]) {
+          ctx.beginPath();
+          ctx.moveTo(slotBoxes[i].x + slotBoxes[i].w / 2, slotBoxes[i].y + slotBoxes[i].h);
+          ctx.lineTo(slotBoxes[i + cols].x + slotBoxes[i + cols].w / 2, slotBoxes[i + cols].y);
+          ctx.stroke();
+        }
+      }
+
+      // 4. Draw All 12 Slots
+      slotBoxes.forEach((box, idx) => {
+        const mod = state.grid[idx];
+        const isHover = hoverSlot === idx;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(box.x, box.y, box.w, box.h, 11);
+
+        if (mod) {
+          ctx.fillStyle = box.zone === 'exterior' ? 'rgba(15, 23, 42, 0.92)' : 'rgba(12, 27, 56, 0.95)';
+          ctx.fill();
+          ctx.lineWidth = isHover ? 2.5 : 1.5;
+          ctx.strokeStyle = mod.color;
+          ctx.stroke();
+
+          ctx.font = '19px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(mod.icon, box.x + box.w / 2, box.y + box.h * 0.43);
+
+          ctx.font = 'bold 10px Inter, sans-serif';
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillText(mod.name, box.x + box.w / 2, box.y + box.h * 0.72);
+
+          ctx.font = '9px "JetBrains Mono", monospace';
+          ctx.fillStyle = mod.color;
+          const badge = mod.power > 0 ? `+${mod.power} kW` : mod.food > 0 ? `+${mod.food}% Food` : mod.water > 0 ? `+${mod.water}% H₂O` : `+${mod.morale} Morale`;
+          ctx.fillText(badge, box.x + box.w / 2, box.y + box.h * 0.90);
+        } else {
+          ctx.fillStyle = isHover ? 'rgba(56, 189, 248, 0.22)' : 'rgba(15, 23, 42, 0.55)';
+          ctx.fill();
+          ctx.setLineDash([4, 4]);
+          ctx.lineWidth = isHover ? 2 : 1;
+          ctx.strokeStyle = isHover ? '#38bdf8' : box.zone === 'exterior' ? 'rgba(251, 191, 36, 0.35)' : 'rgba(56, 189, 248, 0.28)';
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.font = '9px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = isHover ? '#ffffff' : '#64748b';
+          ctx.fillText(box.zone === 'exterior' ? 'EXTERIOR PAD' : 'HABITAT BAY', box.x + box.w / 2, box.y + box.h / 2 - 3);
+          ctx.fillText(isHover && selectedModuleId ? '+ BUILD' : `0${idx + 1}`, box.x + box.w / 2, box.y + box.h / 2 + 10);
+        }
+        ctx.restore();
+      });
+
+      // 5. Animate Sims-Style Colonists Inside Habitat with Mood Plumbobs
+      state.colonists.forEach((col, i) => {
+        const targetIdx = (col.targetSlot !== undefined && slotBoxes[col.targetSlot]) ? col.targetSlot : (4 + (i % 4));
+        const b = slotBoxes[targetIdx];
+        if (!b) return;
+
+        const sideOffset = (i % 2 === 0 ? -1 : 1) * (b.w * 0.22);
+        const bob = Math.sin(timestamp / 320 + i) * 2.5;
+        const tx = b.x + b.w / 2 + sideOffset;
+        const ty = b.y + b.h * 0.62 + bob;
+
+        col.x += (tx - col.x) * 0.045;
+        col.y += (ty - col.y) * 0.045;
+
+        // Selection ring if inspected
+        if (i === selectedColonistIdx) {
+          ctx.beginPath();
+          ctx.arc(col.x, col.y, 14, 0, Math.PI * 2);
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        // Sims-style diamond Plumbob above colonist head
+        const plumbobColor = col.morale >= 75 ? '#10b981' : col.morale >= 45 ? '#f59e0b' : '#ef4444';
+        ctx.fillStyle = plumbobColor;
+        ctx.beginPath();
+        ctx.moveTo(col.x, col.y - 21);
+        ctx.lineTo(col.x + 4, col.y - 16);
+        ctx.lineTo(col.x, col.y - 11);
+        ctx.lineTo(col.x - 4, col.y - 16);
+        ctx.closePath();
+        ctx.fill();
+
+        // Colonist Avatar
+        ctx.font = '16px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(col.avatar, col.x, col.y + 5);
+      });
+
+      // 6. Dust Storm Visual Overlay
+      if (state.dustSols > 0) {
+        ctx.fillStyle = 'rgba(217, 119, 6, 0.16)';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(253, 186, 116, 0.35)';
+        for (let d = 0; d < 28; d++) {
+          const dx = (timestamp * 0.22 + d * 71) % w;
+          const dy = (d * 39) % h;
+          ctx.fillRect(dx, dy, 16, 1.5);
+        }
+      }
+    }
+
+    // Boot Sequence
+    window.onload = function () {
+      renderWizardStep();
+      renderModulePalette();
+      renderConceptsGrid();
+      resizeCanvas();
+      requestAnimationFrame(renderLoop);
+    };
+  </script>
+</body>
+</html>
