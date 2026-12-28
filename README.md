@@ -31,9 +31,9 @@ Business administration student at **Harvard Extension School** who combines **h
 I build web apps, lead a Google developer community and completed a NASA hackathon project solo.<br/>
 <sub>Lexington, Kentucky</sub>
 
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/now-playing-phone.svg" /><img src="./assets/stage/now-playing.svg" alt="Now playing: Communication Operator at CommonSpirit Health; Founder of Google Developer Groups at Harvard; GPU Cloud and AI Agents in the NVIDIA 6G Developer Program; Bachelor of Liberal Arts at Harvard Extension School" width="100%" /></picture>
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/now-playing-50-phone.svg" /><img src="./assets/stage/now-playing-50.svg" alt="Now playing: Communication Operator at CommonSpirit Health; Founder of Google Developer Groups at Harvard; GPU Cloud and AI Agents in the NVIDIA 6G Developer Program; Bachelor of Liberal Arts at Harvard Extension School" width="100%" /></picture>
 
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/wrapped-phone.svg" /><img src="./assets/stage/wrapped.svg" alt="2026 Wrapped: 150+ calls routed daily, 15+ workshop students, 18 space datasets, 4 Google certificates" width="100%" /></picture>
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/wrapped-50-phone.svg" /><img src="./assets/stage/wrapped-50.svg" alt="2026 Wrapped: 50+ calls routed daily, 15+ workshop students, 18 space datasets, 4 Google certificates" width="100%" /></picture>
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/releases-phone.svg" /><img src="./assets/stage/releases.svg" alt="2026 releases: Jan Harvard Extension, Bachelor of Liberal Arts; Jun 4 Google certificates, Data, security and IT; Jul NVIDIA 6G Program, GPU cloud and AI agents; Aug CommonSpirit Health, Communication Operator; Aug Google Dev Groups, Founder at Harvard; Nov Wall-Life, NASA Space Apps Challenge; Dec Golden Wok, Website and AI assistant; Dec Harvard Crimson, Case competition mentor" width="100%" /></picture>
 
@@ -126,7 +126,7 @@ Work with **NVIDIA NemoClaw**, an open-source stack that adds privacy and securi
 CommonSpirit Health, Lexington, KY<br/>
 <code>Aug 2026 – Present</code>
 
-Route **150+ daily calls** through the switchboard with fast, accurate transfers to staff, patients and departments.
+Route **50+ daily calls** through the switchboard with fast, accurate transfers to staff, patients and departments.
 
 Monitor security and medical alarms and quickly **activate emergency protocols**.
 
