@@ -35,11 +35,38 @@ I build web apps, lead a Google developer community and completed a NASA hackath
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/wrapped-v2-phone.svg" /><img src="./assets/stage/wrapped-v2.svg" alt="2026 Wrapped: 50+ calls routed daily, 15+ workshop students, 18 space datasets, 4 Google certificates" width="100%" /></picture>
 
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/releases-v3-phone.svg" /><img src="./assets/stage/releases-v3.svg" alt="2026 releases: Jan Harvard Extension, Bachelor of Liberal Arts; Jun 4 Google certificates, Data, security and IT; Jul NVIDIA 6G Program, GPU cloud and AI agents; Aug CommonSpirit Health, Communication Operator; Aug Google Dev Groups, Founder at Harvard; Nov Wall-Life, NASA Space Apps Challenge; Dec Golden Wok, Website and AI assistant; Dec Harvard Crimson, Case competition mentor" width="100%" /></picture>
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/releases-v3-phone.svg" /><img src="./assets/stage/releases-v3.svg" alt="2026 releases: Jan Harvard Extension, Bachelor of Liberal Arts; Jun 4 Google certificates, Data, security and IT; Jul NVIDIA 6G Program, GPU cloud and AI agents; Aug CommonSpirit Health, Communication Operator; Aug Google Dev Groups, Founder at Harvard; Nov Wall-Life, NASA Space Apps Challenge; Dec 2 Restaurant Websites, Golden Wok and Pho Saigon; Dec Harvard Crimson, Case competition mentor" width="100%" /></picture>
 
 <!-- PROJECTS -->
 
 <h3 id="projects"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/h-projects-v2-phone.svg" /><img src="./assets/stage/h-projects-v2.svg" alt="Projects" width="100%" /></picture></h3>
+
+<table>
+<tr>
+<td align="center" valign="top" width="840">
+
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/"><img src="./assets/stage/p-pho-saigon.svg" alt="Pho Saigon restaurant website: a Saigon street at night with motorbikes riding by" width="100%" /></a>
+
+**Pho Saigon: 3D Restaurant Website**<br/>
+Lexington, KY &nbsp;•&nbsp; December 2026
+
+Built a restaurant website in **four languages**: English, Vietnamese, Spanish and French.
+
+Welcomes guests on a **3D Saigon street**, modeled in Blender, that turns to day, dusk or night with Lexington's clock.
+
+Fills a **bowl of phở** as you scroll, picks dinner with a **Tết dice game** and writes up orders for pickup or delivery.
+
+</td>
+</tr>
+<tr>
+<td align="center">
+
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/"><img src="./assets/stage/b-site-pho.svg" alt="Visit the Pho Saigon website" height="48" /></a>
+<a href="https://github.com/AchillesThe300/Pho-Saigon-Website"><img src="./assets/stage/b-code.svg" alt="View the Pho Saigon code" height="48" /></a>
+
+</td>
+</tr>
+</table>
 
 <table>
 <tr>
