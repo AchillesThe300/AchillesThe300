@@ -50,7 +50,9 @@ export function createPhone({ renderer, show: finish, still, small, redraw }) {
     scene, camera, load, write,
     want(v) { want = v; if (v > 0) load(); }, get shown() { return ready && on > .01; }, get spot() { return box; },
     // what is under the pointer: a key's sign, or 'handset'
-    at(x, y, W, H) { if (!ready || on < .9) return null; ray.setFromCamera(M.set(x / W * 2 - 1, 1 - y / H * 2), camera); const q = ray.intersectObject(body, true)[0], n = q?.object.userData.part; return !n ? null : n.startsWith('key_') ? KEYS[+n.slice(4)] : n === 'handset' ? 'handset' : n.startsWith('line_') ? 'handset' : 'phone'; },
+    at(x, y, W, H) { if (!ready || on < .9) return null; ray.setFromCamera(M.set(x / W * 2 - 1, 1 - y / H * 2), camera); const q = ray.intersectObject(body, true)[0], n = q?.object.userData.part;
+      if (n === 'body') { part.key_0.parent.worldToLocal(V.copy(q.point)); let best = .085, near = null; KEYS.split('').forEach((k, i) => { const d = V.distanceTo(part['key_' + i].userData.home); if (d < best) { best = d; near = k; } }); if (near) return near; }      // a click between two keys counts for the nearest one
+      return !n ? null : n.startsWith('key_') ? KEYS[+n.slice(4)] : n === 'handset' ? 'handset' : n.startsWith('line_') ? 'handset' : 'phone'; },
     press(k) { const i = KEYS.indexOf(k); if (i >= 0) { down[i] = 1; quiet = 9; } redraw(); }, hover(n) { hot = n; }, lift(v) { lifted = v; quiet = 6; redraw(); },
     update({ dt, clock, W, H, tall, floor, mx, my, spinX, spinY }) {
       on += (want - on) * (still ? 1 : 1 - Math.exp(-dt * 5)); scene.visible = ready && on > .004; if (!scene.visible) return;
