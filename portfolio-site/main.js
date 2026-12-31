@@ -1,0 +1,145 @@
+// Pages, scrolling and small helpers. The 3D view is in scene.js.
+import { createScene } from './scene.js';
+import { createSound } from './sound.js';
+import { createGame } from './game.js';
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
+$$('.stop').forEach(s => s.classList.add(s.dataset.tone));
+
+history.scrollRestoration = 'manual';
+const hint = $('#hint'), upright = matchMedia('(max-width: 819px), (max-aspect-ratio: 19/20)'); let view = null, page = null, stops = [], spans = [];
+
+// ---------- which page ----------
+function measure() {
+  const H = innerHeight;
+  spans = stops.map(s => { const r = s.getBoundingClientRect(), top = r.top + scrollY, bottom = top + r.height, mid = (top + bottom) / 2; return r.height > H ? [top + H / 2, bottom - H / 2] : [mid, mid]; });
+  stops.forEach(s => s.id && (s.style.scrollMarginTop = s.getBoundingClientRect().top + scrollY - landing(s) + 'px'));   // the browser's own jump to a #link lands there too
+}
+// where to stop so that a section's words are in full view
+function landing(s) {
+  const r = s.querySelector('.text').getBoundingClientRect(), H = innerHeight, sheet = getComputedStyle(s).alignItems === 'end';
+  return r.top + scrollY - (r.height > H - 110 ? 96 : sheet ? H - r.height - 14 : (H - r.height) / 2);
+}
+function show(hash, first) {
+  if (hash === '#my-certificates') hash = '#certificates';
+  const spot = document.getElementById(hash.slice(1)) || $('#home'), next = spot.closest('.page') || $('#home'), changed = next !== page;
+  if (changed) {
+    page = next; $$('.page').forEach(p => p.classList.toggle('on', p === page)); stops = [...page.querySelectorAll('.stop')];
+    $$('nav a').forEach(a => a.hash === '#' + page.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    const h = page.querySelector('h1'); h.tabIndex = -1; if (!first) h.focus({ preventScroll: true });
+  }
+  measure();
+  const at = spot !== page && stops.includes(spot) ? landing(spot) : 0;
+  scrollTo({ top: at, behavior: changed || still ? 'instant' : 'smooth' }); update(changed && !first ? 2.3 : 3.2);
+}
+
+// ---------- scroll position to camera shot ----------
+let speed = 3.2, slowUntil = 0;
+function update(k) {
+  if (typeof k === 'number') { speed = k; slowUntil = performance.now() + 1600; } else if (performance.now() > slowUntil) speed = 3.8;
+  const y = scrollY + innerHeight / 2; let i = 0; while (i < spans.length - 1 && y > spans[i + 1][0]) i++;
+  const a = stops[i], b = stops[Math.min(i + 1, stops.length - 1)], from = spans[i][1], to = (spans[i + 1] || spans[i])[0];
+  let t = y <= from || to <= from ? 0 : Math.min(1, (y - from) / (to - from)); t = Math.min(1, Math.max(0, (t - .12) / .76)); t = t * t * (3 - 2 * t);
+  for (const q of stops) q.style.opacity = q === a && a !== b && t > 0 && q.id !== 'certificates' ? Math.max(0, 1 - t * 3.2).toFixed(3) : '';   // the words clear the view during a flight
+  for (const q of [a, b]) {                        // words fade out before they slide under the menu
+    const w = q.querySelector('.text'), cut = 74 - w.getBoundingClientRect().top; w.style.maskImage = w.style.webkitMaskImage = cut > 0 ? `linear-gradient(transparent ${cut}px, #000 ${cut + 46}px)` : '';
+  }
+  const go = spans[i][1] > spans[i][0] ? Math.min(1, Math.max(0, (y - spans[i][0]) / (spans[i][1] - spans[i][0]))) : 0;   // how far along a tall stop
+  const card = (t < .5 ? a : b).querySelector('.text').getBoundingClientRect().top; hint.style.bottom = upright.matches && card < innerHeight * .84 ? innerHeight - card + 16 + 'px' : '';   // the hint rides on top of the words
+  view?.fly(a.dataset.shot, b.dataset.shot, t, speed, go, t > .3 && t < .5 ? 1 : Math.min(1, card / innerHeight));
+  if (!sky) setTone((t < .5 ? a : b).dataset.tone);
+}
+function setTone(tone) { if (!document.body.classList.contains(tone)) { document.body.classList.remove('day', 'night'); document.body.classList.add(tone); } }
+// once the 3D runs, the menu and the words follow the real color of the sky (0 is day, 1 is space)
+let sky = false, dusk = -1;
+function onSky(n) {
+  n = Math.round(n * 100) / 100; if (n === dusk) return; dusk = n; sky = true; setTone(n > .5 ? 'night' : 'day');
+  const fade = (a, b) => { const x = Math.min(1, Math.max(0, (n - a) / (b - a))); return x * x * (3 - 2 * x); };
+  document.body.style.setProperty('--by-day', 1 - fade(.12, .45)); document.body.style.setProperty('--by-night', fade(.5, .82));
+}
+let asked = false; const soon = () => { if (!asked) { asked = true; requestAnimationFrame(() => { asked = false; update(); }); } };
+addEventListener('scroll', soon, { passive: true });
+addEventListener('hashchange', () => show(location.hash));
+let width = innerWidth; const fit = () => { view?.resize(); measure(); update(); };
+addEventListener('resize', () => { if (innerWidth !== width || matchMedia('(pointer: fine)').matches) { width = innerWidth; fit(); } });
+document.addEventListener('click', e => {        // a second click on the same link still goes there
+  const a = e.target.closest('a[href^="#"]'); if (a && a.hash === location.hash) { e.preventDefault(); show(a.hash); }
+});
+
+// ---------- small helpers ----------
+const clock = $('#clock'), tick = () => { clock.textContent = ', where it’s ' + new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }); };
+tick(); setInterval(tick, 15000);
+$('#copy').addEventListener('click', async e => {
+  const b = e.currentTarget, mail = 'David.Juni.Works@outlook.com';
+  try { await navigator.clipboard.writeText(mail); b.textContent = 'Email copied'; }
+  catch { getSelection().selectAllChildren($('.mail a')); b.textContent = 'Email selected'; }
+  setTimeout(() => b.textContent = 'Copy email', 2500);
+});
+
+// The resume buttons download a PDF. Inside Claude's preview a page can't do that alone: it asks the viewer to save the file,
+// and if that isn't offered, the button goes to a web address that downloads the same file.
+let saver = null; const inPreview = !!window.claude?.use;
+if (inPreview) window.claude.use('downloads').then(d => saver = d).catch(() => {});
+if (inPreview) document.addEventListener('click', e => {
+  const a = e.target.closest('a[download]'); if (!a) return;
+  const file = a.getAttribute('href').split('/').pop(), web = () => { a.href = a.dataset.web; a.removeAttribute('download'); };
+  if (!saver) { web(); return; }
+  e.preventDefault(); fetch(a.href).then(q => { if (!q.ok) throw q; return q.blob(); }).then(data => saver.save({ filename: file, data })).catch(err => { if (err?.code !== 'declined' && err?.code !== 'rate_limited') web(); });
+});
+
+// the logo plate leans a little towards the mouse
+const plate = $('.marks');
+if (!still && matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => {
+  if (page.id !== 'home' || scrollY > innerHeight) return;
+  plate.style.setProperty('--ry', ((e.clientX / innerWidth - .5) * 7).toFixed(2) + 'deg'); plate.style.setProperty('--rx', ((.35 - e.clientY / innerHeight) * 7).toFixed(2) + 'deg');
+}, { passive: true });
+
+// moving previews play only while they are on screen
+if (!still) {
+  const watch = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => isIntersecting ? target.play().catch(() => {}) : target.pause()), { threshold: .4 });
+  $$('video').forEach(q => watch.observe(q));
+}
+
+// ---------- certificates: open one up close, step through all of them ----------
+const paper = $('#paper'), papers = $$('.papers [data-cert]'); let shown = 0;
+const key = a => a.href.split('/').pop().replace('.pdf', '');
+function showPaper(i) {
+  shown = (i + papers.length) % papers.length; const a = papers[shown], img = paper.querySelector('img'), name = a.querySelector('b').textContent;
+  img.src = `img/cert-${key(a)}.webp`; img.alt = `${name} certificate for David Juni`; $('#paper-name').textContent = name; $('#paper-from').textContent = a.querySelector('.from').textContent;
+  $('#paper-pdf').href = a.href; const v = a.dataset.verify; $('#paper-check').hidden = !v; if (v) $('#paper-check').href = v; else $('#paper-check').removeAttribute('href');
+  if (!paper.open) paper.showModal(); view?.focus(shown);
+}
+document.addEventListener('click', e => { const a = e.target.closest('[data-cert]'); if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); showPaper(papers.findIndex(q => q.href === a.href)); } });
+$('#paper-next').addEventListener('click', () => showPaper(shown + 1)); $('#paper-back').addEventListener('click', () => showPaper(shown - 1)); $('#paper-close').addEventListener('click', () => paper.close());
+paper.addEventListener('keydown', e => { if (e.key === 'ArrowRight') showPaper(shown + 1); if (e.key === 'ArrowLeft') showPaper(shown - 1); });
+paper.addEventListener('click', e => { if (e.target === paper) paper.close(); });
+paper.addEventListener('close', () => view?.focus(-1));
+$$('[data-cert]').forEach(a => { const i = papers.findIndex(q => q.href === a.href); for (const on of ['pointerenter', 'focus']) a.addEventListener(on, () => view?.focus(i)); for (const off of ['pointerleave', 'blur']) a.addEventListener(off, () => { if (!paper.open) view?.focus(-1); }); });
+
+// ---------- sound: off until asked for ----------
+const sound = createSound(), speaker = $('#sound');
+speaker.addEventListener('click', () => { const on = sound.toggle(); speaker.setAttribute('aria-pressed', on); speaker.title = on ? 'Turn sound off' : 'Turn sound on'; });
+createGame($('#game'), { settle: () => { measure(); const at = landing($('#try-my-job')); if (Math.abs(at - scrollY) > 8) scrollTo({ top: at, behavior: still ? 'instant' : 'smooth' }); update(); }, call: i => view?.call(i), play: name => sound.play(name), resume: $('.hero .resumes .go') });
+setInterval(() => { if (sound.on && view) sound.set({ inside: view.inside, world: view.world, height: view.height, power: view.power }); }, 200);
+document.addEventListener('visibilitychange', () => sound.pause(document.hidden));
+
+// ---------- start ----------
+show(location.hash || '#home', true);
+document.fonts?.ready.then(() => { measure(); update(); });
+try {
+  view = createScene($('#sky'), { still, onSky, pin: $('#pin'), hint, tags: Object.fromEntries($$('#tags a').map(a => [a.dataset.bay, a])), onProgress: p => $('#load').style.setProperty('--done', p) });
+  update(); await view.load();
+  document.documentElement.classList.add('ready'); update(); view.start({ intro: page.id === 'home' && scrollY < 40 });
+  const SPOT = { pho: '#pho-saigon', wok: '#golden-wok', mars: '#wall-life', gpu: '#gpu-cloud', phone: '#experience' };
+  const free = e => !e.target.closest('a, button, .text, header, dialog');
+  const over = e => { if (!free(e)) return {}; const cert = view.certAt(e.clientX, e.clientY); return cert >= 0 ? { cert } : { bay: view.bayAt(e.clientX, e.clientY) }; };
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return; if (view.dragging) { document.body.style.cursor = 'grabbing'; return; }
+    const o = over(e), tag = e.target.closest('#tags a'); document.body.style.cursor = o.bay || o.cert >= 0 ? 'pointer' : ''; view.hover(o.bay || tag?.dataset.bay || null); $$('#tags a').forEach(a => a.classList.toggle('hot', a.dataset.bay === o.bay));
+  }, { passive: true });
+  addEventListener('click', e => { if (view.dragged) return; const o = over(e); if (getSelection().toString()) return; if (o.cert >= 0) showPaper(o.cert); else if (o.bay) location.hash = SPOT[o.bay]; });
+} catch (err) {
+  console.warn('The 3D view could not start, showing a picture instead.', err); document.documentElement.classList.add('flat'); speaker.hidden = true; sky = false; document.body.removeAttribute('style'); update();
+}

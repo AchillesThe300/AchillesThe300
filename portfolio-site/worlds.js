@@ -1,0 +1,160 @@
+// The worlds behind the windows. Each one is a picture drawn all around one standing point, wrapped on a shape that
+// knows how far away everything is, so near things slide past far things when you move. Rain, steam, fire and lights are live.
+import * as T from './vendor/three/three.module.min.js';
+
+const rad = d => d * Math.PI / 180, mix = (a, b, t) => a + (b - a) * t;
+const ease = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+const WIDE = 240, HIGH = 120;                                 // how much of the world the picture covers, in degrees
+const way = (u, v, r = 1) => { const a = rad((u - .5) * WIDE), b = rad((.5 - v) * HIGH); return [Math.sin(a) * Math.cos(b) * r, Math.sin(b) * r, -Math.cos(a) * Math.cos(b) * r]; };
+
+// step: how far you can lean, in meters. down: how far the view tips down. Things below are placed from where you stand: right, up, forward (-z).
+const PLACE = {
+  mars:  { step: .55, tip: -5 },
+  pho:   { step: .50, tip: -4, steam: [[2.27, -.16, -4.69, 1.5, .9], [-.75, -.84, -2.90, .55, .42], [-.44, -.84, -3.13, .55, .42]] },
+  wok:   { step: .22, tip: -5, steam: [[-1.45, .02, -2.93, 1.1, .75], [0, .02, -2.93, 1.1, .75], [1.45, .02, -2.93, 1.1, .75]], fire: [[-1.45, -.70, -2.93], [0, -.70, -2.93], [1.45, -.70, -2.93]] },
+  gpu:   { step: .45, tip: -4 },
+  phone: { step: .13, tip: -9, steam: [[.70, -.42, -.95, .16, .28]] },
+};
+
+// Only what is inside the window's opening shows. Every world material shares this.
+const OPENING = `
+  uniform mat4 toShip; uniform vec3 eyeAt; uniform float bay, show; uniform vec2 view;
+  float opening(out float rim) {
+    vec4 q = toShip * vec4(gl_FragCoord.xy / view * 2. - 1., 1., 1.); vec3 d = q.xyz / q.w - eyeAt; float a = dot(d.yz, d.yz), b = dot(eyeAt.yz, d.yz), c = dot(eyeAt.yz, eyeAt.yz) - 1., k = b * b - a * c;
+    if (k < 0.) { rim = 1.; return 0.; } vec3 h = eyeAt + d * (-b - sqrt(k)) / a; vec2 e = abs(h.xy - vec2(bay, 0.)) - .55; rim = length(max(e, 0.)) + min(max(e.x, e.y), 0.) - .20;
+    return smoothstep(.006, -.012, rim) * step(0., h.z) * show;
+  }`;
+
+export function createWorlds(renderer, { small, still, puffs, draw }) {
+  const scene = new T.Scene(), camera = new T.PerspectiveCamera(70, 1, .05, 200);
+  const shared = { toShip: { value: new T.Matrix4() }, eyeAt: { value: new T.Vector3() }, bay: { value: 0 }, show: { value: 0 }, view: { value: new T.Vector2(1, 1) }, time: { value: 0 }, size: { value: 1 }, pick: { value: -1 }, sent: { value: 0 } };
+  const made = {}, most = small ? 2 : 3; let order = 0;
+  const live = (vertexShader, fragmentShader, uniforms = {}, more = {}) => new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, vertexShader, fragmentShader: OPENING + fragmentShader, uniforms: { ...shared, ...uniforms }, ...more });
+  const quad = new T.PlaneGeometry(1, 1);
+  const copies = (shape, n, attrs) => { const g = new T.InstancedBufferGeometry(); g.setIndex(shape.index.clone()); for (const k in shape.attributes) g.setAttribute(k, shape.attributes[k].clone()); for (const k in attrs) g.setAttribute(k, new T.InstancedBufferAttribute(new Float32Array(attrs[k][0]), attrs[k][1])); g.instanceCount = n; return g; };
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const mesh = (g, m, order) => { const o = new T.Mesh(g, m); o.frustumCulled = false; o.renderOrder = order; return o; };
+
+  // ---------- the moving parts ----------
+  function steam(list) {
+    const n = small ? 9 : 14, at = [], more = []; for (const [x, y, z, tall, wide] of list) for (let i = 0; i < n; i++) { at.push(x, y, z, (i + rnd() * .7) / n); more.push(tall, wide, rnd() * 6.283, Math.floor(rnd() * 6)); }
+    return mesh(copies(quad, list.length * n, { at: [at, 4], more: [more, 4] }), live(
+      `attribute vec4 at, more; uniform float time; varying vec2 u; varying float a; void main(){ float t = fract(at.w + time * .16), k = more.z + time * .25; u = vec2(uv.x * .5 + mod(more.w, 2.) * .5, 1. - (floor(more.w / 2.) + 1. - uv.y) / 3.);
+        vec3 c = at.xyz + vec3(sin(more.z + t * 3.) * .10 * more.y, t * more.x, cos(more.z * 2.) * .08 * more.y); vec4 q = viewMatrix * vec4(c, 1.); q.xy += mat2(cos(k), -sin(k), sin(k), cos(k)) * position.xy * more.y * (.28 + .95 * t); a = smoothstep(0., .18, t) * pow(1. - t, 1.4); gl_Position = projectionMatrix * q; }`,
+      `uniform sampler2D map; varying vec2 u; varying float a; void main(){ float r, w = opening(r); vec4 t = texture2D(map, u); gl_FragColor = vec4(vec3(1.,.93,.84) * t.a * (.35 + .65 * t.r) * a * .16 * w, 1.); }`, { map: puffs }), 4);
+  }
+  function rain() {
+    const n = small ? 260 : 520, at = []; for (let i = 0; i < n; i++) { const d = 1.1 + 15 * rnd() ** 1.5, x = (rnd() * 2 - 1) * (1.4 + d * 1.1); at.push(x, rnd() * 8, -d, .8 + rnd() * .5); }
+    return mesh(copies(quad, n, { at: [at, 4] }), live(
+      `attribute vec4 at; uniform float time; varying float a, e; void main(){ float y = 6. - mod(at.y + time * 8.4 * at.w, 8.); vec4 q = viewMatrix * vec4(at.x + y * .05, y, at.z, 1.); q.x += position.x * (.0035 - q.z * .0011); q.y += position.y * .42; e = position.x * 2.; a = (.5 - abs(position.y)) * 2. * smoothstep(.6, 2., -q.z); gl_Position = projectionMatrix * q; }`,
+      `varying float a, e; void main(){ float r, w = opening(r); gl_FragColor = vec4(vec3(.72,.82,1.) * a * (1. - e * e) * .20 * w, 1.); }`), 5);
+  }
+  function rings() {                                          // drops landing on the wet road
+    const n = small ? 70 : 130, at = []; for (let i = 0; i < n; i++) { const d = 1.6 + 11 * rnd(); at.push((rnd() * 2 - 1) * Math.min(3.3, .8 + d * .6), -1.585, -d, rnd()); }
+    return mesh(copies(quad, n, { at: [at, 4] }), live(
+      `attribute vec4 at; uniform float time; varying vec2 p; varying float t; void main(){ float k = time * (1.1 + at.w * .5) + at.w * 9.; t = fract(k); float j = floor(k); p = position.xy * 2.; vec3 c = at.xyz + vec3(sin(j * 12.9 + at.w * 50.) * .4, 0., cos(j * 7.7 + at.w * 30.) * .4) + vec3(position.x, 0., position.y) * (.03 + .20 * t); gl_Position = projectionMatrix * viewMatrix * vec4(c, 1.); }`,
+      `varying vec2 p; varying float t; void main(){ float r, w = opening(r), d = length(p); gl_FragColor = vec4(vec3(.75,.82,1.) * smoothstep(.62, .84, d) * smoothstep(1., .88, d) * (1. - t) * .30 * w, 1.); }`), 4);
+  }
+  function dust() {
+    const n = small ? 170 : 340, at = []; for (let i = 0; i < n; i++) at.push(rnd() * 22, rnd() * 5, -(1.2 + 13 * rnd()), rnd());
+    return mesh(copies(quad, n, { at: [at, 4] }), live(
+      `attribute vec4 at; uniform float time; varying vec2 p; varying float a; void main(){ float x = mod(at.x + time * (.5 + at.w * .7), 22.) - 11., y = at.y - 1.55 + sin(time * .5 + at.w * 40.) * .22; p = position.xy * 2.; vec4 q = viewMatrix * vec4(x, y, at.z, 1.); q.xy += position.xy * (.018 + .030 * at.w); a = (.25 + .75 * at.w) * smoothstep(.8, 2., -q.z) * (1. - smoothstep(8., 11., abs(x))); gl_Position = projectionMatrix * q; }`,
+      `varying vec2 p; varying float a; void main(){ float r, w = opening(r); gl_FragColor = vec4(vec3(1.,.70,.44) * pow(max(0., 1. - length(p)), 1.5) * a * .62 * w, 1.); }`), 4);
+  }
+  function fire(list) {
+    const g = new T.CylinderGeometry(.33, .17, .30, 48, 10, true).translate(0, .15, 0), group = new T.Group();
+    list.forEach(([x, y, z], i) => { for (const [s, t] of [[1, 0], [.80, 3]]) { const o = mesh(g, live(
+      'varying vec3 o; varying float t; void main(){ o = position; t = uv.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+      `varying vec3 o; varying float t; uniform float time, own; float h(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); } float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+        void main(){ float r, w = opening(r), a = atan(o.x, o.z), k = ns(vec2(abs(a) * 5. + own * 7., t * 2.4 - time * 3.4)) * .62 + ns(vec2(abs(a) * 11. + own * 3., t * 5. - time * 6.4)) * .38; float f = smoothstep(t * .92, t * .92 + .22, k * .98) * (1. - t * t);
+          vec3 c = mix(vec3(1.,.22,.02), vec3(1.,.74,.26), smoothstep(.15, .75, f)); c = mix(vec3(.16,.34,1.), c, smoothstep(0., .16, t)); gl_FragColor = vec4(c * f * 1.15 * w, 1.); }`, { own: { value: i * 5 + t } }), 3); o.position.set(x, y, z); o.scale.setScalar(s); group.add(o); } });
+    const n = 26, at = []; for (const [x, y, z] of list) for (let i = 0; i < n; i++) { const a = rnd() * 6.283; at.push(x + Math.cos(a) * .3, y + .1, z + Math.sin(a) * .3, rnd()); }
+    group.add(mesh(copies(quad, list.length * n, { at: [at, 4] }), live(
+      `attribute vec4 at; uniform float time; varying vec2 p; varying float a; void main(){ float t = fract(time * (.35 + at.w * .4) + at.w * 7.); p = position.xy * 2.; vec3 c = at.xyz + vec3(sin(time * 2. + at.w * 60.) * .10 * t, t * (.5 + at.w * .7), .1 * t); vec4 q = viewMatrix * vec4(c, 1.); q.xy += position.xy * .016; a = (1. - t) * step(.35, fract(at.w * 17.)); gl_Position = projectionMatrix * q; }`,
+      `varying vec2 p; varying float a; void main(){ float r, w = opening(r); gl_FragColor = vec4(vec3(1.6,.62,.14) * max(0., 1. - length(p)) * a * w, 1.); }`), 5));
+    return group;
+  }
+  // small lights. kind 0 flickers like a busy server, 1 flashes in turn like an ambulance, 2 breathes slowly
+  function lights(list) {
+    const at = [], tint = [], how = []; for (const [x, y, z, r, g, b, big, kind, when] of list) { at.push(x, y, z); tint.push(r, g, b); how.push(big, kind, when); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(at, 3)); g.setAttribute('tint', new T.Float32BufferAttribute(tint, 3)); g.setAttribute('how', new T.Float32BufferAttribute(how, 3));
+    const o = new T.Points(g, live(
+      `attribute vec3 tint, how; uniform float time, size; varying vec3 c; float h(float n){ return fract(sin(n) * 43758.5); }
+        void main(){ vec4 q = viewMatrix * vec4(position, 1.); q.xyz *= .985; gl_Position = projectionMatrix * q; gl_PointSize = clamp(how.x * size / -q.z, 2., 160.);
+          float on = how.y < .5 ? step(.45, h(floor(time * (3. + 5. * how.z)) + how.z * 91.)) : how.y < 1.5 ? pow(max(0., sin(time * 7.5 + how.z * 3.1416)), 3.) : .45 + .55 * sin(time * 1.4 + how.z * 6.283); c = tint * on; }`,
+      `varying vec3 c; void main(){ float r, w = opening(r), d = length(gl_PointCoord - .5) * 2.; gl_FragColor = vec4(c * (pow(max(0., 1. - d), 2.2) * .9 + smoothstep(.30, .12, d) * .9) * w, 1.); }`), {}); o.frustumCulled = false; o.renderOrder = 4; return o;
+  }
+  // fifty calls a day: a light runs from the phone to the part of the hospital that needs it
+  function calls() {
+    const from = [0, -.36, -.98], to = [[-15, 6, -50], [-6, 9.5, -50], [1, 13, -50], [-20, 2, -50], [-8, -1.2, -38], [-33, 8, -47], [14, 3, -56], [24, 4.5, -56], [6.2, 8, -51], [-11, 13, -50]], steps = 60, pos = [], idx = [], f = [], c = [], s = [];
+    for (let i = 0; i <= steps; i++) { pos.push(i / steps, -1, 0, i / steps, 1, 0); if (i < steps) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); } const strip = new T.BufferGeometry(); strip.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); strip.setIndex(idx);
+    to.forEach((p, i) => { f.push(...from); c.push(...p); s.push(i / to.length, .13 + rnd() * .07); });
+    return mesh(copies(strip, to.length, { f: [f, 3], c: [c, 3], s: [s, 2] }), live(
+      `attribute vec3 f, c; attribute vec2 s; uniform vec2 view; uniform float pick; varying float t, e; varying vec2 k; vec3 at(float t){ float q = 1. - t; vec3 b = vec3(f.x + c.x * .012, .10, -2.2), g = vec3(c.x * .45, max(1.8, c.y * .6), -22.); return f*q*q*q + b*3.*q*q*t + g*3.*q*t*t + c*t*t*t; }
+        void main(){ t = position.x * position.x * .4 + position.x * .6; e = position.y; k = s; vec4 p = projectionMatrix * viewMatrix * vec4(at(t), 1.), q = projectionMatrix * viewMatrix * vec4(at(t + .01), 1.); vec2 d = normalize((q.xy / q.w - p.xy / p.w) * view + 1e-5); p.xy += vec2(-d.y, d.x) * e * (2.6 + 4. * step(abs(s.x * 10. - pick), .5)) / view * 2. * p.w; gl_Position = p; }`,
+      `varying float t, e; varying vec2 k; uniform float time, pick, sent; void main(){ float r, w = opening(r), head = fract(k.x + time * k.y) * 1.5, d = head - t, run = d > 0. ? exp(-d * 9.) : exp(d * 90.);
+        float mine = step(abs(k.x * 10. - pick), .5), far = (time - sent) * 1.7 - t, lit = far > 0. ? .9 + 2.6 * exp(-far * 5.) : 0.; vec3 tint = mix(vec3(1.5,.62,.20), vec3(.45,1.7,.85), mine); run = mix(run * (pick < -.5 ? 1. : .12), lit, mine);
+        gl_FragColor = vec4(tint * (1. - e * e) * (.07 + run) * smoothstep(0., .02, t) * (1. - smoothstep(.96, 1., t)) * w, 1.); }`), 5);
+  }
+  // the heartbeat line on the alarm screen: a = where the screen stands around you, r = how far away
+  function heartbeat() {
+    const a = .62, r = 1.34, w = .74, h = w * 760 / 1280, m = mesh(new T.PlaneGeometry(w * 1224 / 1280, w * 180 / 1280), live(
+      'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+      `varying vec2 u; uniform float time; float beat(float x){ x = fract(x); return .10 * exp(-pow((x - .22) * 26., 2.)) - .12 * exp(-pow((x - .34) * 70., 2.)) + .78 * exp(-pow((x - .37) * 74., 2.)) - .22 * exp(-pow((x - .405) * 70., 2.)) + .17 * exp(-pow((x - .60) * 16., 2.)); }
+        void main(){ float r, w = opening(r), x = u.x * 3.4, now = fract(time * .24), y = .30 + beat(x) * .8, s = (beat(x + .012) - beat(x - .012)) * .8 / (.024 / 3.4) * .147, d = abs(u.y - y) / sqrt(1. + s * s * .9), old = fract(now - u.x); vec3 c = vec3(.15,1.,.55) * (smoothstep(.035, .010, d) + .35 * exp(-d * 26.)) * pow(1. - old, 1.3); c += vec3(.02,.10,.06) * (step(.96, fract(u.x * 24.)) + step(.94, fract(u.y * 5.))) * .5; gl_FragColor = vec4(c * w, 1.); }`), 4);
+    m.position.set(r * Math.sin(a) - .005, .785 - 1.32 + .20 + h / 2 + h * (.5 - 650 / 760), -(r * Math.cos(a) * .86) - .02 + .034); m.rotation.y = -a; return m;
+  }
+
+  // ---------- one world ----------
+  function build(name) {
+    const p = PLACE[name], w = made[name] = { name, used: ++order, fade: 0, group: new T.Group(), uniforms: { map: { value: null } } };
+    w.group.visible = false; scene.add(w.group);
+    const pic = fetch(`worlds/${name}.webp`).then(r => { if (!r.ok) throw r; return r.blob(); }).then(b => window.createImageBitmap ? createImageBitmap(b) : new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(b); }));
+    Promise.all([pic, fetch(`worlds/${name}.json`).then(r => r.json())]).then(([pic, j]) => {
+      if (w.gone) { pic.close?.(); return; }
+      const t = w.map = new T.Texture(pic); t.flipY = false; t.anisotropy = 4; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; w.uniforms.map.value = t; renderer.initTexture(t); pic.close?.();   // it is on the graphics card now, so the copy in memory can go
+      const raw = Uint8Array.from(atob(j.far), c => c.charCodeAt(0)), q = new Uint16Array(raw.buffer), pos = new Float32Array(j.w * j.h * 3), uv = new Float32Array(j.w * j.h * 2), idx = new Uint32Array((j.w - 1) * (j.h - 1) * 6);
+      let k = 0; for (let y = 0; y < j.h; y++) for (let x = 0; x < j.w; x++) { const i = y * j.w + x, u = x / (j.w - 1), v = y / (j.h - 1), r = 1 / Math.max(q[i] / 65535 * j.most, 1 / 70), d = way(u, v, r); pos.set(d, i * 3); uv[i * 2] = u; uv[i * 2 + 1] = v; if (x < j.w - 1 && y < j.h - 1) { idx.set([i, i + j.w, i + 1, i + 1, i + j.w, i + j.w + 1], k); k += 6; } }
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(new T.BufferAttribute(idx, 1));
+      w.group.add(mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, uniforms: { ...shared, ...w.uniforms, warm: { value: { phone: .10, pho: .14, wok: .20, gpu: .34, mars: .24 }[name] } },
+        vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+        fragmentShader: `${OPENING} varying vec2 u; uniform sampler2D map; uniform float warm; void main(){ float r, w = opening(r); if (w < .002) discard; vec3 c = texture2D(map, u).rgb; float p = max(c.r, max(c.g, c.b)); c *= 1. + warm * smoothstep(.80, 1., p);
+          c *= mix(.55, 1., smoothstep(0., -.10, r)) * smoothstep(0., .012, u.x) * smoothstep(1., .988, u.x); gl_FragColor = vec4(c, w); }` }), 0));
+      if (p.steam) w.group.add(steam(p.steam)); if (p.fire) w.group.add(fire(p.fire));
+      if (name === 'pho') w.group.add(rings(), rain()); if (name === 'mars') w.group.add(dust());
+      if (name === 'phone') { const a = [Math.cos(.12), Math.sin(.12)], bar = (x, y, z) => [x, z - 1.32, -(y + .02)], G = -3.6; w.group.add(calls(), heartbeat(), lights([[...bar(-5.5 + a[0] - .55 * -a[1], 32 + a[1] - .55 * a[0], G + 2.95), 1.4, .12, .10, 2.2, 1, 0], [...bar(-5.5 + a[0] + .55 * -a[1], 32 + a[1] + .55 * a[0], G + 2.95), .2, .42, 1.6, 2.2, 1, 1], [.137, -.375, -.99, 1.5, .55, .15, .11, 2, 0]])); }
+      if (j.spots.length) w.group.add(lights(j.spots.map(([u, v, r, a, b, c]) => [...way(u, v, r * .985), a / 255 * 1.1, b / 255 * 1.1, c / 255 * 1.1, .045, 0, rnd()])));
+      w.ready = true; if (still) { w.fade = 1; draw(); }
+    }).catch(e => { console.warn('A world could not load', name, e); w.failed = true; });
+    return w;
+  }
+  let asked = []; renderer.domElement.addEventListener('webglcontextrestored', () => { for (const n in made) drop(made[n]); asked.forEach(build); });
+  function drop(w) { w.gone = true; scene.remove(w.group); w.group.traverse(o => { if (o.material) o.material.dispose(); if (o.geometry && o.geometry !== quad) o.geometry.dispose(); }); w.map?.dispose(); delete made[w.name]; }
+
+  // ---------- which one shows, and from where ----------
+  const inv = new T.Matrix4(), P = new T.Vector3(), C = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+  return {
+    camera, scene, places: PLACE,
+    want(names) { asked = names; for (const n of names) { if (made[n]) made[n].used = ++order; else build(n); } const all = Object.values(made).sort((a, b) => b.used - a.used); for (const w of all.slice(Math.max(most, names.length))) if (!w.group.visible) drop(w); },
+    has: n => !!made[n]?.ready,
+    call(i) { shared.pick.value = i; shared.sent.value = still ? 2 : shared.time.value; draw(); },      // light one line from the phone, or none with -1
+    // main: the outside camera. ship: the rocket's place. inside: 0 outside the glass, 1 inside. eye: where to stand and look.
+    // Answers how much of the screen the world covers: 0 nothing, 1 a part, 2 all of it.
+    aim({ name, x, main, ship, inside, W, H, w, h, time, dt, yaw, pitch, lean, cx, cy, floor, tall }) {
+      for (const n in made) made[n].group.visible = false;
+      const it = made[name]; if (!it?.ready || inside < .01) { if (it) it.fade = still ? 1 : 0; return 0; }
+      it.fade = Math.min(1, it.fade + (still ? 1 : dt * 2.4)); it.group.visible = true;
+      shared.time.value = still ? 4 : time; shared.view.value.set(w, h); shared.bay.value = x; shared.show.value = ease(.02, .42, inside) * it.fade;
+      inv.copy(ship).invert(); shared.toShip.value.copy(inv).multiply(main.matrixWorld).multiply(main.projectionMatrixInverse); shared.eyeAt.value.copy(main.position).applyMatrix4(inv);
+      // the world's own wide camera: seen from outside, the view is squeezed into the window; inside, it opens up
+      P.set(x, 0, 1).applyMatrix4(ship); const away = P.distanceTo(main.position); P.project(main);
+      const k = ease(.25, 1, inside), full = Math.tan(rad(tall ? 39 : 31)), seen = 1.5 / (.49866 * away), goal = 1.5 / (tall ? 1.2 : 1.2 * H / W), spread = Math.min(3.2, full * Math.max(1, (goal / seen) ** .62));
+      const ox = mix(P.x * .5 + .5, cx, k), oy = mix(.5 - P.y * .5, cy, k); camera.fov = Math.atan(spread) * 2 * 180 / Math.PI; camera.aspect = W / H; camera.setViewOffset(W, H, -(ox - .5) * W, -(oy - .5) * H, W, H);
+      const s = PLACE[name].step, deg = 180 / Math.PI, side = 118 - Math.atan(2 * spread * W / H * Math.max(ox, 1 - ox)) * deg;      // never look past the edge of the picture
+      yaw = Math.max(-side, Math.min(side, yaw)); pitch = Math.max(Math.atan(2 * spread * Math.max(0, floor - oy)) * deg - 59, Math.min(59 - Math.atan(2 * spread * oy) * deg, pitch + PLACE[name].tip)); camera.rotation.set(rad(pitch), rad(-yaw), 0, 'YXZ'); camera.position.set(lean[0] * s + Math.sin(rad(yaw)) * s * .35, lean[1] * s * .5, -lean[2] * s); camera.updateMatrixWorld(); shared.size.value = h / (2 * spread);
+      if (shared.show.value < .999) return 1;
+      const e = shared.eyeAt.value; for (const [a, b] of C) { P.set(a, b, 1).applyMatrix4(shared.toShip.value).sub(e); const A = P.y * P.y + P.z * P.z, B = e.y * P.y + e.z * P.z, D = B * B - A * (e.y * e.y + e.z * e.z - 1); if (D < 0) return 1; const t = (-B - Math.sqrt(D)) / A, X = Math.abs(e.x + P.x * t - x), Y = Math.abs(e.y + P.y * t); if (Math.max(X, Y) > .73 || (X > .55 && Y > .55 && Math.hypot(X - .55, Y - .55) > .18)) return 1; }
+      return 2;
+    },
+  };
+}

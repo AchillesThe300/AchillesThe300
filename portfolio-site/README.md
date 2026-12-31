@@ -1,0 +1,24 @@
+# David Juni's portfolio
+
+Four pages in one site: Home, Experience, Projects and Contact. A 3D rocket flies from the clouds to space as you scroll.
+
+- `index.html` has all the words and links.
+- `styles.css` has the look. `--signal` is the orange, saved for the resume button and the hospital window.
+- `main.js` switches pages, follows the scroll, opens the certificates and downloads the resumes.
+- `resumes/` has the four resumes the buttons download. When a resume changes, replace its PDF and keep the same file name.
+- `scene.js` is the 3D view. `SHOTS` at the top lists every camera stop.
+- `worlds.js` and `worlds/` are the places behind the windows: the hospital call room, Mars, the Saigon street, the wok kitchen and the GPU data center. Each is a picture drawn all around one point (`.webp`) plus how far away everything in it is (`.json`). Rain, steam, fire and lights are live. `INSIDE` in `scene.js` says which stop goes into which world.
+- `sound.js` makes the quiet sound. It is off until the visitor turns it on. No files, no music.
+- `game.js` is "Try my job" on the Experience page: five made-up calls, six departments. The calls are listed at the top.
+- `extras.js` has the smoke, call lines, certificates, small rockets, graduation cap and the moving things in the windows. `glow.js` has the glow.
+- `rocket.json` is the 3D rocket.
+
+It needs no build step. Put the folder on any web host.
+
+## Credits
+
+- Earth pictures: NASA Blue Marble and Black Marble.
+- The NASA, NVIDIA, Google and Harvard logos (`img/logo-*.svg`) belong to their owners. David confirmed permission for NASA, NVIDIA and Google, and asked for the Harvard one.
+- 3D in the browser: three.js (MIT, `vendor/three/LICENSE`).
+- Typeface: Host Grotesk (SIL Open Font License, `fonts/OFL.txt`).
+- Rocket, cargo, clouds, hull paint and the five worlds: made for this site.
