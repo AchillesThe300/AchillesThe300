@@ -16,10 +16,11 @@ $$('.stop').forEach(s => s.classList.add(s.dataset.tone));
 
 history.scrollRestoration = 'manual';
 // A link made for one employer: ?for=Mass%20General greets them by name, on the page and on the hospital's roof. links.html makes these links.
-const guest = (new URLSearchParams(location.search).get('for') || '').normalize('NFC').replace(/[^\p{L}\p{N} &'’.,-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+// On Home a visitor can type the name too (#sign).
+const nameOnly = s => (s || '').normalize('NFC').replace(/\s+/g, ' ').replace(/[^\p{L}\p{N} &'’.,-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 40), plainWords = new Map($$('[data-for]').map(q => [q, q.textContent])), guest = nameOnly(new URLSearchParams(location.search).get('for'));
+function greet(name) { document.documentElement.classList.toggle('guest', !!name); for (const [q, words] of plainWords) q.textContent = name ? q.dataset.for.replaceAll('{name}', name) : words; }
 if (guest) {
-  document.documentElement.classList.add('guest');
-  for (const q of document.querySelectorAll('[data-for]')) q.textContent = q.dataset.for.replaceAll('{name}', guest);
+  greet(guest);
   for (const a of document.querySelectorAll('a[href^="mailto:"]')) a.href = a.href.split('?')[0] + '?subject=' + encodeURIComponent('Communication Operator for ' + guest);
   document.title = 'David Juni for ' + guest;
 }
@@ -198,9 +199,10 @@ paper.addEventListener('keydown', e => { if (e.key === 'ArrowRight') showPaper(s
 paper.addEventListener('click', e => { if (e.target === paper) paper.close(); });
 
 // ---------- what hospitals ask for: the list in the page, the wristbands around the rocket and the big words are always at the same one ----------
-const asks = $$('.asks li'), askBox = $('#ask'), askGo = $('#ask-go'); let askAt = 0, askPicked = false;
+const asks = $$('.asks li'), askBox = $('#ask'), askGo = $('#ask-go'); let askAt = 0, askShown = 0, askPicked = false; const askView = $('#ask-view'), PROOF = ['parade', 'calls', 'alarms', 'heart', 'skills', 'shield', 'team', 'award'];
 function ask(i, mine = true) {
   if (mine) askPicked = true; askAt = (i + asks.length) % asks.length; const [b, t, a] = asks[askAt].children; askBox.firstElementChild.textContent = b.textContent; askBox.lastElementChild.textContent = t.textContent;
+  if (askShown !== askAt) { askShown = askAt; const im = askView.firstElementChild; im.src = `img/proof-${PROOF[askAt]}.webp`; askView.setAttribute('href', a.getAttribute('href')); if (!still) im.animate([{ opacity: 0, transform: 'scale(1.25)' }, { opacity: 1, transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
   askGo.textContent = a.textContent; askGo.setAttribute('href', a.getAttribute('href')); $('#ask-count').textContent = `${askAt + 1} of ${asks.length}`; view?.ask(askAt);
 }
 $('#ask-next').addEventListener('click', () => ask(askAt + 1)); $('#ask-back').addEventListener('click', () => ask(askAt - 1));
@@ -235,6 +237,7 @@ desk = createDesk(deskBox, { still, call: i => view?.call(i) });
 setInterval(() => { if (sound.on && view) sound.set({ inside: view.inside, world: view.world, height: view.height, power: view.power }); }, 200);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopBand(); sound.pause(document.hidden); });
 
+$('#sign').addEventListener('submit', e => { e.preventDefault(); const box = $('#sign-name'), name = nameOnly(box.value); box.value = name; greet(name); view?.sign(name); sound.play('yes'); box.blur(); });
 const honors = $$('.honors a');
 // ---------- the 60-second tour ----------
 const every = (ms, go) => { go(); const t = setInterval(go, ms); return () => clearInterval(t); };

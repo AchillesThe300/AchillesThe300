@@ -134,13 +134,14 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
     return group;
   }
   // the letters on the hospital's roof. A link made for one employer (?for=Name) writes that name here.
-  function roof(words) {
+  const lit = { value: -99 }; let roofWords = guest || 'Your Hospital', relight = null;   // lit: when a visitor typed a new name
+  function roof() {
     const c = document.createElement('canvas'), g = c.getContext('2d'), map = new T.CanvasTexture(c); c.width = small ? 1024 : 2048; c.height = c.width / 8; map.colorSpace = T.NoColorSpace; map.generateMipmaps = true; map.anisotropy = 4;
-    const write = () => { const h = c.height; let size = h * .78; g.font = `700 ${size}px "Host Grotesk", sans-serif`; size *= Math.min(1, c.width * .93 / g.measureText(words).width); g.font = `700 ${size}px "Host Grotesk", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, c.width, h); g.globalCompositeOperation = 'lighter';
+    const write = () => { const words = roofWords, h = c.height; let size = h * .78; g.font = `700 ${size}px "Host Grotesk", sans-serif`; size *= Math.min(1, c.width * .93 / g.measureText(words).width); g.font = `700 ${size}px "Host Grotesk", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, c.width, h); g.globalCompositeOperation = 'lighter';
       g.fillStyle = '#00f'; g.shadowColor = '#00f'; g.shadowBlur = h * .16; g.fillText(words, c.width / 2, h * .53); g.fillText(words, c.width / 2, h * .53); g.shadowBlur = 0; g.fillStyle = '#f00'; g.fillText(words, c.width / 2, h * .53); map.needsUpdate = true; draw(); };
-    write(); document.fonts?.load('700 40px "Host Grotesk"').then(write).catch(() => {});
+    relight = write; write(); document.fonts?.load('700 40px "Host Grotesk"').then(write).catch(() => {});
     const m = mesh(new T.PlaneGeometry(10.6, 1.325), live('varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-      `uniform sampler2D map; uniform float time; varying vec2 u; void main(){ float r, w = opening(r); vec4 t = texture2D(map, u); float on = .94 + .06 * sin(time * 2.1 + u.x * 9.); gl_FragColor = vec4((vec3(1.,.93,.82) * t.r * 1.25 + vec3(1.,.36,.07) * t.b * .85) * on * w, 1.); }`, { map: { value: map } }), 6); m.position.set(0, 4.84, -13.0); m.scale.setScalar(.953); return m;
+      `uniform sampler2D map; uniform float time, lit; varying vec2 u; void main(){ float r, w = opening(r); vec4 t = texture2D(map, u); float on = .94 + .06 * sin(time * 2.1 + u.x * 9.), age = (time - lit) * 1.1 - u.x; on *= age > .5 ? 1. + .9 * exp(-(age - .5) * 2.4) : age < 0. ? 0. : step(.45, fract(sin(floor(age * 26.) * 12.99 + floor(u.x * 14.)) * 43758.5)); gl_FragColor = vec4((vec3(1.,.93,.82) * t.r * 1.25 + vec3(1.,.36,.07) * t.b * .85) * on * w, 1.); }`, { map: { value: map }, lit }), 6); m.position.set(0, 4.84, -13.0); m.scale.setScalar(.953); return m;
   }
   // the heartbeat line on the alarm screen: a = where the screen stands around you, r = how far away
   function heartbeat() {
@@ -197,7 +198,7 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
       if (p.steam) w.group.add(steam(p.steam)); if (p.fire) w.group.add(fire(p.fire));
       if (MORE[name]) w.group.add(...MORE[name](w)); if (name === 'mars') { const wheel = []; for (let i = 0; i < 64; i++) { const a = i * Math.PI / 32, x = 9.4 * Math.cos(a), t = .42; wheel.push([27 + x * Math.cos(t) + .9 * Math.sin(t), 11.4 + 9.4 * Math.sin(a) - 1.61, -(49 + x * Math.sin(t) - .9 * Math.cos(t)), 1.7, .74, .26, .95, 3, i * 4 / 64]); } w.group.add(dust(), lights(wheel)); }
       if (name === 'phone') { const city = []; for (let i = 0; i < 26; i++) { const q = -1.5 + rnd() * 3; if (Math.abs(q) > .62) city.push([60 * Math.sin(q), -3 + rnd() * 7, -60 * Math.cos(q), 1., .66, .32, .8, 2, rnd()]); }
-        w.group.add(calls(), heartbeat(), roof(guest || 'Your Hospital'), lights([[-6.44, -3.10, -14.16, 1.6, .10, .08, 1.7, 1, 0], [-6.44, -3.10, -14.88, .16, .42, 1.8, 1.7, 1, 1], [-13.4, -2.77, -8.62, 1.6, .10, .08, 2.4, 1, 0], [-13.4, -2.77, -9.62, .16, .42, 1.8, 2.4, 1, 1], [-1.35, .62, -16.6, .14, .36, 1.7, 2.6, 1, 0], [1.35, .62, -16.6, .14, .36, 1.7, 2.6, 1, 1], [-6.7, 7.35, -15.02, 1.7, .10, .06, 1.6, 2, 0], [9.6, 5.9, -15.1, 1.7, .12, .06, .9, 1, .5], [.137, -.375, -.99, 1.5, .55, .15, .11, 2, 0], ...city])); }
+        w.group.add(calls(), heartbeat(), roof(), lights([[-6.44, -3.10, -14.16, 1.6, .10, .08, 1.7, 1, 0], [-6.44, -3.10, -14.88, .16, .42, 1.8, 1.7, 1, 1], [-13.4, -2.77, -8.62, 1.6, .10, .08, 2.4, 1, 0], [-13.4, -2.77, -9.62, .16, .42, 1.8, 2.4, 1, 1], [-1.35, .62, -16.6, .14, .36, 1.7, 2.6, 1, 0], [1.35, .62, -16.6, .14, .36, 1.7, 2.6, 1, 1], [-6.7, 7.35, -15.02, 1.7, .10, .06, 1.6, 2, 0], [9.6, 5.9, -15.1, 1.7, .12, .06, .9, 1, .5], [.137, -.375, -.99, 1.5, .55, .15, .11, 2, 0], ...city])); }
       if (j.spots.length) w.group.add(lights(j.spots.map(([u, v, r, a, b, c]) => [...way(u, v, r * .985), a / 255 * 1.1, b / 255 * 1.1, c / 255 * 1.1, .045, 0, rnd()])));
       w.ready = true; if (still) { w.fade = 1; draw(); }
     }).catch(e => { console.warn('A world could not load', name, e); w.failed = true; });
@@ -219,6 +220,7 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
     room(x, y) { const w = made.phone; if (!w?.group.visible || shared.show.value < .9) return -1; P.set(x * 2 - 1, 1 - y * 2, .5).unproject(camera).sub(camera.position); if (P.z > -.01) return -1; const t = (-13.2 - camera.position.z) / P.z, a = camera.position.x + P.x * t, b = camera.position.y + P.y * t; return ROOM.findIndex(([c, d]) => Math.abs(a - c) < 1.62 && Math.abs(b - d) < 1.36); },
     // the things you can click in a world (the band, the books): which one is under the pointer, which one gets the light, and which one goes
     thing(name, x, y) { const w = made[name]; return w?.play && w.group.visible && shared.show.value > .9 ? w.play.hit(x, y, camera) : -1; },
+    sign(words) { roofWords = words || 'Your Hospital'; lit.value = still ? -99 : shared.time.value; relight?.(); },
     step: name => made[name]?.play?.step ?? 0, point(name, i) { made[name]?.play?.point(i); }, strike(name, i, quiet) { kept[name] = i; const p = made[name]?.play; if (!p) return; quiet && p.calm ? p.calm(i) : p.strike(i); draw(); if (still) setTimeout(draw, 1250); },
     call(i) { shared.pick.value = i; shared.sent.value = still ? 2 : shared.time.value; draw(); },      // light one line from the phone, or none with -1
     // main: the outside camera. ship: the rocket's place. inside: 0 outside the glass, 1 inside. eye: where to stand and look.

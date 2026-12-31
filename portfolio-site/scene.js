@@ -35,11 +35,12 @@ const PIN = [42.374, -71.11];                                // Cambridge, Massa
 export const SHOTS = {
   hero:     { at: [-1.95, 3.9, 0], side: 'c', az: -3, el: 1.5, w: 24.6, h: 15.6, roll: 86, alt: -7, dawn: 1, dusk: 1, honors: 1, flame: 1.25, name: 1 },
   heroTall: { at: [.1, -.5, 0], az: -16, el: 3, w: 11.4, h: 14.6, roll: 80, dawn: .8, dusk: 1, honors: 1 },
-  reasons:  { at: [0, -.1, 0], az: -8, el: 7, w: 8.6, h: 10.4, roll: 90, night: 1, alt: 66, earth: [10, -112, -150, 100], bands: 1 },
+  reasons:  { at: [1.55, -.1, 0], az: -8, el: 7, w: 8.6, h: 10.4, roll: 90, night: 1, alt: 66, earth: [10, -112, -150, 100], bands: 1 },
+  reasonsTall: { at: [0, -.1, 0], az: -8, el: 7, w: 8.6, h: 10.4, roll: 90, night: 1, alt: 66, earth: [10, -112, -150, 100], bands: 1 },
   papers:   { at: [0, -.1, 0], az: -10, el: 4, w: 9, h: 11.8, roll: 88, alt: 9, dawn: .55, certs: 1 },
   desk:     { at: bay('phone', 76), az: 13, el: 5, w: 2.6, h: 2.6, roll: 76, alt: 12, flame: .8, dawn: .25, calls: 1 },
   hackathon:{ at: bay('mars', 80), az: 16, el: 9, w: 2.6, h: 2.6, roll: 80, night: 1, alt: 66, earth: LOW },
-  cargo:    { at: [-23.2, -10.9, 0], side: 'c', az: -14, el: 7, w: 64, h: 31, roll: 9, night: 1, alt: 62, earth: [6, -131, -150, 100] },
+  cargo:    { at: [-25.6, -13.0, 0], side: 'c', az: -14, el: 7, w: 72, h: 35, roll: 9, night: 1, alt: 62, earth: [6, -131, -150, 100] },
   cargoTall: { at: [-1.25, -.45, 0], az: -30, el: 9, w: 15, h: 10, roll: 40, night: 1, alt: 62, earth: LOW },
   arrive:   { at: [4.6, -6.3, 0], az: -8, el: 10, w: 32, h: 30, roll: 30, night: 1, alt: 90, earth: [-.10, -2.39, -9.6, 3.62], aim: [.085, .02], rise: [.166, .112] },
   arriveTall: { at: [2.6, -3.6, 0], az: -8, el: 10, w: 27, h: 26, roll: 34, night: 1, alt: 90, earth: [.2, -.96, -9.6, 1.43], aim: [.050, -.03], rise: [.092, .036] },
@@ -475,6 +476,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
     dive(n, go) { if (still || !(v.tags > .5) || !globes.spot(n)) return false; worlds.want([n]); return globes.dive(n, () => { go(); now = goal.slice(); world = goalWorld; worldShot = goalShot; lookX = lookY = toX = toY = 0; }); }, focus(i) { certs.focus(i); if (still) draw(); },
     // the hospital wristbands
     honors(list) { honors.set(list); if (still) draw(); }, honorAt(x, y) { if (!ready || !now || v.honors < .6) return -1; ray.setFromCamera(new T.Vector2(x / W * 2 - 1, 1 - y / H * 2), camera); const q = ray.intersectObjects([...honors.hits, hull], true)[0]; return q && honors.hits.includes(q.object) && q.point.z > honors.group.position.z ? q.object.userData.i : -1; }, honor(i) { if (still && i !== honors.hot) { honors.hover(i); draw(); } else honors.hover(i); },
+    sign(words) { worlds.sign(words); },
     asks(list) { bands.set(list); }, ask(i) { bands.focus(i); if (still) draw(); }, askAt(x, y) { if (!ready || !now || v.bands < .6) return -1; ray.setFromCamera(new T.Vector2(x / W * 2 - 1, 1 - y / H * 2), camera); const q = ray.intersectObjects(bands.hits, false)[0]; return q ? q.object.userData.i : -1; },
     // which certificate is under the pointer, if any
     certAt(x, y) { if (!ready || !now || v.certs < .6) return -1; ray.setFromCamera(new T.Vector2(x / W * 2 - 1, 1 - y / H * 2), camera); const q = ray.intersectObjects([...certs.cards, hull], true)[0]; return q && q.object.userData.i !== undefined ? q.object.userData.i : -1; },
