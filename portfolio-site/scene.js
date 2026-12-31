@@ -8,6 +8,7 @@ import { createGlobes } from './globes.js';
 import { createOrbit } from './orbit.js';
 import { createBands } from './bands.js';
 import { createHonors } from './honors.js';
+import { createPhone } from './phone.js';
 import { createWorlds } from './worlds.js';
 import { arcs, sunrise } from './arcs.js';
 import { createPulse } from './pulse.js';
@@ -73,7 +74,9 @@ export const SHOTS = {
   gpu:      { at: bay('gpu', 84), az: 14, el: 6, w: 2.5, h: 2.6, roll: 84, night: 1, alt: 72, earth: LOW },
   google:   { at: bay('google', 86), az: -13, el: 10, w: 2.5, h: 2.6, roll: 86, night: 1, alt: 74, earth: LOW },
 
-  contact:  { at: [15, -11.6, 0], side: 'l', az: -10, el: 9, w: 46, h: 40, roll: 38, night: 1, alt: 90, earth: [-.4, -11, -12.6, 13.6], aim: [.01, -.115], rise: [.655, .055] },
+  contact:  { at: [15, -11.6, 0], side: 'l', az: -10, el: 9, w: 46, h: 40, roll: 38, night: 1, alt: 90, earth: [-.4, -11, -12.6, 13.6], aim: [.01, -.185], rise: [.655, .055] },
+  invite:   { at: [15, -11.6, 0], side: 'l', az: -10, el: 9, w: 46, h: 40, roll: 38, night: 1, alt: 90, earth: [-.4, -11.7, -12.6, 13.6], aim: [.05, -.20], rise: [-.22, .19] },
+  farewell: { at: [-9, -16.4, 0], az: -14, el: 9, w: 46, h: 40, roll: 14, night: 1, alt: 90, earth: [-.4, -12.3, -12.6, 13.6], aim: [.05, -.36], rise: [.42, .10] },
   contactTall: { at: [10, -1.5, 0], az: -10, el: 9, w: 40, h: 40, roll: 52, night: 1, alt: 90, earth: [-.4, -11, -12.6, 13.6], aim: [.0, -.035], rise: [.3, .16] },
 };
 function facing([ex, ey, ez, er], [ax, ay]) {                // where the line of sight meets the globe, and the turn that brings Cambridge there
@@ -274,7 +277,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
   const certs = createCertificates((...a) => std(...a), (f, ok) => textures.load(f, t => { ok(t); draw(); })); scene.add(certs.group);
   const globes = createGlobes(scene, { textures, still }); globes.changed = () => still && draw();
   const orbit = createOrbit((...a) => std(...a), { renderer, still }); scene.add(orbit.group);
-  const crew = createCrew((...a) => std(...a), rnd), cap = createCap((...a) => std(...a)); const bands = createBands((...a) => std(...a), { still }), honors = createHonors({ still }); scene.add(honors.group); ship.add(crew.group, cap.group, bands.group); let tip = 5.6;
+  const crew = createCrew((...a) => std(...a), rnd), cap = createCap((...a) => std(...a)); const bands = createBands((...a) => std(...a), { still }), honors = createHonors({ still }); const phone = createPhone({ renderer, show, still, small, redraw: () => still && draw() }); scene.add(honors.group); ship.add(crew.group, cap.group, bands.group); let tip = 5.6;
 
   async function load() {
     const names = NAMES, tex = f => new Promise((ok, no) => textures.load(`img/${f}`, t => { t.colorSpace = T.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; step(); ok(t); }, undefined, no));
@@ -353,6 +356,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
     heart?.update(clock, v.heart);
     globes.update({ show: v.tags * ease(.9, 1, launch), dt, clock, W, H, tall: tall(), floor: words * H, camera, cx: v.cx, cy: v.cy, hot, mx, my, from: (n, out) => out.set(BAY[n], 0, .6).applyAxisAngle(Z, ship.rotation.z).add(lift.position) });
     orbit.update({ show: v.sats * ease(.9, 1, launch), dt, clock, W, H, tall: tall(), floor: words * H, camera, cx: v.cx, cy: v.cy, mx, my, spinX, spinY });
+    phone.update({ dt, clock, W, H, tall: tall(), floor: words * H, mx, my, spinX, spinY });
     if (globes.deep && globes.waited > 1 && (cover === 2 || globes.waited > 6)) globes.done();
     if (pin) {
       const on = v.er < 50 && show > .96 && goal && Math.abs(v.er - goal[keys.indexOf('er')]) < .12;
@@ -392,7 +396,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
   let shine = createGlow(renderer, small);
   function paint() { label(); if (shine) { const n = Math.max(v.night, v.in); shine.uniforms.night.value = n; shine.cut = mix(1.03, .96, n); shine.uniforms.time.value = clock; shine.uniforms.amount.value = mix(mix(mix(.55, .75, v.dawn), .85, v.night), .50, ease(.3, .9, v.in)); shine.render(both); } else { renderer.setRenderTarget(null); both(); } }
   function both() {                                            // the sky and the rocket first, unless the world covers them
-    if (cover < 2) renderer.render(scene, camera); if (!cover) return;
+    if (cover < 2) renderer.render(scene, camera); if (phone.scene.visible) { renderer.autoClear = false; renderer.clearDepth(); renderer.render(phone.scene, phone.camera); renderer.autoClear = true; } if (!cover) return;
     renderer.autoClear = false; if (cover === 2) renderer.clear(); else renderer.clearDepth(); renderer.render(worlds.scene, worlds.camera); renderer.autoClear = true;
   }
   function draw() { if (!ready || !now) return; if (still) { world = goalWorld || world; worldShot = goalShot || worldShot; } place(0); enter(0); paint(); }
@@ -455,7 +459,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
     // fly: shot a, shot b and how far between them; quick jumps when motion is turned off
     // Between two worlds the way goes out through one window and in through the next. go: how far along stop a you have scrolled. free: how much of the screen is above the words.
     fly(a, b, t, speed = 3.2, go = 0, free = 1) {
-      if (goal) stirred = clock; toFree = free; words = free; hurry = a !== 'hero' || t > .04;              // whoever scrolls or leaves doesn't have to wait for the opening
+      phone.want((a === 'contact' ? 1 - ease(.1, .6, t) : 0) + (b === 'contact' && b !== a ? ease(.4, .9, t) : 0)); if (goal) stirred = clock; toFree = free; words = free; hurry = a !== 'hero' || t > .04;              // whoever scrolls or leaves doesn't have to wait for the opening
       const wa = INSIDE[a]?.[0], wb = INSIDE[b]?.[0], path = [], long = [];
       if (a === b || t <= 0) path.push(wa ? within(a, go) : vec(a)); else if (t >= 1) path.push(wb ? within(b, 0) : vec(b));
       else if (wa && wa === wb) { path.push(within(a, 1), within(b, 0)); long.push(1); }
@@ -468,7 +472,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
     thingAt: (x, y) => ready && now && v.in > .9 && world ? worlds.thing(world, x / W, y / H) : -1, point: i => world && worlds.point(world, i), strike: (n, i, quiet) => worlds.strike(n, i, quiet), step: n => worlds.step(n),
     // turn to look at something: how many degrees to the right it stands
     face(yaw) { if (v.in > .5) { toX = yaw - v.yaw; toY = 0; looked = true; } },
-    call: i => worlds.call(i), roomAt: (x, y) => ready && now && v.in > .9 ? worlds.room(x / W, y / H) : -1, get inside() { return v.in || 0; }, get world() { return world; }, get height() { return v.night || 0; }, get power() { return v.flame || 0; },
+    phone, phoneAt: (x, y) => ready && now ? phone.at(x, y, W, H) : null, call: i => worlds.call(i), roomAt: (x, y) => ready && now && v.in > .9 ? worlds.room(x / W, y / H) : -1, get inside() { return v.in || 0; }, get world() { return world; }, get height() { return v.night || 0; }, get power() { return v.flame || 0; },
     start({ intro = false, full = false } = {}) { if (still) { draw(); return; } if (intro) { launch = 0; opening = full ? 1 : 0; } last = performance.now(); requestAnimationFrame(frame); },
     get dragged() { return moved > 6; }, get dragging() { return held && moved > 6; },
     hover(n) { hot = n; },

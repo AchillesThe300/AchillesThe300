@@ -41,3 +41,8 @@ It needs no build step. Put the folder on any web host.
 - `shift.js`: "What I do on every shift" (`#shift` rows): calls, alarms, code team in the hospital world.
 - `city.js`: GPU Cloud (`#chip` rows): containers, fan and power, shield with agents.
 - `launch.js`: Google Program: the "Launch an App" button.
+
+## Contact
+- `phone.js` is the orange phone in real 3D (`phone.json`, soft shadows in `img/phone-shade.webp`), made by `blender/phone_live.py` and packed with gltfpack (`-cc -kn -km -kv -vp 14 -vtf`). It has its own light and is drawn over the scene.
+- `contact.js` holds the nine answers (texts are the `say-1` to `say-9` templates in `index.html`), calling, and the interview letter. The letter opens the visitor's own email app. The website itself sends and stores nothing.
+- `img/resume-*.webp` are the first pages of the four PDFs. Make them again when a resume changes.

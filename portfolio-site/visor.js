@@ -4,12 +4,12 @@ import * as T from './vendor/three/three.module.min.js';
 const EYE = 12, HEAD = [0, 4.2, EYE + .12], VIS = [1.10, 1.17, 1.10], OPEN = [.93, .77], POW = 2.7;
 // one list for each row of the page. part: which piece of the photo the visor shows (left, top, width, height, from 0 to 1). clip: a video, with the photo as its first picture.
 export const SEEN = [
+  [{ file: 'imts-weldclip-still', clip: 'imts-weldclip', part: [0, .08, 1, .656], say: 'Welding in virtual reality. The weld shows on the screen above.' },
+   { file: 'imts-weld', part: [.0242, .4028, .9758, .4588], say: 'Lincoln Electric’s virtual welding trainer' }],
   [{ file: 'imts-artemis', part: [.085, 0, .915, 1], say: 'A group photo at the Artemis III wall, next to the Orion crew suit' },
    { file: 'me-artemis', part: [0, .09, 1, .814], say: 'Next to the Orion crew survival suit' },
    { file: 'imts-badge', part: [0, .2484, 1, .6148], say: 'My badge from the Smartforce Student Summit' }],
   [{ file: 'imts-google', part: [0, .1941, 1, .6148], say: 'At Google’s wall: “Where human ingenuity meets Google AI”' }],
-  [{ file: 'imts-weldclip-still', clip: 'imts-weldclip', part: [0, .08, 1, .656], say: 'Welding in virtual reality. The weld shows on the screen above.' },
-   { file: 'imts-weld', part: [.0242, .4028, .9758, .4588], say: 'Lincoln Electric’s virtual welding trainer' }],
   [{ file: 'imts-race-still', clip: 'imts-race', part: [0, .10, 1, .656], say: 'Driving the racing simulator at the HEIDENHAIN booth' }],
   [{ file: 'imts-fuel', part: [0, .3106, 1, .6148], say: 'What goes into solid rocket fuel, one jar for each part' },
    { file: 'imts-fuel2', part: [0, .2523, 1, .6148], say: 'Aluminum powder, iron oxide and ammonium perchlorate' }],

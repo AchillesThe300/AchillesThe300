@@ -59,6 +59,11 @@ export function createSound() {
     get on() { return on; },
     toggle() { on = !on; if (on && !ctx) make(); if (on) ctx.resume(); out.gain.cancelScheduledValues(0); out.gain.setTargetAtTime(on ? .8 : 0, ctx.currentTime, on ? .5 : .12); if (!on) { clearTimeout(rest); rest = setTimeout(() => { if (!on) ctx.suspend(); }, 700); } mix(); return on; },
     play(name) { if (!on || !ctx) return; if (name === 'ring') ring(); else if (name === 'push') drum(true); else blip(name === 'yes' ? [523, 784, 1047] : [220, 185], .05); },
+    // a key on the phone: the two tones a real one makes
+    key(k) {
+      const i = '123456789*0#'.indexOf(k); if (i < 0) return; if (!ctx) { make(); out.gain.value = 0; } ctx.resume(); clearTimeout(rest); if (!on) rest = setTimeout(() => { if (!on) ctx.suspend(); }, 1500);
+      const t = ctx.currentTime + .01; for (const f of [[697, 770, 852, 941][Math.floor(i / 3)], [1209, 1336, 1477][i % 3]]) { const o = ctx.createOscillator(), g = gain(0); o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.045, t + .008); g.gain.setValueAtTime(.045, t + .15); g.gain.linearRampToValueAtTime(0, t + .19); line(o, g, stage); o.start(t); o.stop(t + .2); }
+    },
     // one player: 'sax', 'clarinet', 'snare' or 'bass', which note, and how long in seconds
     note(plays, n = 0, long = .5) {
       if (!ctx) { make(); out.gain.value = 0; } ctx.resume(); clearTimeout(rest); if (!on) rest = setTimeout(() => { if (!on) ctx.suspend(); }, 4000);

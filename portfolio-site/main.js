@@ -8,6 +8,7 @@ import { facing } from './books.js';
 import { createCpr } from './cpr.js';
 import { ALBUM } from './visor.js';
 import { createTour } from './tour.js';
+import { createContact } from './contact.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,6 +35,7 @@ function measure() {
 }
 // where to stop so that a section's words are in full view
 function landing(s) {
+  const letter = upright.matches && s.querySelector('#letter'); if (letter) return letter.getBoundingClientRect().top + scrollY - 104;      // on a phone the letter comes first, so you see it write itself
   const r = s.querySelector('.text').getBoundingClientRect(), H = innerHeight, sheet = getComputedStyle(s).alignItems === 'end';
   return r.top + scrollY - (r.height > H - 110 ? 96 : sheet ? H - r.height - 14 : Math.max((H - r.height) / 2, Math.min(92, H - r.height - 12)));
 }
@@ -96,12 +98,6 @@ document.addEventListener('click', e => {        // a second click on the same l
 // ---------- small helpers ----------
 const clock = $('#clock'), tick = () => { clock.textContent = ', where it’s ' + new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }); };
 tick(); setInterval(tick, 15000);
-$('#copy').addEventListener('click', async e => {
-  const b = e.currentTarget, mail = 'David.Juni.Works@outlook.com';
-  try { await navigator.clipboard.writeText(mail); b.textContent = 'Email copied'; }
-  catch { getSelection().selectAllChildren($('.mail a')); b.textContent = 'Email selected'; }
-  setTimeout(() => b.textContent = 'Copy email', 2500);
-});
 
 // The resume buttons download a PDF. Inside Claude's preview a page can't do that alone: it asks the viewer to save the file,
 // and if that isn't offered, the button goes to a web address that downloads the same file.
@@ -233,11 +229,13 @@ const sound = createSound(), speaker = $('#sound');
 speaker.addEventListener('click', () => { const on = sound.toggle(); speaker.setAttribute('aria-pressed', on); speaker.title = on ? 'Turn sound off' : 'Turn sound on'; });
 createGame($('#game'), { settle: () => { measure(); const at = landing($('#try-my-job')); if (Math.abs(at - scrollY) > 8) scrollTo({ top: at, behavior: still ? 'instant' : 'smooth' }); update(); }, call: i => view?.call(i), play: name => sound.play(name), resume: $('.hero .resumes .go') });
 const cpr = createCpr($('#cpr'), { push: () => view?.push(), tone: k => view?.tone(k), play: name => sound.play(name || 'push') });
+const contact = createContact({ sound, still, clean: nameOnly, view: () => view }); if (guest) contact.place(guest);
+addEventListener('keydown', e => { if (page?.id === 'contact' && /^[0-9*#]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input, dialog') && view?.phone.shown) contact.key(e.key); });
 desk = createDesk(deskBox, { still, call: i => view?.call(i) });
 setInterval(() => { if (sound.on && view) sound.set({ inside: view.inside, world: view.world, height: view.height, power: view.power }); }, 200);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopBand(); sound.pause(document.hidden); });
 
-$('#sign').addEventListener('submit', e => { e.preventDefault(); const box = $('#sign-name'), name = nameOnly(box.value); box.value = name; greet(name); view?.sign(name); sound.play('yes'); box.blur(); });
+$('#sign').addEventListener('submit', e => { e.preventDefault(); const box = $('#sign-name'), name = nameOnly(box.value); box.value = name; greet(name); contact.place(name); view?.sign(name); sound.play('yes'); box.blur(); });
 const honors = $$('.honors a');
 // ---------- the 60-second tour ----------
 const every = (ms, go) => { go(); const t = setInterval(go, ms); return () => clearInterval(t); };
@@ -271,12 +269,12 @@ try {
   const SPOT = { pho: '#pho-saigon', wok: '#golden-wok', mars: '#wall-life', gpu: '#gpu-cloud', google: '#google-developer-groups', phone: '#experience' };
   const click = { parade: i => strike(i, .55), river: i => { pickSchool(schools.findIndex(li => +li.dataset.book === i)); sound.play('yes'); }, orion: () => { openAlbum(); sound.play('yes'); } }, big = e => wowAt?.dataset.wow && view.inside > .9 && (upright.matches ? e.clientY < innerHeight * .45 : e.clientX > innerWidth * .46);
   const free = e => !e.target.closest('a, button, .text, header, dialog');
-  const over = e => { if (!free(e)) return {}; const honor = view.honorAt(e.clientX, e.clientY); if (honor >= 0) return { honor }; const band = view.askAt(e.clientX, e.clientY); if (band >= 0) return { band }; const cert = view.certAt(e.clientX, e.clientY); const sat = view.skillAt(e.clientX, e.clientY); if (sat >= 0) return { sat }; if (view.heartAt(e.clientX, e.clientY)) return { heart: true }; const thing = view.thingAt(e.clientX, e.clientY); if (thing >= 0) return { thing }; const room = desk.on ? view.roomAt(e.clientX, e.clientY) : -1; return cert >= 0 ? { cert } : room >= 0 ? { room } : { bay: view.bayAt(e.clientX, e.clientY) }; };
+  const over = e => { if (!free(e)) return {}; if (page.id === 'contact') { const dial = view.phoneAt(e.clientX, e.clientY); return dial && dial !== 'phone' ? { dial } : {}; } const honor = view.honorAt(e.clientX, e.clientY); if (honor >= 0) return { honor }; const band = view.askAt(e.clientX, e.clientY); if (band >= 0) return { band }; const cert = view.certAt(e.clientX, e.clientY); const sat = view.skillAt(e.clientX, e.clientY); if (sat >= 0) return { sat }; if (view.heartAt(e.clientX, e.clientY)) return { heart: true }; const thing = view.thingAt(e.clientX, e.clientY); if (thing >= 0) return { thing }; const room = desk.on ? view.roomAt(e.clientX, e.clientY) : -1; return cert >= 0 ? { cert } : room >= 0 ? { room } : { bay: view.bayAt(e.clientX, e.clientY) }; };
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return; if (view.dragging) { document.body.style.cursor = 'grabbing'; return; }
-    const o = over(e), tag = e.target.closest('#tags a'); document.body.style.cursor = o.honor >= 0 || o.bay || o.band >= 0 || o.cert >= 0 || o.room >= 0 || o.sat >= 0 || o.thing >= 0 || o.heart ? 'pointer' : ''; view.hover(o.bay || tag?.dataset.bay || null); view.point(o.thing ?? -1); view.honor(o.honor ?? -1); $$('#tags a').forEach(a => a.classList.toggle('hot', a.dataset.bay === o.bay));
+    const o = over(e), tag = e.target.closest('#tags a'); document.body.style.cursor = o.dial || o.honor >= 0 || o.bay || o.band >= 0 || o.cert >= 0 || o.room >= 0 || o.sat >= 0 || o.thing >= 0 || o.heart ? 'pointer' : ''; view.phone.hover(o.dial || null); view.hover(o.bay || tag?.dataset.bay || null); view.point(o.thing ?? -1); view.honor(o.honor ?? -1); $$('#tags a').forEach(a => a.classList.toggle('hot', a.dataset.bay === o.bay));
   }, { passive: true });
-  addEventListener('click', e => { if (view.dragged) return; const o = over(e); if (o.honor >= 0) { location.hash = honors[o.honor].getAttribute('href'); sound.play('yes'); return; } if (o.heart) return; if (getSelection().toString()) return; if (o.band >= 0) { ask(o.band); sound.play('yes'); return; } if (o.cert >= 0) { if (o.cert === front) showPaper(o.cert); else { hold(o.cert); sound.play('yes'); } } else if (o.thing >= 0) click[view.world]?.(o.thing); else if (o.sat >= 0) { pickSkill(o.sat); sound.play('yes'); } else if (o.room >= 0) { desk.pick(o.room); sound.play('yes'); } else if (o.bay) into(o.bay); else if (free(e) && big(e)) burst(); });
+  addEventListener('click', e => { if (view.dragged) return; const o = over(e); if (o.dial) { if (o.dial === 'handset') contact.call(); else contact.key(o.dial); return; } if (o.honor >= 0) { location.hash = honors[o.honor].getAttribute('href'); sound.play('yes'); return; } if (o.heart) return; if (getSelection().toString()) return; if (o.band >= 0) { ask(o.band); sound.play('yes'); return; } if (o.cert >= 0) { if (o.cert === front) showPaper(o.cert); else { hold(o.cert); sound.play('yes'); } } else if (o.thing >= 0) click[view.world]?.(o.thing); else if (o.sat >= 0) { pickSkill(o.sat); sound.play('yes'); } else if (o.room >= 0) { desk.pick(o.room); sound.play('yes'); } else if (o.bay) into(o.bay); else if (free(e) && big(e)) burst(); });
   addEventListener('pointerdown', e => { if (e.button === 0 && e.pointerType === 'mouse' && over(e).heart) cpr.hit(); }); addEventListener('click', e => { if (e.pointerType !== 'mouse' && !view.dragged && over(e).heart) cpr.hit(); });
   // a click on a glass world flies into it, and the page jumps to its section behind the picture
   const into = bay => { const go = () => { document.body.classList.remove('diving'); leap = true; history.pushState(null, '', SPOT[bay]); show(SPOT[bay]); leap = false; }; if (view.dive(bay, go)) { document.body.classList.add('diving'); view.hover(null); sound.play?.('yes'); } else location.hash = SPOT[bay]; };

@@ -151,7 +151,7 @@ h3 + .when + p { margin-top: 10px !important; }
   .marks { position: absolute; left: 50%; top: clamp(76px, 9.4vh, 116px); translate: -50% 0; width: min(100% - var(--gutter) * 2, 1320px); display: grid; grid-template-columns: auto auto auto auto; justify-content: space-evenly; align-items: center; padding: clamp(14px, 2.2vh, 24px) 12px clamp(12px, 1.9vh, 20px); }
   .marks li:nth-child(1) img { height: var(--logo); } .marks li:nth-child(2) img { height: calc(var(--logo) * .54); } .marks li:nth-child(3) img { height: calc(var(--logo) * .72); } .marks li:nth-child(4) img { height: calc(var(--logo) * .69); }
   .marks { --logo: clamp(62px, min(8vw, 11.6vh), 132px); } .marks a { grid-template-rows: var(--logo) auto; font-size: clamp(15px, 1.25vw, 19px); }
-  .stop[data-shot=contact] { justify-items: end; } .stop[data-shot=contact] .credit { left: auto; right: var(--gutter); }
+  .stop[data-shot=contact], .stop[data-shot=invite] { justify-items: end; }
 }
 .text.more { max-width: 640px; }
 .wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 12px; margin-top: 22px; }
@@ -201,12 +201,11 @@ dt { font-weight: 600; } dd { color: var(--soft); }
 .flat body { background: linear-gradient(#a9c3dc, #e9eef2 60%) fixed; }
 .flat body.night { background: linear-gradient(#04070f, #122038) fixed; }
 .flat body::before { content: ""; position: fixed; inset: 0; background: url("img/rocket-still.webp") 86% 50% / auto 88vh no-repeat; }
-.flat .works .text.wide { width: 80%; } .flat .stop[data-shot=contact] { justify-items: start; } .flat .stop[data-shot=contact] .credit { right: auto; left: var(--gutter); }      /* the picture stands on the right */
+.flat .works .text.wide { width: 80%; } .flat .stop[data-shot=contact] { justify-items: start; }      /* the picture stands on the right */
 
 /* short laptop screens */
 @media (min-width: 820px) and (max-height: 760px) {
   .stop { padding-block: 92px 40px; } .text:not(.wide) h1 { font-size: clamp(44px, min(5.9vw, 9.8svh), 92px); }
-  #contact .stop { padding-block: 80px 18px; } #contact .acts { margin-top: 18px; gap: 10px 12px; } #contact .acts .go, #contact .acts .plain, #copy { min-height: 46px; } #contact .mail { margin-top: 18px; } #contact .lead { margin-top: 16px; font-size: 19px; } #contact .acts .link { padding-block: 4px; }
   .play { min-height: 50px; padding: 0 22px 0 19px; font-size: 1em; } #wall-life .acts { column-gap: 15px; } #wall-life .acts .link { font-size: 16px; } #wall-life .peek { width: 264px; }
   .peek { width: 300px; } h3 { margin-top: 20px; } .facts { margin-top: 16px; } .facts li { padding: 9px 0; } dl div { padding: 9px 0; } .text p { margin-top: 15px; } .text .acts { margin-top: 22px; }
 }
@@ -237,7 +236,6 @@ dt { font-weight: 600; } dd { color: var(--soft); }
   .marks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 8px; margin: 14px -8px 0; padding: 14px 8px 12px; border-radius: 20px; } .marks a { grid-template-rows: 46px auto; row-gap: 5px; font-size: 14px; white-space: nowrap; }
   .marks li:nth-child(1) img { height: 54px; margin-block: -4px; } .marks li:nth-child(2) img { height: 28px; } .marks li:nth-child(3) img { height: 41px; } .marks li:nth-child(4) img { height: 48px; }
   .cue { display: none; } .credit { display: block; position: static; padding: 10px 12px 0; }
-  #contact .text { padding: 20px 20px 16px; } #contact .acts { margin-top: 14px; } #contact .acts a { min-height: 46px; } #contact .lead { margin-top: 12px; } #contact .acts .link { min-height: 0; padding-block: 8px; } .text .mail { margin-top: 18px; gap: 12px 18px; } .mail button { min-height: 40px; }
   .peek { width: 100%; } .peek video { aspect-ratio: 2.1; object-fit: cover; }
   .acts .link { margin-left: -6px; } .acts .link + .link { margin-left: 0; } #wall-life .plain { flex-basis: 100%; }
   .text .rows { display: grid; grid-template-columns: repeat(3, 1fr);  gap: 8px; margin-top: 14px; max-width: none; } .text .rows li { display: contents; } .text .rows button, .text .rows button:hover, .text .rows .on button { min-height: 44px; padding: 4px 6px; border-radius: 12px; background: rgb(255 255 255 / .10); text-align: center; font-size: 15px; letter-spacing: 0; } .text .rows .on button { background: #fff; color: #101725; } .text .rows div { grid-column: 1 / -1; order: 2; height: auto !important; min-height: 96px; margin-top: 4px; } .js .text .rows li:not(.on) div { display: none; } .text .rows p { font-size: 15.5px; } .text .rows .proof { margin-bottom: 0; } .text .rows.two { grid-template-columns: 1fr 1fr; }
@@ -255,17 +253,8 @@ dt { font-weight: 600; } dd { color: var(--soft); }
   .marks li:nth-child(1) img { height: 44px; margin: 0; } .marks li:nth-child(2) img { height: auto; } .marks li:nth-child(3) img { height: auto; } .marks li:nth-child(4) img { height: 40px; }
 }
 
-/* Contact: a big orange phone stands on Cambridge and rings. A click calls. */
-#pin .ring { display: none; } #pin .ring img { display: block; width: 100%; height: auto; } #pin .cap { position: absolute; inset: 0; transform-origin: 45% 42%; }
-[data-page=contact] #pin .ring { display: block; position: absolute; left: 0; bottom: -16px; width: clamp(190px, min(29vw, 52svh), 520px); transform: translateX(-50%); } [data-page=contact] #pin.on .ring { pointer-events: auto; }
-[data-page=contact] #pin i { display: none; } [data-page=contact] #pin span, [data-page=contact] #pin.left span, [data-page=contact] #pin.under span { left: 0; right: auto; top: 26px; transform: translateX(-50%); font-size: 17px; }
-#pin .ring::before { content: ""; position: absolute; z-index: -1; inset: -18% -22% -14%; background: radial-gradient(closest-side, rgb(255 120 30 / .62), rgb(255 90 10 / .22) 55%, transparent); animation: warm 3.4s infinite; }
-#pin .ring u { position: absolute; z-index: -1; left: 50%; top: 34%; width: 62%; aspect-ratio: 1; margin: -31% 0 0 -31%; border-radius: 50%; border: 3px solid #ffb27a; opacity: 0; animation: wave 3.4s infinite; }
-#pin .cap { animation: rattle 3.4s infinite; transition: transform .45s cubic-bezier(.2, 1.5, .4, 1); } #pin .ring:hover .cap, #pin .ring:focus-visible .cap { animation: none; transform: translate(-9%, -15%) rotate(-17deg); } #pin .ring:hover u { animation: none; }
-@keyframes rattle { 0%, 16%, 24%, 40%, 100% { transform: none; } 2%, 6%, 10%, 14%, 26%, 30%, 34%, 38% { transform: translateY(-2.2%) rotate(1.5deg); } 4%, 8%, 12%, 28%, 32%, 36% { transform: translateY(-1.2%) rotate(-1.5deg); } }
-@keyframes wave { 0% { transform: scale(.5); opacity: .9; } 45%, 100% { transform: scale(2.1); opacity: 0; } } @keyframes warm { 0%, 40% { opacity: 1; } 60%, 100% { opacity: .62; } }
-.go svg { margin: 0 11px 0 -3px; flex: none; } #contact .first .go { min-height: 62px; padding: 0 28px; font-size: clamp(20px, 1.75vw, 25px); border-radius: 31px; } #contact .first .plain { min-height: 62px; border-radius: 31px; padding: 0 28px; }
-#contact .mail { margin-top: 20px; } h2.small { margin-top: 30px; font-size: 18px; letter-spacing: -.01em; line-height: 1.3; } #contact .resumes { margin-top: 10px; display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 8px; } #contact .resumes a { min-height: 46px; padding: 0 17px; justify-content: center; font-size: 16.5px; } #contact .last { margin-top: 16px; column-gap: 20px; }
+.go svg { margin: 0 11px 0 -3px; flex: none; }
+h2.small { margin-top: 30px; font-size: 18px; letter-spacing: -.01em; line-height: 1.3; }
 
 .guest .hero .lead { max-width: 25.5em; }
 
@@ -276,10 +265,10 @@ dt { font-weight: 600; } dd { color: var(--soft); }
 @keyframes said { from { opacity: 0; transform: translateY(10px); } } @keyframes blink { from { opacity: 1; } to { opacity: .25; } }
 .text .small:not(h2) { margin-top: 12px; font-size: 15.5px; color: var(--soft); }
 @media (max-width: 819px), (max-aspect-ratio: 19/20) {
-  #desk { margin-top: 18px; padding: 14px 16px; background: rgb(12 24 46 / .82); } #contact .resumes { grid-template-columns: repeat(4, auto); justify-content: stretch; gap: 6px; } #contact .resumes a { padding: 0 6px; min-height: 44px; font-size: 15px; } #copy { display: none; } #contact .first { flex-wrap: nowrap; gap: 8px; } #contact .first .go { flex: 1 1 auto; } #contact .first a { min-height: 54px; padding: 0 16px; font-size: 18px; white-space: nowrap; } h2.small { margin-top: 16px; font-size: 16px; } #contact .last { margin-top: 6px; } #contact .mail { margin-top: 12px; } [data-page=contact] #pin .ring { width: min(46vw, 30svh); }
+  #desk { margin-top: 18px; padding: 14px 16px; background: rgb(12 24 46 / .82); }
 }
-@media (max-height: 700px) and (min-width: 820px) { #contact .first .go, #contact .first .plain { min-height: 54px; } #contact .mail { margin-top: 14px; } h2.small { margin-top: 20px; } #contact .last { margin-top: 6px; } #desk { margin-top: 18px; padding: 14px 18px; } .text .small:not(h2) { margin-top: 8px; } }
-@media (prefers-reduced-motion: reduce) { #pin .cap, #pin .ring u, #pin .ring::before, .ringing, .sent::before { animation: none !important; } }
+@media (max-height: 700px) and (min-width: 820px) { #desk { margin-top: 18px; padding: 14px 18px; } .text .small:not(h2) { margin-top: 8px; } }
+@media (prefers-reduced-motion: reduce) { .ringing, .sent::before { animation: none !important; } }
 
 #band { min-width: 212px; }
 @media (max-width: 819px) { #basic-life-support h2 { font-size: 30px; } #basic-life-support .text > p { margin-top: 8px; font-size: 16px; } #cpr { margin-top: 12px; padding-top: 12px; } #cpr p { font-size: 16px; } .pace { margin: 14px 0 10px; } #cpr .rate b { font-size: 21px; } #cpr .acts { margin-top: 12px; } }
@@ -373,3 +362,39 @@ body:has(#wow.on) #hint { bottom: 100px; }
 @media (max-width: 819px), (max-aspect-ratio: 19/20) { .porthole { float: right; width: 92px; margin: 14px 12px 10px 20px; } #reasons { align-items: end; padding-bottom: 34px; } .js:not(.flat) #ask { min-height: 9.4em; } }
 @media (max-height: 700px) and (min-width: 820px) { .guest #home .stop[data-shot=arrive] h2 { font-size: 46px; } }
 @media (min-width: 820px) and (min-aspect-ratio: 19/20) { .guest .hero .lead > span { width: max-content; max-width: 46vw; } }
+
+/* Contact: the phone's nine answers, the letter that writes itself, the resumes as real pages */
+#contact h1 { font-size: clamp(42px, 5.1vw, 84px); } #contact .first a { min-height: 58px; border-radius: 29px; padding: 0 26px; font-size: clamp(17px, 1.45vw, 21px); } #contact .first .go { font-size: clamp(19px, 1.6vw, 24px); }
+#menu { margin-top: 26px; } #answer { min-height: 4.1em; font-size: clamp(17px, 1.42vw, 21px); display: grid; align-items: end; } #answer p { margin: 0; line-height: 1.36; max-width: 30em; } #answer a { font-weight: 600; white-space: nowrap; text-underline-offset: 4px; }
+#keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; } #keys button { min-height: 50px; padding: 0 12px 0 7px; gap: 10px; justify-content: flex-start; text-align: left; line-height: 1.1; font-size: clamp(14.5px, 1.18vw, 17px); border: 0; border-radius: 13px; background: rgb(150 176 230 / .15); transition: background-color .2s, transform .12s; }
+#keys b { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: linear-gradient(#fffdf8, #e4ded2); color: #15161a; font-size: 18px; box-shadow: 0 3px 0 #9d968a, 0 5px 10px rgb(0 0 0 / .4); transition: transform .12s, box-shadow .12s; } #keys button:hover { background: rgb(150 176 230 / .28); color: #fff; } #keys button:active b { transform: translateY(3px); box-shadow: 0 0 0 #9d968a; } #keys [aria-pressed=true], #keys [aria-pressed=true]:hover { background: #ffb27a; color: #1a0d05; }
+#letter { position: absolute; left: var(--gutter); top: 50%; width: min(40vw, 610px); translate: 0 -46%; perspective: 1300px; pointer-events: auto; color: #182030; }
+.sheet, .face { transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .35s var(--ease); }
+.sheet { position: relative; min-height: min(62svh, 520px); padding: clamp(22px, 2.4vw, 40px); border-radius: 5px; background: linear-gradient(118deg, #fffefa, #f3eee3); box-shadow: 0 40px 80px -24px rgb(0 0 0 / .8), 0 2px 0 #fff inset; font-size: clamp(16px, 1.36vw, 20px); line-height: 1.5; } #letter .sheet { rotate: -2deg; }
+.sheet img { position: absolute; right: clamp(16px, 1.8vw, 30px); top: clamp(16px, 1.8vw, 30px); width: clamp(66px, 6.4vw, 104px); height: auto; rotate: 4deg; filter: drop-shadow(0 3px 5px rgb(0 0 0 / .3)); }
+.sheet p { margin: 0 0 .85em; overflow-wrap: break-word; } .sheet .to { font-size: .84em; color: #59606c; margin-bottom: .2em; padding-right: 116px; } .sheet .to b { font-weight: 600; } .sheet .subject { font-weight: 700; line-height: 1.25; font-size: 1.14em; padding-right: 116px; min-height: 3.1em; margin-bottom: .9em; } .sheet .signed { font-weight: 700; font-size: 1.15em; margin: 0; } .sheet .blank { color: #7a6f60; }
+#invite-form { margin-top: 20px; } .picks { border: 0; padding: 0; margin: 0 0 12px; display: grid; grid-auto-flow: column; grid-template-columns: 58px; grid-auto-columns: 1fr; gap: 8px; align-items: center; } .picks legend { float: left; padding: 0; font-weight: 600; font-size: 17px; }
+.picks label { position: relative; cursor: pointer; } .picks input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .picks span { display: grid; place-items: center; min-height: 46px; border-radius: 12px; background: rgb(150 176 230 / .15); font-weight: 600; font-size: 16.5px; line-height: 1.15; transition: background-color .2s, color .2s; }
+.picks label:hover span { background: rgb(150 176 230 / .3); } .picks input:checked + span { background: #fff; color: #0b1626; } .picks input:focus-visible + span { outline: 3px solid #ffb27a; outline-offset: 2px; } #days span { padding: 7px 0 8px; } #days b { font-size: 24px; line-height: 1.05; } #days small { font-size: 13.5px; font-weight: 600; opacity: .85; }
+.blanks { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 10px; margin-top: 16px; } .blanks label { font-weight: 600; font-size: 15.5px; } .blanks input { display: block; box-sizing: border-box; width: 100%; margin-top: 5px; height: 48px; padding: 0 13px; border: 1.5px solid rgb(255 255 255 / .5); border-radius: 12px; background: rgb(5 10 22 / .55); color: #fff; font: inherit; font-size: 17px; } .blanks input:focus { outline: 3px solid #ffb27a; outline-offset: 1px; }
+#invite .acts { margin-top: 20px; } #invite .text > p:not(.acts) { margin-top: 14px; }
+#my-resumes h2 + p { margin-top: 14px; max-width: none; } #my-resumes .text { width: 100%; }
+#sheets { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2.4vw, 40px); perspective: 1500px; } #sheets a { display: block; color: #fff; text-decoration: none; }
+#sheets img { display: block; width: 100%; height: auto; aspect-ratio: 680 / 760; object-fit: cover; object-position: top; border-radius: 7px; box-shadow: 0 30px 50px -22px rgb(0 0 0 / .9); transition: transform .5s var(--ease), box-shadow .5s; transform: rotateY(var(--turn-in)) translateZ(0); } #sheets li:nth-child(1) { --turn-in: 17deg; } #sheets li:nth-child(2) { --turn-in: 6deg; } #sheets li:nth-child(3) { --turn-in: -6deg; } #sheets li:nth-child(4) { --turn-in: -17deg; }
+#sheets a:hover img, #sheets a:focus-visible img { transform: rotateY(0) translateY(-12px) translateZ(70px); box-shadow: 0 50px 70px -24px #000, 0 0 60px rgb(255 140 60 / .35); } #sheets b { display: block; margin-top: 14px; font-size: clamp(17px, 1.5vw, 22px); font-weight: 650; } #sheets a:hover b { text-decoration: underline; text-underline-offset: 5px; } #sheets span { color: var(--soft); font-size: 15.5px; }
+#card-row { display: flex; align-items: center; gap: 34px; margin-top: 30px; } #card-row .acts { margin: 0; gap: 8px 22px; } #card { display: block; perspective: 900px; text-decoration: none; color: #1a1206; } .face { display: grid; grid-template-columns: auto auto; column-gap: 34px; align-items: baseline; padding: 17px 24px 16px; border-radius: 14px; background: linear-gradient(120deg, #ffcf9e, #ff9a4d 60%, #f7752a); box-shadow: 0 26px 44px -18px rgb(0 0 0 / .8); } .face b { font-size: 23px; letter-spacing: -.02em; } .face i { font-style: normal; font-weight: 600; } .face span { font-size: 16px; } .face em { font-style: normal; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; grid-column: 1 / -1; margin-top: 7px; }
+#contact .credit { font-size: 15px; }
+@media (min-width: 820px) and (max-height: 700px) { #contact .stop { padding-block: 88px 20px; } #contact h1 { font-size: clamp(42px, 4.9vw, 64px); } #contact .lead { margin-top: 14px; font-size: 18.5px; } #contact .first { margin-top: 18px; } #contact .first a { min-height: 52px; } #menu { margin-top: 14px; } #keys { margin-top: 12px; gap: 7px; } #keys button { min-height: 46px; } #keys b { width: 33px; height: 33px; } #invite h2 { font-size: 46px; } #invite-form { margin-top: 14px; } .picks { margin-bottom: 9px; } .picks span { min-height: 42px; } #days span { padding: 5px 0 6px; } .blanks { margin-top: 12px; } .blanks input { height: 44px; } #invite .acts { margin-top: 15px; } #invite .text > p:not(.acts) { margin-top: 9px; }
+  #invite .text { padding-top: 20px; } #my-resumes .text { padding-top: 16px; } #my-resumes h2 { font-size: 46px; } #my-resumes h2 + p { margin-top: 6px; } #sheets { margin-top: 16px; } #sheets img { aspect-ratio: 680 / 555; } #sheets b { margin-top: 10px; } #card-row { margin-top: 16px; } .face { padding: 11px 20px; } .face em { margin-top: 3px; } }
+@media (max-width: 819px), (max-aspect-ratio: 19/20) {
+  #contact .text { padding: 20px 18px 18px; } #contact h1 { font-size: clamp(34px, 9.6vw, 62px); } #contact .lead { margin-top: 10px; font-size: 17px; } #contact .first { margin-top: 14px; flex-wrap: nowrap; gap: 8px; } #contact .first a { min-height: 52px; padding: 0 12px; font-size: 16px; line-height: 1.15; } #contact .first .go { flex: 0 0 auto; font-size: 17.5px; white-space: nowrap; padding: 0 17px; } #contact .first .plain { flex: 1 1 0; text-align: center; } #contact .first svg { display: none; } [data-page=contact] #pin { display: none; }
+  #menu { margin-top: 14px; } #answer { min-height: 4.1em; font-size: 16.5px; } #keys { gap: 6px; margin-top: 12px; } #keys button { min-height: 46px; padding: 0 5px; gap: 7px; font-size: 13px; } #keys b { width: 28px; height: 30px; font-size: 16px; }
+  #invite { align-content: end; row-gap: 26px; } #letter { position: relative; left: auto; top: auto; translate: none; width: min(100%, 540px); justify-self: center; } .sheet { min-height: 0; padding: 20px; font-size: 16px; } .sheet .subject, .sheet .to { padding-right: 78px; } .sheet .to { font-size: 13px; }
+  .picks { grid-template-columns: 46px; gap: 6px; } .picks legend { font-size: 16px; } .picks span { font-size: 15.5px; } .blanks { grid-template-columns: 1fr 1fr; } .blanks label:last-child { grid-column: 1 / -1; } .blanks input { font-size: 16px; }
+  #sheets { grid-template-columns: 1fr 1fr; gap: 20px 14px; margin-top: 18px; } #sheets li:nth-child(odd) { --turn-in: 9deg; } #sheets li:nth-child(even) { --turn-in: -9deg; } #sheets span { font-size: 14.5px; line-height: 1.3; display: block; } #sheets b { margin-top: 9px; font-size: 16.5px; } #card-row { display: grid; gap: 14px; margin-top: 20px; } .face { column-gap: 14px; padding: 15px 18px; } .face span, .face i { grid-column: 1 / -1; }
+}
+@media (max-width: 379px) { #keys button { font-size: 12px; gap: 5px; } #keys b { width: 24px; } }
+@media (min-width: 820px) and (max-height: 700px) { .guest #contact h1 { font-size: 42px; } }
+/* without 3D, a picture of the phone stands beside the words */
+.flat [data-page=contact]::before { display: none; } .flat .stop[data-shot=contact] { background: url("img/phone-cap.webp") 92% 50% / auto min(62svh, 38vw) no-repeat, url("img/phone-base.webp") 92% 50% / auto min(62svh, 38vw) no-repeat; }
+@media (max-width: 819px), (max-aspect-ratio: 19/20) { .flat .stop[data-shot=contact] { background-position: 50% 84px; background-size: auto min(26svh, 60vw); } }
