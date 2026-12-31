@@ -54,7 +54,7 @@ function show(hash, first) {
 }
 
 // ---------- scroll position to camera shot ----------
-let speed = 3.2, slowUntil = 0;
+let speed = 3.2, slowUntil = 0; const compact = matchMedia('(min-width: 820px) and (max-height: 760px)');
 function update(k) {
   if (typeof k === 'number') { speed = k; slowUntil = performance.now() + 1600; } else if (performance.now() > slowUntil) speed = 3.8;
   const y = scrollY + innerHeight / 2; let i = 0; while (i < spans.length - 1 && y > spans[i + 1][0]) i++;
@@ -63,7 +63,7 @@ function update(k) {
   for (const q of stops) q.style.opacity = q === a && a !== b && t > 0 && q.id !== 'certificates' ? Math.max(0, 1 - t * 3.2).toFixed(3) : '';   // the words clear the view during a flight
   for (const q of [a, b]) {                        // words fade out before they slide under the menu
     const w = q.querySelector('.text'), shaded = q.matches('.world, .bare') && w.id !== 'game';                  // where the picture is only shaded, each piece fades by itself, so the shade stays whole
-    for (const c of shaded ? w.children : [w]) { const cut = 74 - c.getBoundingClientRect().top; c.style.maskImage = c.style.webkitMaskImage = cut > 0 ? `linear-gradient(transparent ${cut}px, #000 ${cut + 46}px)` : ''; }
+    for (const c of shaded ? w.children : [w]) { const cut = (compact.matches ? 56 : 74) - c.getBoundingClientRect().top; c.style.maskImage = c.style.webkitMaskImage = cut > 0 ? `linear-gradient(transparent ${cut}px, #000 ${cut + 46}px)` : ''; }
   }
   const go = spans[i][1] > spans[i][0] ? Math.min(1, Math.max(0, (y - spans[i][0]) / (spans[i][1] - spans[i][0]))) : 0;   // how far along a tall stop
   const card = (t < .5 ? a : b).querySelector('.text').getBoundingClientRect().top; hint.style.bottom = upright.matches && card < innerHeight * .84 ? innerHeight - card + 16 + 'px' : '';   // the hint rides on top of the words
@@ -114,7 +114,8 @@ if (inPreview) document.addEventListener('click', e => {
 // A list with one open row. go(row, number, mine): what the 3D does with it. every: how many milliseconds until it moves on by itself, until somebody picks.
 function rows(list, go, every) {
   const all = [...list.children]; let now = 0, chosen = false;
-  const pick = (i, mine = true) => { if (mine) chosen = true; now = (i + all.length) % all.length; all.forEach((li, k) => { const on = k === now, box = li.lastElementChild; li.classList.toggle('on', on); li.firstElementChild.setAttribute('aria-expanded', on); box.style.height = on ? box.scrollHeight + 'px' : ''; }); go(all[now], now, mine); };
+  const pick = (i, mine = true) => { if (mine) chosen = true; now = (i + all.length) % all.length; all.forEach((li, k) => { const on = k === now; li.classList.toggle('on', on); li.firstElementChild.setAttribute('aria-expanded', on); }); go(all[now], now, mine); };
+  all.forEach(li => { const b = document.createElement('b'); b.textContent = li.firstElementChild.textContent; b.setAttribute('aria-hidden', 'true'); li.lastElementChild.prepend(b); });      // the open row's name, printed big on its plate
   all.forEach((li, i) => li.firstElementChild.addEventListener('click', () => pick(i)));
   if (every && !still) { let there = false; new IntersectionObserver(([e]) => there = e.isIntersecting, { threshold: .6 }).observe(list); setInterval(() => { if (there && !chosen && !document.hidden) pick(now + 1, false); }, every); }
   return Object.assign(pick, { all });
