@@ -182,7 +182,7 @@ const key = a => a.href.split('/').pop().replace('.pdf', '');
 const which = $('#which'), countOf = $('#cert-count'); let front = 0, picked = false;
 function hold(i, mine = true) {           // the certificate that flies to the front
   if (mine) picked = true; front = (i + papers.length) % papers.length; const a = papers[front]; papers.forEach((q, k) => k === front ? q.setAttribute('aria-current', 'true') : q.removeAttribute('aria-current'));
-  which.firstElementChild.textContent = a.querySelector('b').textContent; which.lastElementChild.textContent = a.querySelector('.from').textContent; countOf.textContent = `${front + 1} of ${papers.length}`; view?.focus(front);
+  which.firstElementChild.textContent = a.querySelector('b').textContent; which.children[1].textContent = a.dataset.why; which.lastElementChild.textContent = a.querySelector('.from').textContent; countOf.textContent = `${front + 1} of ${papers.length}`; view?.focus(front);
 }
 function showPaper(i) {
   shown = (i + papers.length) % papers.length; const a = papers[shown], img = paper.querySelector('img'), name = a.querySelector('b').textContent;
@@ -197,6 +197,30 @@ $('#paper-next').addEventListener('click', () => showPaper(shown + 1)); $('#pape
 paper.addEventListener('keydown', e => { if (e.key === 'ArrowRight') showPaper(shown + 1); if (e.key === 'ArrowLeft') showPaper(shown - 1); });
 paper.addEventListener('click', e => { if (e.target === paper) paper.close(); });
 
+// ---------- what hospitals ask for: the list in the page, the wristbands around the rocket and the big words are always at the same one ----------
+const asks = $$('.asks li'), askBox = $('#ask'), askGo = $('#ask-go'); let askAt = 0, askPicked = false;
+function ask(i, mine = true) {
+  if (mine) askPicked = true; askAt = (i + asks.length) % asks.length; const [b, t, a] = asks[askAt].children; askBox.firstElementChild.textContent = b.textContent; askBox.lastElementChild.textContent = t.textContent;
+  askGo.textContent = a.textContent; askGo.setAttribute('href', a.getAttribute('href')); $('#ask-count').textContent = `${askAt + 1} of ${asks.length}`; view?.ask(askAt);
+}
+$('#ask-next').addEventListener('click', () => ask(askAt + 1)); $('#ask-back').addEventListener('click', () => ask(askAt - 1));
+document.addEventListener('click', e => { const a = e.target.closest('[data-ask]'); if (a) ask(+a.dataset.ask); }, true);
+if (!still) { let there = false; new IntersectionObserver(([e]) => there = e.isIntersecting, { threshold: .5 }).observe(askBox); setInterval(() => { if (there && !askPicked && !document.hidden && !tour.on) ask(askAt + 1, false); }, 5200); }
+
+// ---------- New York: march the real route, one number balloon at every stop ----------
+const route = $('#route'), steps = $$('#route li'), wayDone = $('#route .done'), me = $('#route .me'), STOPS = [0, .42, .68, 1], TURN = [-35, -31, -39, -35]; let stepNow = 0, walking = 0, walked = 0;
+function walkTo(k) { walked = k; const l = wayDone.getTotalLength(), p = wayDone.getPointAtLength(k * l); me.setAttribute('cx', p.x); me.setAttribute('cy', p.y); wayDone.style.strokeDashoffset = 1 - k; }
+function march(i) {
+  stepNow = (i + steps.length) % steps.length; steps.forEach((li, k) => li.classList.toggle('on', k === stepNow)); $('#march').textContent = stepNow === steps.length - 1 ? 'March Again' : 'Keep Marching';
+  view?.strike('parade', 200 + stepNow); cancelAnimationFrame(walking); const from = walked, to = STOPS[stepNow], t0 = performance.now(); if (still) { walkTo(to); return; }
+  const go = t => { const k = Math.min(1, (t - t0) / 1500); walkTo(from + (to - from) * k * k * (3 - 2 * k)); if (k < 1) walking = requestAnimationFrame(go); }; walking = requestAnimationFrame(go);
+}
+$('#march').addEventListener('click', () => { march(stepNow + 1); view?.face(TURN[stepNow]); [4, 3, 4, 5].forEach((p, k) => setTimeout(() => strike(p), k * 260)); if (stepNow === steps.length - 1) setTimeout(burst, 700); });
+new IntersectionObserver(([e]) => { if (e.isIntersecting) march(stepNow); else view?.strike('parade', 199); }, { threshold: .4 }).observe(route); walkTo(0);
+
+// ---------- Florida: three instruments, three times the highest rating ----------
+$$('#judges button').forEach(b => { let n = 0; b.addEventListener('click', () => { const who = BAND.map((p, i) => i).filter(i => BAND[i].plays === b.dataset.plays && BAND[i].x > 0); $$('#judges button').forEach(q => q.classList.toggle('on', q === b)); (b.dataset.plays === 'snare' ? [0, 160, 320, 480] : [0, 300, 600]).forEach(t => setTimeout(() => strike(who[n++ % who.length], .3), t)); }); });
+
 // ---------- sound: off until asked for ----------
 const sound = createSound(), speaker = $('#sound');
 speaker.addEventListener('click', () => { const on = sound.toggle(); speaker.setAttribute('aria-pressed', on); speaker.title = on ? 'Turn sound off' : 'Turn sound on'; });
@@ -210,16 +234,17 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) stopB
 const every = (ms, go) => { go(); const t = setInterval(go, ms); return () => clearInterval(t); };
 const jump = to => { leap = true; if (location.hash !== to) history.replaceState(null, '', to); show(to); leap = false; };
 const tour = createTour($('#tour'), { still, go: jump, onEnd: () => { measure(); update(); }, steps: [
-  { to: '#experience', time: 6.5, say: 'I run a hospital switchboard. Every call finds the right room.' },
-  { to: '#operator', time: 6, say: 'In an emergency, I alert the correct code team.', act: () => { pickShift(2); } },
-  { to: '#basic-life-support', time: 6, say: 'I’m certified in Basic Life Support. This heart beats at CPR pace.', act: () => every(545, () => { view?.push(); view?.tone(1); }) },
-  { to: '#education', time: 5.5, say: 'I study business administration at Harvard Extension School.' },
-  { to: '#certificates', time: 6, say: 'I earned 11 certificates, from CPR to cybersecurity.', act: () => every(1500, () => hold(front + 1, false)) },
-  { to: '#hands-on', time: 5.5, say: 'I learn with my hands, like here with NASA’s Artemis suit.', act: () => { pickSeen(0); } },
-  { to: '#wall-life', time: 6.5, say: 'I built a town on Mars for NASA’s Hackathon, all by myself.', act: burst },
-  { to: '#developer-groups', time: 5.5, say: 'I founded a Google developer community at Harvard.', act: () => { let i = 1; return every(2600, () => pickCrew(i++)); } },
-  { to: '#new-york', time: 5.5, say: 'I marched in the Macy’s Thanksgiving Day Parade.', act: () => { burst(); if (sound.on) playBand(); } },
-  { to: '#florida', time: 6, say: 'And in the Walt Disney World Parade.', act: () => { burst(); return stopBand; } },
+  { to: '#experience', time: 6, say: 'I run a hospital switchboard. Every call finds the right room.' },
+  { to: '#operator', time: 5.5, say: 'In an emergency, I alert the correct code team.', act: () => { pickShift(2); } },
+  { to: '#basic-life-support', time: 5, say: 'I’m certified in Basic Life Support. This heart beats at CPR pace.', act: () => every(545, () => { view?.push(); view?.tone(1); }) },
+  { to: '#education', time: 5, say: 'I study business administration at Harvard Extension School.' },
+  { to: '#certificates', time: 5, say: 'I earned 13 certificates, from CPR to NASA.', act: () => every(1500, () => hold(front + 1, false)) },
+  { to: '#hands-on', time: 5, say: 'I learn with my hands, like here with NASA’s Artemis suit.', act: () => { pickSeen(0); } },
+  { to: '#wall-life', time: 6, say: 'I built a town on Mars for NASA’s Hackathon, all by myself.', act: burst },
+  { to: '#developer-groups', time: 5, say: 'I founded a Google developer community at Harvard.', act: () => { let i = 1; return every(2600, () => pickCrew(i++)); } },
+  { to: '#new-york', time: 5.5, say: 'I marched in the Macy’s Thanksgiving Day Parade, for millions of people.', act: () => { burst(); if (sound.on) playBand(); } },
+  { to: '#florida', time: 5.5, say: 'And in the Walt Disney World Parade.', act: () => { burst(); return stopBand; } },
+  { to: '#reasons', time: 6.5, say: 'Hospitals ask operators for 8 things. I have proof for each.', act: () => every(1400, () => ask(askAt + 1, false)) },
   { to: '#contact', time: 1.2, say: '' },
 ] });
 $('#watch').addEventListener('click', () => tour.start());
@@ -231,17 +256,17 @@ document.fonts?.ready.then(() => { measure(); update(); });
 try {
   view = createScene($('#sky'), { still, guest, onSky, pin: $('#pin'), hint, flash: $('#flash'), tags: Object.fromEntries($$('#tags a').map(a => [a.dataset.bay, a])), onProgress: p => $('#load').style.setProperty('--done', p) });
   view.skills(skills.map(li => ({ name: li.firstElementChild.textContent, skills: [...li.querySelectorAll('span')].map(s => s.textContent) })));
-  view.strike('river', 2, true); view.strike('orion', 0, true); update(); await document.fonts?.load('600 40px "Host Grotesk"').catch(() => {}); await view.load();
+  view.strike('river', 2, true); view.strike('orion', 0, true); view.asks(asks.map(li => li.firstElementChild.textContent)); view.ask(askAt); update(); await document.fonts?.load('600 40px "Host Grotesk"').catch(() => {}); await view.load();
   document.documentElement.classList.add('ready'); update(); ahead(); view.start({ intro: page.id === 'home' && scrollY < 40, full: first() });
   const SPOT = { pho: '#pho-saigon', wok: '#golden-wok', mars: '#wall-life', gpu: '#gpu-cloud', google: '#google-developer-groups', phone: '#experience' };
   const click = { parade: i => strike(i, .55), river: i => { pickSchool(schools.findIndex(li => +li.dataset.book === i)); sound.play('yes'); }, orion: () => { openAlbum(); sound.play('yes'); } }, big = e => wowAt?.dataset.wow && view.inside > .9 && (upright.matches ? e.clientY < innerHeight * .45 : e.clientX > innerWidth * .46);
   const free = e => !e.target.closest('a, button, .text, header, dialog');
-  const over = e => { if (!free(e)) return {}; const cert = view.certAt(e.clientX, e.clientY); const sat = view.skillAt(e.clientX, e.clientY); if (sat >= 0) return { sat }; if (view.heartAt(e.clientX, e.clientY)) return { heart: true }; const thing = view.thingAt(e.clientX, e.clientY); if (thing >= 0) return { thing }; const room = desk.on ? view.roomAt(e.clientX, e.clientY) : -1; return cert >= 0 ? { cert } : room >= 0 ? { room } : { bay: view.bayAt(e.clientX, e.clientY) }; };
+  const over = e => { if (!free(e)) return {}; const band = view.askAt(e.clientX, e.clientY); if (band >= 0) return { band }; const cert = view.certAt(e.clientX, e.clientY); const sat = view.skillAt(e.clientX, e.clientY); if (sat >= 0) return { sat }; if (view.heartAt(e.clientX, e.clientY)) return { heart: true }; const thing = view.thingAt(e.clientX, e.clientY); if (thing >= 0) return { thing }; const room = desk.on ? view.roomAt(e.clientX, e.clientY) : -1; return cert >= 0 ? { cert } : room >= 0 ? { room } : { bay: view.bayAt(e.clientX, e.clientY) }; };
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return; if (view.dragging) { document.body.style.cursor = 'grabbing'; return; }
-    const o = over(e), tag = e.target.closest('#tags a'); document.body.style.cursor = o.bay || o.cert >= 0 || o.room >= 0 || o.sat >= 0 || o.thing >= 0 || o.heart ? 'pointer' : ''; view.hover(o.bay || tag?.dataset.bay || null); view.point(o.thing ?? -1); $$('#tags a').forEach(a => a.classList.toggle('hot', a.dataset.bay === o.bay));
+    const o = over(e), tag = e.target.closest('#tags a'); document.body.style.cursor = o.bay || o.band >= 0 || o.cert >= 0 || o.room >= 0 || o.sat >= 0 || o.thing >= 0 || o.heart ? 'pointer' : ''; view.hover(o.bay || tag?.dataset.bay || null); view.point(o.thing ?? -1); $$('#tags a').forEach(a => a.classList.toggle('hot', a.dataset.bay === o.bay));
   }, { passive: true });
-  addEventListener('click', e => { if (view.dragged) return; const o = over(e); if (o.heart) return; if (getSelection().toString()) return; if (o.cert >= 0) { if (o.cert === front) showPaper(o.cert); else { hold(o.cert); sound.play('yes'); } } else if (o.thing >= 0) click[view.world]?.(o.thing); else if (o.sat >= 0) { pickSkill(o.sat); sound.play('yes'); } else if (o.room >= 0) { desk.pick(o.room); sound.play('yes'); } else if (o.bay) into(o.bay); else if (free(e) && big(e)) burst(); });
+  addEventListener('click', e => { if (view.dragged) return; const o = over(e); if (o.heart) return; if (getSelection().toString()) return; if (o.band >= 0) { ask(o.band); sound.play('yes'); return; } if (o.cert >= 0) { if (o.cert === front) showPaper(o.cert); else { hold(o.cert); sound.play('yes'); } } else if (o.thing >= 0) click[view.world]?.(o.thing); else if (o.sat >= 0) { pickSkill(o.sat); sound.play('yes'); } else if (o.room >= 0) { desk.pick(o.room); sound.play('yes'); } else if (o.bay) into(o.bay); else if (free(e) && big(e)) burst(); });
   addEventListener('pointerdown', e => { if (e.button === 0 && e.pointerType === 'mouse' && over(e).heart) cpr.hit(); }); addEventListener('click', e => { if (e.pointerType !== 'mouse' && !view.dragged && over(e).heart) cpr.hit(); });
   // a click on a glass world flies into it, and the page jumps to its section behind the picture
   const into = bay => { const go = () => { document.body.classList.remove('diving'); leap = true; history.pushState(null, '', SPOT[bay]); show(SPOT[bay]); leap = false; }; if (view.dive(bay, go)) { document.body.classList.add('diving'); view.hover(null); sound.play?.('yes'); } else location.hash = SPOT[bay]; };
