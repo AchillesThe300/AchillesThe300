@@ -70,13 +70,16 @@
   <section class="stop works" data-shot="cargo" data-tone="night">
     <div class="text wide">
       <h2>Open a window and see what I build</h2>
-      <ul class="panes">
-        <li><a href="#wall-life"><span class="pane"><video src="clips/pane-mars.mp4" poster="img/pane-mars.webp" width="480" height="512" muted loop playsinline preload="none" aria-hidden="true"></video></span><b>Wall-Life</b> <i>NASA Hackathon Game</i><span class="tell">Live a family’s life on Mars. One builder, 18 datasets, five space agencies.</span></a></li>
-        <li><a href="#pho-saigon"><span class="pane"><video src="clips/pane-pho.mp4" poster="img/pane-pho.webp" width="480" height="512" muted loop playsinline preload="none" aria-hidden="true"></video></span><b>Pho Saigon</b> <i>Restaurant Website</i><span class="tell">Walk down a 3D Saigon street that follows the real time of day, in four languages.</span></a></li>
-        <li><a href="#golden-wok"><span class="pane"><video src="clips/pane-wok.mp4" poster="img/pane-wok.webp" width="480" height="512" muted loop playsinline preload="none" aria-hidden="true"></video></span><b>Golden Wok</b> <i>Restaurant Website</i><span class="tell">Order pickup or delivery, see live open hours and ask an AI chat assistant.</span></a></li>
-        <li><a href="#google-developer-groups"><span class="pane"><video src="clips/pane-google.mp4" poster="img/pane-google.webp" width="480" height="512" muted loop playsinline preload="none" aria-hidden="true"></video></span><b>Google program</b> <i>Campus Founder</i><span class="tell">I founded a Google Developer Groups chapter. 90% of the apps built there are live.</span></a></li>
-        <li><a href="#gpu-cloud"><span class="pane"><video src="clips/pane-gpu.mp4" poster="img/pane-gpu.webp" width="480" height="512" muted loop playsinline preload="none" aria-hidden="true"></video></span><b>GPU cloud</b> <i>NVIDIA 6G Program</i><span class="tell">I run AI workloads on NVIDIA GPUs and add security controls to AI agents.</span></a></li>
-      </ul>
+      <div class="bays" id="bays">
+        <canvas aria-hidden="true"></canvas>
+        <ul>
+          <li data-world="mars" class="on"><a href="#wall-life"><img src="img/still-mars.webp" width="800" height="500" loading="lazy" alt=""><b>Wall-Life</b><em>Step inside</em><span class="tell"><i>NASA Hackathon Game</i> Live a family’s life on Mars. One builder, 18 datasets, five space agencies.</span></a></li>
+          <li data-world="pho"><a href="#pho-saigon"><img src="img/still-pho.webp" width="800" height="500" loading="lazy" alt=""><b>Pho Saigon</b><em>Step inside</em><span class="tell"><i>Restaurant Website</i> Walk down a 3D Saigon street that follows the real time of day, in four languages.</span></a></li>
+          <li data-world="wok"><a href="#golden-wok"><img src="img/still-wok.webp" width="800" height="500" loading="lazy" alt=""><b>Golden Wok</b><em>Step inside</em><span class="tell"><i>Restaurant Website</i> Order pickup or delivery, see live open hours and ask an AI chat assistant.</span></a></li>
+          <li data-world="google"><a href="#google-developer-groups"><img src="img/still-google.webp" width="800" height="500" loading="lazy" alt=""><b>Google program</b><em>Step inside</em><span class="tell"><i>Campus Founder</i> I founded a Google Developer Groups chapter. 90% of the apps built there are live.</span></a></li>
+          <li data-world="gpu"><a href="#gpu-cloud"><img src="img/still-gpu.webp" width="800" height="500" loading="lazy" alt=""><b>GPU cloud</b><em>Step inside</em><span class="tell"><i>NVIDIA 6G Program</i> I run AI workloads on NVIDIA GPUs and add security controls to AI agents.</span></a></li>
+        </ul>
+      </div>
     </div>
   </section>
   <section class="stop bare big" data-shot="arrive" data-tone="night">
@@ -165,7 +168,7 @@
         <li>I lead <span class="nb">hands-on</span> <span class="nb">90-minute</span> workshops. They have introduced 15+ students to Flutter, Firebase and Google Cloud.</li>
         <li>90% of the apps built in them are live online.</li>
       </ul>
-      <p class="acts"><a class="link" href="#google-developer-groups">Step into the workshop</a></p>
+      <p class="acts"><a class="link" href="#google-developer-groups">See launch night</a></p>
       <h3>Participant and mentor, Global Case Competition</h3>
       <p class="when">The Harvard Crimson, December 2026</p>
       <p>I coached young adults on developing their ideas, and was recognized for analytical thinking and creative <span class="nb">problem-solving.</span></p>
@@ -184,17 +187,23 @@
       <p class="when">Honors Diploma, Summa Cum Laude, April 2019</p>
     </div>
   </section>
-  <section class="stop" id="skills" data-shot="engines" data-tone="night">
+  <section class="stop" id="skills" data-shot="orbit" data-tone="night">
     <div class="text">
-      <h2>Skills</h2>
-      <dl>
-        <div><dt>Hospital</dt><dd>Switchboard, alarm monitoring, emergency code response</dd></div>
-        <div><dt>People</dt><dd>Workshop delivery, mentoring</dd></div>
-        <div><dt>IT and security</dt><dd>Networking, Linux, system administration, SIEM tools, intrusion detection</dd></div>
-        <div><dt>Data</dt><dd>SQL, Python, Tableau, spreadsheets, statistics, regression analysis, predictive modeling</dd></div>
-        <div><dt>AI and cloud</dt><dd>Google Cloud, Firebase, Cloudflare Workers, NVIDIA NGC, NemoClaw</dd></div>
-        <div><dt>Web and apps</dt><dd>JavaScript, HTML, CSS, Flutter, Git</dd></div>
-      </dl>
+      <h2>Skills in orbit</h2>
+      <ul id="orbit">
+        <li class="on"><button type="button" aria-expanded="true">Hospital</button>
+          <div><p><span>Switchboard</span>, <span>Alarm monitoring</span>, <span>Emergency code response</span></p><p class="proof">I use these on every shift at CommonSpirit Health. <a href="#try-my-job">Try my job</a></p></div></li>
+        <li><button type="button" aria-expanded="false">People</button>
+          <div><p><span>Workshop delivery</span>, <span>Mentoring</span></p><p class="proof">I lead 90-minute workshops and coached young adults at the Global Case Competition. <a href="#google-developer-groups">See launch night</a></p></div></li>
+        <li><button type="button" aria-expanded="false">IT and security</button>
+          <div><p><span>Networking</span>, <span>Linux</span>, <span>System administration</span>, <span>SIEM tools</span>, <span>Intrusion detection</span></p><p class="proof">Proven by two Google certificates. <a data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/google-it-support.pdf">IT Support</a> <a data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/google-cybersecurity.pdf">Cybersecurity</a></p></div></li>
+        <li><button type="button" aria-expanded="false">Data</button>
+          <div><p><span>SQL</span>, <span>Python</span>, <span>Tableau</span>, <span>Spreadsheets</span>, <span>Statistics</span>, <span>Regression analysis</span>, <span>Predictive modeling</span></p><p class="proof">Proven by two Google certificates. <a data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/google-data-analytics.pdf">Data Analytics</a> <a data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/google-advanced-data-analytics.pdf">Advanced Data Analytics</a></p></div></li>
+        <li><button type="button" aria-expanded="false">AI and cloud</button>
+          <div><p><span>Google Cloud</span>, <span>Firebase</span>, <span>Cloudflare Workers</span>, <span>NVIDIA NGC</span>, <span>NemoClaw</span></p><p class="proof">I run AI workloads on NVIDIA GPUs and add security controls to AI agents. <a href="#gpu-cloud">See the GPU city</a></p></div></li>
+        <li><button type="button" aria-expanded="false">Web and apps</button>
+          <div><p><span>JavaScript</span>, <span>HTML</span>, <span>CSS</span>, <span>Flutter</span>, <span>Git</span></p><p class="proof">I built a Mars game and two restaurant websites with these. <a href="#projects">Pick a world</a></p></div></li>
+      </ul>
     </div>
   </section>
   <section class="stop" id="music" data-shot="music" data-tone="night">
@@ -257,7 +266,7 @@
       <h2>Google Developer Groups on Campus</h2>
       <p class="when">Founder, Harvard University, August 2026 to May 2027</p>
       <p>I founded this community so students can learn by building with real tools. My 90-minute workshops have introduced 15+ students to Flutter, Firebase and Google Cloud, and 90% of the apps built in them are live online.</p>
-      <p>Look around the room: there are fifteen laptops, one for each of the first fifteen students.</p>
+      <p>Here it is launch night. Students press launch, and their apps take off over campus.</p>
       <p class="acts"><a class="plain" href="#developer-groups">See my role</a></p>
     </div>
   </section>

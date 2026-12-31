@@ -13,7 +13,7 @@ const PLACE = {
   pho:   { file: 'bowl', step: .75, zoom: 1.0, tip: -5, tallZoom: 1.55, tallTip: -17, steam: [[.9, -2.1, -6.4, 4.4, 1.7], [2.6, -2.1, -8.2, 4.2, 1.7], [-1.9, -2.1, -6.6, 3.6, 1.4]] },
   wok:   { file: 'dragon', step: .6, zoom: 1.12, tip: 15, tallZoom: 2.1, tallTip: 19, fire: [[0, -2.12, -8.2, 4.6, 2.6], [0, -.95, -8.2, 5.0, 6.8], [0, -.95, -8.2, 2.7, 8.6]] },
   gpu:   { file: 'chip', step: 1.1, zoom: .98, tip: 5, tallZoom: 1.45, tallTip: -4 },
-  google:{ step: .34, tip: -7 },
+  google:{ file: 'campus', step: .9, zoom: 1.2, tip: 14, tallZoom: 1.75, tallTip: 4 },
   phone: { file: 'hospital', step: .16, zoom: .92, tip: 4, tallZoom: 1.14, tallTip: 7, steam: [[.70, -.44, -.92, .16, .28]] },
 };
 
@@ -26,6 +26,8 @@ const OPENING = `
     return smoothstep(.006, -.012, rim) * step(0., h.z) * show;
   }`;
 
+// the trails of the apps on campus, as blender/world_campus.py prints them
+const TRAILS = [[[1.95,-1.55,-17.53],[1.95,5.36,-17.53],[1.44,9.82,-24.47],[0.71,14.41,-21.35],0],[[-3.86,-1.55,-7.6],[-3.86,0.46,-7.6],[-3.65,0.66,-11.39],[-3.67,2.12,-10.67],1],[[3.86,-1.55,-7.6],[3.86,0.45,-7.6],[3.99,0.9,-10.79],[3.95,2.42,-10.23],0],[[-1.95,-1.55,-17.53],[-1.95,2.08,-17.53],[-0.2,3.58,-15.43],[-0.03,6.0,-13.77],3],[[-5.57,-1.6,-10.46],[-5.57,-0.59,-10.46],[-7.27,-0.79,-10.95],[-7.31,0.01,-10.81],2],[[5.57,-1.6,-10.46],[5.57,-0.48,-10.46],[7.47,-0.7,-11.08],[7.48,0.2,-10.95],1],[[-5.48,-1.55,-14.06],[-5.48,1.41,-14.06],[-7.44,3.2,-14.92],[-7.17,5.29,-13.77],0],[[5.48,-1.55,-14.06],[5.48,1.56,-14.06],[7.93,3.28,-14.36],[7.51,5.53,-13.31],3],[[-4.3,-1.55,-15.98],[-4.3,3.0,-15.98],[-3.7,6.07,-18.64],[-3.52,9.22,-16.75],2],[[4.3,-1.55,-15.98],[4.3,3.16,-15.98],[3.85,6.31,-18.95],[3.88,9.6,-17.03],1],[[-5.85,-1.55,-12.26],[-5.85,1.45,-12.26],[-11.52,0.58,-13.79],[-11.46,2.84,-12.9],0],[[5.85,-1.55,-12.26],[5.85,1.61,-12.26],[11.73,0.74,-13.12],[11.66,3.23,-12.55],3],[[-4.89,-1.55,-8.77],[-4.89,5.18,-8.77],[-14.4,3.67,-19.71],[-13.71,8.6,-17.49],2],[[4.89,-1.55,-8.77],[4.89,5.23,-8.77],[14.42,3.66,-19.36],[13.85,8.75,-17.38],1]];
 export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(70, 1, .05, 200);
   const shared = { toShip: { value: new T.Matrix4() }, eyeAt: { value: new T.Vector3() }, bay: { value: 0 }, show: { value: 0 }, view: { value: new T.Vector2(1, 1) }, time: { value: 0 }, size: { value: 1 }, pick: { value: -1 }, sent: { value: 0 } };
@@ -61,6 +63,16 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
     return mesh(g, live(
       `attribute vec2 along, how; attribute vec3 tint; varying vec2 u, k; varying vec3 c; void main(){ u = along; k = how; c = tint; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }`,
       `varying vec2 u, k; varying vec3 c; uniform float time; void main(){ float r, w = opening(r), d = fract((u.x - time * k.x) / 26. + k.y) * 26., run = exp(-max(0., 26. - d) * .42) + .6 * exp(-abs(d - 12.) * .9), e = exp(-u.y * u.y * 5.) + .8 * exp(-u.y * u.y * 40.); gl_FragColor = vec4(c * run * e * w, 1.); }`), 4);
+  }
+  // lights that race up the trails of the apps on campus, and the engines that carry them: [start, bend, bend, end, color]
+  function launches(paths) {
+    const TINT = [[.40, .80, 2.], [2., .55, .42], [2., 1.35, .35], [.45, 1.7, .65]], a = { position: [], b: [], c: [], d: [], tint: [], how: [] };
+    const add = (p, tint, ...how) => { a.position.push(...p[0]); a.b.push(...p[1]); a.c.push(...p[2]); a.d.push(...p[3]); a.tint.push(...tint); a.how.push(...how); };
+    paths.forEach((p, j) => { for (let i = 0; i < 3; i++) for (let n = 0; n < 8; n++) add(p, TINT[p[4]].map(q => q * .8 * (1 - n / 8)), .42 * (1 - n * .075), .20 + .013 * (j % 5), i / 3 + j * .137 - n * .011, 0); for (const q of [0, 1]) add(p, q ? [1.3, .95, .55] : [1.3, .42, .10], q ? .6 : 1.5, 0, j * .37 + q, 1); });
+    const g = new T.BufferGeometry(); for (const k in a) g.setAttribute(k, new T.Float32BufferAttribute(a[k], k === 'how' ? 4 : 3));
+    const o = new T.Points(g, live(
+      `attribute vec3 b, c, d, tint; attribute vec4 how; uniform float time, size; varying vec3 k; void main(){ float t = how.w > .5 ? 1. : fract(how.z + time * how.y), s = 1. - t; vec3 p = position * s*s*s + b * 3.*t*s*s + c * 3.*t*t*s + d * t*t*t; vec4 q = viewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * q; float f = how.w > .5 ? .72 + .28 * sin(time * 23. + how.z * 40.) * sin(time * 14.3 + how.z * 17.) : smoothstep(0., .05, t) * smoothstep(1., .93, t); gl_PointSize = clamp(how.x * size / -q.z, 2., 200.); k = tint * f; }`,
+      `varying vec3 k; void main(){ float r, w = opening(r), d = length((gl_PointCoord - .5) * 2.); gl_FragColor = vec4(k * (pow(max(0., 1. - d), 2.2) * .7 + smoothstep(.34, .10, d) * .8) * w, 1.); }`)); o.frustumCulled = false; o.renderOrder = 4; return o;
   }
   function dust() {
     const n = small ? 170 : 340, at = []; for (let i = 0; i < n; i++) at.push(rnd() * 22, rnd() * 5, -(1.2 + 13 * rnd()), rnd());
@@ -136,6 +148,8 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
     wok: () => [drift(Array.from({ length: small ? 60 : 120 }, () => { const a = rnd() * 6.283, d = span(.4, 2.1), x = d * Math.sin(a), z = -8.2 + d * Math.cos(a), k = span(1.2, 2.2); return [[x, -.7, z], [x * k, span(3.5, 7.5), -8.2 + (z + 8.2) * k], [2.2, span(.55, 1.05), .16], span(.05, .12), span(.09, .22), rnd(), span(.10, .30)]; }))],
     // data runs along the wires into the chip, and out again
     gpu: () => { const out = [], y = -8.52, C = [[.45, 1.5, .55], [.25, 1.4, .9], [.9, 1.6, .5]]; for (let q = -14; q <= 14; q++) { const a = q * .62, b = q * 1.18, z = 9.5 + Math.abs(q) * .72, p = [[a, y, -3], [a, y, -z], [b, y, -(z + Math.abs(b - a))], [b, y, -24.5]]; out.push([q % 2 ? p : p.reverse(), C[(q + 14) % 3], q % 3 ? .12 : .2, span(7, 15), rnd()]); } return [roads(out)]; },
+    // every app climbs into the night on its own trail, and drops sparks
+    google: () => [launches(TRAILS), drift(TRAILS.flatMap(p => Array.from({ length: small ? 3 : 6 }, () => { const [x, y, z] = p[3]; return [[x, y, z], [x + span(-.5, .5), y - span(1.4, 3.2), z + span(-.4, .4)], [2., span(.6, 1.1), .25], span(.05, .11), span(.35, .7), rnd(), .05]; })))],
   };
 
   // ---------- one world ----------
@@ -152,7 +166,7 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
       const raw = Uint8Array.from(atob(j.far), c => c.charCodeAt(0)), q = new Uint16Array(raw.buffer), pos = new Float32Array(j.w * j.h * 3), uv = new Float32Array(j.w * j.h * 2), idx = new Uint32Array((j.w - 1) * (j.h - 1) * 6);
       let k = 0; for (let y = 0; y < j.h; y++) for (let x = 0; x < j.w; x++) { const i = y * j.w + x, u = x / (j.w - 1), v = y / (j.h - 1), r = 1 / Math.max(q[i] / 65535 * j.most, 1 / 70), d = way(u, v, r); pos.set(d, i * 3); uv[i * 2] = u; uv[i * 2 + 1] = v; if (x < j.w - 1 && y < j.h - 1) { idx.set([i, i + j.w, i + 1, i + 1, i + j.w, i + j.w + 1], k); k += 6; } }
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(new T.BufferAttribute(idx, 1));
-      w.group.add(mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, uniforms: { ...shared, ...w.uniforms, warm: { value: { phone: .10, pho: .14, wok: .05, gpu: .34, mars: .24, google: .16 }[name] } },
+      w.group.add(mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, uniforms: { ...shared, ...w.uniforms, warm: { value: { phone: .10, pho: .14, wok: .05, gpu: .34, mars: .24, google: .06 }[name] } },
         vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
         fragmentShader: `${OPENING} varying vec2 u; uniform sampler2D map, near; uniform vec4 box; uniform float warm, sharp; void main(){ float r, w = opening(r); if (w < .002) discard; vec3 c = texture2D(map, u).rgb;
           vec2 q = (u - box.xy) / (box.zw - box.xy), k = smoothstep(vec2(0.), vec2(.05), q) * smoothstep(vec2(0.), vec2(.05), 1. - q); if (sharp * k.x * k.y > 0.) c = mix(c, texture2D(near, q).rgb, sharp * k.x * k.y);
