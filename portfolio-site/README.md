@@ -6,6 +6,7 @@ Four pages in one site: Home, Experience, Projects and Contact. A 3D rocket flie
 - Home's first screen: `SHOTS.hero` and `SHOTS.heroTall` in scene.js. `lean` tips the rocket's nose toward the viewer, `sunAz: 0` puts the sun behind it, and the 3D name keeps the width of the logo plates (`.marks` in styles.css).
 - `styles.css` has the look. `--signal` is the orange, saved for the resume button and the hospital window.
 - `main.js` switches pages, follows the scroll, opens the certificates and downloads the resumes.
+- `certificates/` has the 13 certificate PDFs the site opens.
 - `resumes/` has the four resumes the buttons download. When a resume changes, replace its PDF and keep the same file name.
 - `scene.js` is the 3D view. `SHOTS` at the top lists every camera stop.
 - `worlds.js` and `worlds/` are the places behind the windows: the hospital call room, Mars, the Saigon street, the wok kitchen, the GPU data center and the Google Developer Groups workshop. Each is a picture drawn all around one point (`.webp`) plus how far away everything in it is (`.json`). Rain, steam, fire and lights are live. `INSIDE` in `scene.js` says which stop goes into which world.
