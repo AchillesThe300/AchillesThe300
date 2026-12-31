@@ -20,6 +20,8 @@
   <a href="#wall-life" data-bay="mars"><b>Wall-Life</b><span>NASA Hackathon Game</span></a><a href="#pho-saigon" data-bay="pho"><b>Pho Saigon</b><span>3D restaurant website</span></a><a href="#golden-wok" data-bay="wok"><b>Golden Wok</b><span>Website with an AI assistant</span></a><a href="#gpu-cloud" data-bay="gpu"><b>GPU Cloud</b><span>AI on NVIDIA hardware</span></a><a href="#google-developer-groups" data-bay="google"><b>Google Program</b><span>90% of student apps are live</span></a>
 </div>
 <p id="hint" aria-hidden="true"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6M27 1l6 6-6 6M1 7h32"/></svg>Drag to look around</p>
+<button type="button" id="wow" hidden></button>
+<div id="tour" role="group" aria-label="60-second tour" hidden><p class="say" aria-live="polite"></p><div class="bars" aria-hidden="true"></div><p class="keys"><button type="button" class="hold">Pause</button><button type="button" class="next">Next</button><button type="button" class="shut">Close</button></p></div>
 <p id="load" aria-hidden="true"><i></i></p>
 
 <header>
@@ -51,9 +53,9 @@
         <li><a href="#developer-groups"><img src="img/logo-google.svg" width="272" height="92" alt="Google"><span>Developer Groups Founder</span></a></li>
         <li><a href="#education"><picture><source media="(min-width: 820px) and (min-aspect-ratio: 19/20)" srcset="img/logo-harvard.svg"><img src="img/logo-harvard-shield.svg" alt="Harvard University"></picture><span>Extension School Student</span></a></li>
       </ul>
+      <p class="watch"><button type="button" id="watch"><svg width="16" height="18" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1.6v16.8a1 1 0 0 0 1.5.9l13.6-8.4a1 1 0 0 0 0-1.8L3.5.7A1 1 0 0 0 2 1.6z" fill="currentColor"/></svg>Take the 60-Second Tour</button></p>
       <p class="acts resumes"><a class="go" href="resumes/David-Juni-Hospital-Resume.pdf" download>Hospital resume</a><a class="plain" href="resumes/David-Juni-Google-Resume.pdf" download>Google resume</a><a class="plain" href="resumes/David-Juni-NVIDIA-Resume.pdf" download>NVIDIA resume</a><a class="plain" href="resumes/David-Juni-Spotify-Resume.pdf" download>Spotify resume</a></p>
     </div>
-    <p class="cue">Scroll to fly</p>
   </section>
   <section class="stop world big" data-shot="desk" data-tone="night">
     <div class="text">
@@ -62,7 +64,7 @@
       <p class="acts"><a class="play" href="#try-my-job"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z" fill="currentColor"/></svg>Try my job</a><a class="link" href="#experience">See my experience</a></p>
     </div>
   </section>
-  <section class="stop world big" data-shot="hackathon" data-tone="night">
+  <section class="stop world big" data-shot="hackathon" data-wow="Start a Meteor Shower" data-tone="night">
     <div class="text">
       <h2>I built a town on Mars for NASA’s Hackathon</h2>
       <p>In Wall-Life you raise a family, race buggies, ride the Ferris wheel and fly to eight worlds. I made it solo for the 2026 NASA Space Apps Challenge, with 18 real datasets from NASA, ESA, JAXA, CSA and DLR.</p>
@@ -140,7 +142,8 @@
   <section class="stop" id="certificates" data-shot="papers" data-tone="day">
     <div class="text more">
       <h2>My 11 certificates</h2>
-      <p>Pick one to see it up close.</p>
+      <p class="which" id="which" aria-live="polite"><b>Basic Life Support (CPR and AED)</b><span>American Heart Association, Renew by June 2027</span></p>
+      <p class="acts turner"><button type="button" class="plain" id="cert-big">See it big</button><button type="button" class="plain round" id="cert-back" aria-label="Previous certificate"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.5 4-6 6 6 6"/></svg></button><button type="button" class="plain round" id="cert-next" aria-label="Next certificate"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><span id="cert-count">1 of 11</span></p>
       <ul class="papers wall">
         <li><a data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/aha-basic-life-support.pdf"><img src="img/thumb-aha-basic-life-support.webp" width="420" height="325" alt=""><b>Basic Life Support (CPR and AED)</b> <span class="from">American Heart Association<i>, Renew by June 2027</i></span></a></li>
         <li><a data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/google-it-support.pdf" data-verify="https://coursera.org/verify/professional-cert/UW8LXQNR2V50"><img src="img/thumb-google-it-support.webp" width="420" height="325" alt=""><b>Google IT Support</b> <span class="from">Google<i>, June 2026</i></span></a></li>
@@ -228,7 +231,7 @@
       <p class="lead">I built or lead every project here. Click one to fly inside.</p>
     </div>
   </section>
-  <section class="stop world" id="wall-life" data-shot="mars" data-tone="night">
+  <section class="stop world" id="wall-life" data-shot="mars" data-wow="Start a Meteor Shower" data-tone="night">
     <div class="text">
       <h2>Wall-Life</h2>
       <p class="when">NASA Space Apps Challenge, November 2026</p>
@@ -237,7 +240,7 @@
       <p class="acts"><a class="play" href="https://walllifegame.com/"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1.6v16.8a1 1 0 0 0 1.5.9l13.6-8.4a1 1 0 0 0 0-1.8L3.5.7A1 1 0 0 0 2 1.6z" fill="currentColor"/></svg>Play it free</a><a class="link" href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project">NASA entry</a><a class="link" href="https://github.com/AchillesThe300/NASA-Wall-Life">Source code</a><a class="link" href="https://walllifegame.com/about.html#data">18 datasets</a></p>
     </div>
   </section>
-  <section class="stop world" id="pho-saigon" data-shot="pho" data-tone="night">
+  <section class="stop world" id="pho-saigon" data-shot="pho" data-wow="Release the Lanterns" data-tone="night">
     <div class="text">
       <h2>Pho Saigon</h2>
       <p class="when">Restaurant website, January 2027</p>
@@ -246,7 +249,7 @@
       <p class="acts"><a class="plain" href="https://achillesthe300.github.io/Pho-Saigon-Website/">Open Pho Saigon</a><a class="link" href="https://github.com/AchillesThe300/Pho-Saigon-Website">See the code</a></p>
     </div>
   </section>
-  <section class="stop world" id="golden-wok" data-shot="wok" data-tone="night">
+  <section class="stop world" id="golden-wok" data-shot="wok" data-wow="Make It Breathe Fire" data-tone="night">
     <div class="text">
       <h2>Golden Wok</h2>
       <p class="when">Restaurant website, December 2026</p>
@@ -283,21 +286,21 @@
   <section class="stop world" data-shot="music" data-tone="night">
     <div class="text">
       <h1>Play with my band</h1>
-      <p class="lead">I play saxophone, clarinet and drums. Click any player to hear a note, or let everybody play.</p>
+      <p class="lead">I marched in the <a href="#new-york">Macy’s Thanksgiving Day Parade</a> and the <a href="#florida">Walt Disney World Parade</a>. I play saxophone, clarinet and drums. Click any player to hear a note.</p>
       <p class="acts"><button class="plain" type="button" id="band">Play the whole band</button><a class="link" href="#new-york">Walk the parade</a></p>
     </div>
   </section>
-  <section class="stop world short" id="new-york" data-shot="newyork" data-tone="night">
+  <section class="stop world short" id="new-york" data-shot="newyork" data-wow="Drop the Confetti" data-tone="night">
     <div class="text">
-      <h2>New York, 2015</h2>
-      <p class="when">Macy’s Thanksgiving Day Parade, saxophone</p>
+      <h2>Macy’s Thanksgiving Day Parade</h2>
+      <p class="when">New York, 2015. I played saxophone.</p>
       <p>A marching band only works when everybody listens to everybody else. I use the same skill on a hospital switchboard.</p>
     </div>
   </section>
-  <section class="stop world short" id="florida" data-shot="florida" data-tone="night">
+  <section class="stop world short" id="florida" data-shot="florida" data-wow="Light the Fireworks" data-tone="night">
     <div class="text">
-      <h2>Florida, 2016</h2>
-      <p class="when">Walt Disney World Parade, saxophone</p>
+      <h2>Walt Disney World Parade</h2>
+      <p class="when">Florida, 2016. I played saxophone.</p>
       <p>I earned All Distinguished ratings from the Kentucky Music Educators Association for saxophone, clarinet and drumline.</p>
       <p class="acts"><a class="plain" href="#contact">Contact me</a></p>
     </div>

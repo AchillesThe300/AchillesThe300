@@ -7,6 +7,7 @@ import { BAND } from './parade.js';
 import { facing } from './books.js';
 import { createCpr } from './cpr.js';
 import { ALBUM } from './visor.js';
+import { createTour } from './tour.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -63,10 +64,16 @@ function update(k) {
   }
   const go = spans[i][1] > spans[i][0] ? Math.min(1, Math.max(0, (y - spans[i][0]) / (spans[i][1] - spans[i][0]))) : 0;   // how far along a tall stop
   const card = (t < .5 ? a : b).querySelector('.text').getBoundingClientRect().top; hint.style.bottom = upright.matches && card < innerHeight * .84 ? innerHeight - card + 16 + 'px' : '';   // the hint rides on top of the words
+  offer(t < .3 ? a : t > .85 ? b : null, card);
   view?.fly(a.dataset.shot, b.dataset.shot, t, speed, go, t > .3 && t < .5 ? 1 : Math.min(1, card / innerHeight));
   desk?.show(stops[0].contains(deskBox) && y < spans[0][1] + innerHeight * .25);
   if (!sky) setTone((t < .5 ? a : b).dataset.tone);
 }
+// the glass button in the picture: one big moment for the world you are in
+const wow = $('#wow'); let wowAt = null;
+function offer(stop, card) { const words = stop?.dataset.wow || ''; if (stop !== wowAt) { wowAt = stop; wow.classList.toggle('on', !!words); if (words) { wow.textContent = words; wow.hidden = false; } } if (words) { wow.style.bottom = upright.matches ? innerHeight - card + 14 + 'px' : ''; if (upright.matches) hint.style.bottom = innerHeight - card + 76 + 'px'; } }
+function burst() { const shot = wowAt?.dataset.shot, name = { hackathon: 'mars', newyork: 'parade', florida: 'parade' }[shot] || shot; if (!wowAt?.dataset.wow) return; view?.strike(name, shot === 'florida' ? 101 : 100); sound.play('push'); if (shot === 'florida' && sound.on) [500, 900, 1300, 1700].forEach(t => setTimeout(() => sound.play('push'), t)); }
+wow.addEventListener('click', burst);
 function ahead() { if (view && !navigator.connection?.saveData) view.soon(stops.map(q => q.dataset.shot)); }                   // the rooms of this page, before you reach them
 function setTone(tone) { if (!document.body.classList.contains(tone)) { document.body.classList.remove('day', 'night'); document.body.classList.add(tone); } }
 // once the 3D runs, the menu and the words follow the real color of the sky (0 is day, 1 is space)
@@ -120,7 +127,7 @@ const pickSkill = rows($('#orbit'), (li, i) => view?.skill(i), 5200), skills = p
 const pickSchool = rows($('#schools'), li => { const i = +li.dataset.book; view?.strike('river', i); view?.face(facing[i]); }), schools = pickSchool.all;
 
 // Founder: every row makes the fifteen small rockets fly another way
-rows($('#crew'), (li, i) => view?.crew(i), 6000);
+const pickCrew = rows($('#crew'), (li, i) => view?.crew(i), 6000);
 // My shift: the open row is what the hospital does. Calls go to one room after another, the alarms turn red, or the code team runs.
 const shift = $('#shift'), LOOK = [10, 47, 6], TALL = [2, 53, -9]; let duty = 0, onShift = false, room = 0;
 const work = () => { if (!onShift || !view) return; view.strike('phone', duty); if (duty === 0) { view.call(room); room = (room + 3) % 10; } else if (duty === 1) view.call(6); else view.call(2); };
@@ -172,18 +179,23 @@ if (!still) {
 // ---------- certificates: open one up close, step through all of them ----------
 const paper = $('#paper'), papers = $$('.papers [data-cert]'); let shown = 0;
 const key = a => a.href.split('/').pop().replace('.pdf', '');
+const which = $('#which'), countOf = $('#cert-count'); let front = 0, picked = false;
+function hold(i, mine = true) {           // the certificate that flies to the front
+  if (mine) picked = true; front = (i + papers.length) % papers.length; const a = papers[front]; papers.forEach((q, k) => k === front ? q.setAttribute('aria-current', 'true') : q.removeAttribute('aria-current'));
+  which.firstElementChild.textContent = a.querySelector('b').textContent; which.lastElementChild.textContent = a.querySelector('.from').textContent; countOf.textContent = `${front + 1} of ${papers.length}`; view?.focus(front);
+}
 function showPaper(i) {
   shown = (i + papers.length) % papers.length; const a = papers[shown], img = paper.querySelector('img'), name = a.querySelector('b').textContent;
   img.src = `img/cert-${key(a)}.webp`; img.alt = `${name} certificate for David Juni`; $('#paper-name').textContent = name; $('#paper-from').textContent = a.querySelector('.from').textContent;
   $('#paper-pdf').href = a.href; const v = a.dataset.verify; $('#paper-check').hidden = !v; if (v) $('#paper-check').href = v; else $('#paper-check').removeAttribute('href');
-  if (!paper.open) paper.showModal(); view?.focus(shown);
+  if (!paper.open) paper.showModal(); hold(shown);
 }
-document.addEventListener('click', e => { const a = e.target.closest('[data-cert]'); if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); showPaper(papers.findIndex(q => q.href === a.href)); } });
+document.addEventListener('click', e => { const a = e.target.closest('[data-cert]'); if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); const i = papers.findIndex(q => q.href === a.href); if (a.closest('.papers') && i !== front && view) hold(i); else showPaper(i); } });
+$('#cert-big').addEventListener('click', () => showPaper(front)); $('#cert-next').addEventListener('click', () => hold(front + 1)); $('#cert-back').addEventListener('click', () => hold(front - 1)); hold(0, false);
+if (!still) { let there = false; new IntersectionObserver(([e]) => there = e.isIntersecting, { threshold: .5 }).observe(which); setInterval(() => { if (there && !picked && !paper.open && !document.hidden && !tour.on) hold(front + 1, false); }, 4600); }
 $('#paper-next').addEventListener('click', () => showPaper(shown + 1)); $('#paper-back').addEventListener('click', () => showPaper(shown - 1)); $('#paper-close').addEventListener('click', () => paper.close());
 paper.addEventListener('keydown', e => { if (e.key === 'ArrowRight') showPaper(shown + 1); if (e.key === 'ArrowLeft') showPaper(shown - 1); });
 paper.addEventListener('click', e => { if (e.target === paper) paper.close(); });
-paper.addEventListener('close', () => view?.focus(-1));
-$$('[data-cert]').forEach(a => { const i = papers.findIndex(q => q.href === a.href); for (const on of ['pointerenter', 'focus']) a.addEventListener(on, () => view?.focus(i)); for (const off of ['pointerleave', 'blur']) a.addEventListener(off, () => { if (!paper.open) view?.focus(-1); }); });
 
 // ---------- sound: off until asked for ----------
 const sound = createSound(), speaker = $('#sound');
@@ -193,6 +205,24 @@ const cpr = createCpr($('#cpr'), { push: () => view?.push(), tone: k => view?.to
 desk = createDesk(deskBox, { still, call: i => view?.call(i) });
 setInterval(() => { if (sound.on && view) sound.set({ inside: view.inside, world: view.world, height: view.height, power: view.power }); }, 200);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopBand(); sound.pause(document.hidden); });
+
+// ---------- the 60-second tour ----------
+const every = (ms, go) => { go(); const t = setInterval(go, ms); return () => clearInterval(t); };
+const jump = to => { leap = true; if (location.hash !== to) history.replaceState(null, '', to); show(to); leap = false; };
+const tour = createTour($('#tour'), { still, go: jump, onEnd: () => { measure(); update(); }, steps: [
+  { to: '#experience', time: 6.5, say: 'I run a hospital switchboard. Every call finds the right room.' },
+  { to: '#operator', time: 6, say: 'In an emergency, I alert the correct code team.', act: () => { pickShift(2); } },
+  { to: '#basic-life-support', time: 6, say: 'I’m certified in Basic Life Support. This heart beats at CPR pace.', act: () => every(545, () => { view?.push(); view?.tone(1); }) },
+  { to: '#education', time: 5.5, say: 'I study business administration at Harvard Extension School.' },
+  { to: '#certificates', time: 6, say: 'I earned 11 certificates, from CPR to cybersecurity.', act: () => every(1500, () => hold(front + 1, false)) },
+  { to: '#hands-on', time: 5.5, say: 'I learn with my hands, like here with NASA’s Artemis suit.', act: () => { pickSeen(0); } },
+  { to: '#wall-life', time: 6.5, say: 'I built a town on Mars for NASA’s Hackathon, all by myself.', act: burst },
+  { to: '#developer-groups', time: 5.5, say: 'I founded a Google developer community at Harvard.', act: () => { let i = 1; return every(2600, () => pickCrew(i++)); } },
+  { to: '#new-york', time: 5.5, say: 'I marched in the Macy’s Thanksgiving Day Parade.', act: () => { burst(); if (sound.on) playBand(); } },
+  { to: '#florida', time: 6, say: 'And in the Walt Disney World Parade.', act: () => { burst(); return stopBand; } },
+  { to: '#contact', time: 1.2, say: '' },
+] });
+$('#watch').addEventListener('click', () => tour.start());
 
 // ---------- start ----------
 function first() { try { const seen = sessionStorage.getItem('launched'); sessionStorage.setItem('launched', '1'); return !seen; } catch { return true; } }   // the long opening plays once, a reload gets the short one
@@ -204,14 +234,14 @@ try {
   view.strike('river', 2, true); view.strike('orion', 0, true); update(); await document.fonts?.load('600 40px "Host Grotesk"').catch(() => {}); await view.load();
   document.documentElement.classList.add('ready'); update(); ahead(); view.start({ intro: page.id === 'home' && scrollY < 40, full: first() });
   const SPOT = { pho: '#pho-saigon', wok: '#golden-wok', mars: '#wall-life', gpu: '#gpu-cloud', google: '#google-developer-groups', phone: '#experience' };
-  const click = { parade: i => strike(i, .55), river: i => { pickSchool(schools.findIndex(li => +li.dataset.book === i)); sound.play('yes'); }, orion: () => { openAlbum(); sound.play('yes'); } };
+  const click = { parade: i => strike(i, .55), river: i => { pickSchool(schools.findIndex(li => +li.dataset.book === i)); sound.play('yes'); }, orion: () => { openAlbum(); sound.play('yes'); } }, big = e => wowAt?.dataset.wow && view.inside > .9 && (upright.matches ? e.clientY < innerHeight * .45 : e.clientX > innerWidth * .46);
   const free = e => !e.target.closest('a, button, .text, header, dialog');
   const over = e => { if (!free(e)) return {}; const cert = view.certAt(e.clientX, e.clientY); const sat = view.skillAt(e.clientX, e.clientY); if (sat >= 0) return { sat }; if (view.heartAt(e.clientX, e.clientY)) return { heart: true }; const thing = view.thingAt(e.clientX, e.clientY); if (thing >= 0) return { thing }; const room = desk.on ? view.roomAt(e.clientX, e.clientY) : -1; return cert >= 0 ? { cert } : room >= 0 ? { room } : { bay: view.bayAt(e.clientX, e.clientY) }; };
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return; if (view.dragging) { document.body.style.cursor = 'grabbing'; return; }
     const o = over(e), tag = e.target.closest('#tags a'); document.body.style.cursor = o.bay || o.cert >= 0 || o.room >= 0 || o.sat >= 0 || o.thing >= 0 || o.heart ? 'pointer' : ''; view.hover(o.bay || tag?.dataset.bay || null); view.point(o.thing ?? -1); $$('#tags a').forEach(a => a.classList.toggle('hot', a.dataset.bay === o.bay));
   }, { passive: true });
-  addEventListener('click', e => { if (view.dragged) return; const o = over(e); if (o.heart) return; if (getSelection().toString()) return; if (o.cert >= 0) showPaper(o.cert); else if (o.thing >= 0) click[view.world]?.(o.thing); else if (o.sat >= 0) { pickSkill(o.sat); sound.play('yes'); } else if (o.room >= 0) { desk.pick(o.room); sound.play('yes'); } else if (o.bay) into(o.bay); });
+  addEventListener('click', e => { if (view.dragged) return; const o = over(e); if (o.heart) return; if (getSelection().toString()) return; if (o.cert >= 0) { if (o.cert === front) showPaper(o.cert); else { hold(o.cert); sound.play('yes'); } } else if (o.thing >= 0) click[view.world]?.(o.thing); else if (o.sat >= 0) { pickSkill(o.sat); sound.play('yes'); } else if (o.room >= 0) { desk.pick(o.room); sound.play('yes'); } else if (o.bay) into(o.bay); else if (free(e) && big(e)) burst(); });
   addEventListener('pointerdown', e => { if (e.button === 0 && e.pointerType === 'mouse' && over(e).heart) cpr.hit(); }); addEventListener('click', e => { if (e.pointerType !== 'mouse' && !view.dragged && over(e).heart) cpr.hit(); });
   // a click on a glass world flies into it, and the page jumps to its section behind the picture
   const into = bay => { const go = () => { document.body.classList.remove('diving'); leap = true; history.pushState(null, '', SPOT[bay]); show(SPOT[bay]); leap = false; }; if (view.dive(bay, go)) { document.body.classList.add('diving'); view.hover(null); sound.play?.('yes'); } else location.hash = SPOT[bay]; };

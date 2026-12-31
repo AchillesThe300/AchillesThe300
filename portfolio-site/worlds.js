@@ -6,6 +6,7 @@ import { createBooks } from './books.js';
 import { createCity } from './city.js';
 import { createShift } from './shift.js';
 import { createLaunch } from './launch.js';
+import { createWow } from './wow.js';
 import { createVisor } from './visor.js';
 
 const rad = d => d * Math.PI / 180, mix = (a, b, t) => a + (b - a) * t;
@@ -149,18 +150,21 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
     m.position.set(r * Math.sin(a) - .005, .785 - 1.32 + .20 + h / 2 + h * (.5 - 650 / 760), -(r * Math.cos(a) * .86) - .02 + .034); m.rotation.y = -a; return m;
   }
 
+  // a world with one big moment: the button and a click anywhere in it start it
+  const wow = (w, kind) => { const q = createWow(kind, { live, mesh, copies, quad, small, still, shared, rnd }); w.play = { ...q, point() {}, hit: () => -1 }; return q.parts; };
   const span = (a, b) => a + (b - a) * rnd(), MORE = {
     // lanterns leave the bowl for the night sky, and the boats' lamps breathe
-    pho: () => [lights([[-2.19, -1.50, -5.12, 1.5, .62, .18, .55, 2, 0], [2.83, -1.54, -5.06, 1.5, .62, .18, .55, 2, .4], [-2.72, -1.66, -9.7, 1.5, .62, .18, .5, 2, .7], [2.92, -1.66, -10.1, 1.5, .62, .18, .5, 2, .2], [3.87, -1.70, -6.34, 1.5, .62, .18, .5, 2, .55]]),
+    pho: w => [...wow(w, 'pho'), lights([[-2.19, -1.50, -5.12, 1.5, .62, .18, .55, 2, 0], [2.83, -1.54, -5.06, 1.5, .62, .18, .55, 2, .4], [-2.72, -1.66, -9.7, 1.5, .62, .18, .5, 2, .7], [2.92, -1.66, -10.1, 1.5, .62, .18, .5, 2, .2], [3.87, -1.70, -6.34, 1.5, .62, .18, .5, 2, .55]]),
       drift(Array.from({ length: small ? 16 : 26 }, (_, i) => { const x = span(-5.5, 5.5), z = -span(7, 14); return [[x, -1.4, z], [x * 1.25 + span(-1, 1), span(4.5, 7.5), z - 2], [[1.7, .72, .22], [1.7, .42, .16], [1.5, .95, .45]][i % 3], span(.30, .52), span(.018, .034), rnd(), .22]; }))],
     // sparks fly up around the dragon
-    wok: () => [drift(Array.from({ length: small ? 60 : 120 }, () => { const a = rnd() * 6.283, d = span(.4, 2.1), x = d * Math.sin(a), z = -8.2 + d * Math.cos(a), k = span(1.2, 2.2); return [[x, -.7, z], [x * k, span(3.5, 7.5), -8.2 + (z + 8.2) * k], [2.2, span(.55, 1.05), .16], span(.05, .12), span(.09, .22), rnd(), span(.10, .30)]; }))],
+    wok: w => [...wow(w, 'wok'), drift(Array.from({ length: small ? 60 : 120 }, () => { const a = rnd() * 6.283, d = span(.4, 2.1), x = d * Math.sin(a), z = -8.2 + d * Math.cos(a), k = span(1.2, 2.2); return [[x, -.7, z], [x * k, span(3.5, 7.5), -8.2 + (z + 8.2) * k], [2.2, span(.55, 1.05), .16], span(.05, .12), span(.09, .22), rnd(), span(.10, .30)]; }))],
     // my three jobs in the hospital
     phone: w => { w.play = createShift({ live, mesh, copies, quad, small, still, shared, rnd }); w.play.strike(kept.phone ?? -1); return w.play.parts; },
     // data runs along the wires into the chip, and out again
     gpu: w => { const out = [], y = -8.52, C = [[.45, 1.5, .55], [.25, 1.4, .9], [.9, 1.6, .5]]; for (let q = -14; q <= 14; q++) { const a = q * .62, b = q * 1.18, z = 9.5 + Math.abs(q) * .72, p = [[a, y, -3], [a, y, -z], [b, y, -(z + Math.abs(b - a))], [b, y, -24.5]]; out.push([q % 2 ? p : p.reverse(), C[(q + 14) % 3], q % 3 ? .12 : .2, span(7, 15), rnd()]); } w.play = createCity({ live, mesh, copies, quad, small, still, shared, rnd }); w.play.calm(kept.gpu ?? 0); return [roads(out), ...w.play.parts]; },
     // confetti, fireworks, and a band that plays when you click it
-    parade: w => (w.play = createParade({ live, mesh, copies, quad, lights, small, still, shared, rnd })).parts,
+    parade: w => { const kit = { live, mesh, copies, quad, lights, small, still, shared, rnd }, band = w.play = createParade(kit), paper = createWow('parade', kit), sky = createWow('florida', kit), one = band.strike; band.strike = i => i === 100 ? paper.strike() : i === 101 ? sky.strike() : one(i); return [...band.parts, ...paper.parts, ...sky.parts]; },
+    mars: w => wow(w, 'mars'),
     // a flock of books, and the light on the school you picked
     orion: w => { w.play = createVisor({ live, mesh, lights, small, still, shared, rnd, draw }); w.play.calm(kept.orion ?? 0); return w.play.parts; },
     river: w => { w.play = createBooks({ live, mesh, copies, lights, small, still, shared, rnd }); if (kept.river >= 0) w.play.calm(kept.river); return w.play.parts; },

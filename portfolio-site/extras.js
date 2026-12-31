@@ -106,25 +106,37 @@ export function createCap(material) {
 
 // ---------- certificates: the real papers, in a spiral around the rocket ----------
 const PAPER = [[4, 4, 469, 504], [516, 4, 504, 389], [1028, 4, 504, 389], [1540, 4, 504, 389], [4, 516, 504, 389], [516, 516, 504, 356], [1028, 516, 504, 389], [1540, 516, 504, 389], [4, 1028, 504, 389], [516, 1028, 504, 316], [1028, 1028, 504, 301]];
+// the same order as the list in index.html
+const FILES = ['aha-basic-life-support', 'google-it-support', 'google-cybersecurity', 'google-data-analytics', 'google-advanced-data-analytics', 'harvard-crimson-case-competition-2026', 'harvard-law-zero-l', 'harvard-title-ix-training', 'harvard-mental-well-being', 'servsafe-alcohol', 'food-service-employee'];
 export function createCertificates(material, texture) {
-  const group = new T.Group(), cards = [], n = PAPER.length; let turn = 0, wanted = -1, asked = false;
+  const group = new T.Group(), cards = [], n = PAPER.length, sharp = []; let turn = 0, held = 0, asked = false, swing = 0, px = 0, py = 0;
   const mat = material(0xffffff, .55, 0, { envMapIntensity: .8 }), rim = material(0xe9edf1, .5);
   PAPER.forEach(([x, y, w, h], i) => {
     const k = 2.15 / Math.sqrt(w * h) * 1.0, g = new T.BoxGeometry(w * k, h * k, .035), uv = g.attributes.uv;
     for (let j = 16; j < 20; j++) uv.setXY(j, (x + uv.getX(j) * w) / 2048, 1 - (y + (1 - uv.getY(j)) * h) / 1536);
-    const m = new T.Mesh(g, [rim, rim, rim, rim, mat, rim]); m.castShadow = m.receiveShadow = true; m.userData.i = i; m.userData.near = 0; group.add(m); cards.push(m);
+    const m = new T.Mesh(g, [rim, rim, rim, rim, mat, rim]); m.castShadow = m.receiveShadow = true; m.userData = { i, near: 0, w: w * k, h: h * k }; group.add(m); cards.push(m);
   });
+  // the certificate in front gets its own big picture, so every word on it can be read
+  function read(i) {
+    if (sharp[i]) return; sharp[i] = true; const c = cards[i];
+    texture(`img/cert-${FILES[i]}.webp`, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const m = material(0xdcdcdc, .8, 0, { envMapIntensity: .5 }); m.map = t; const g = new T.BoxGeometry(c.userData.w, c.userData.h, .035); c.geometry.dispose(); c.geometry = g; c.material = [rim, rim, rim, rim, m, rim]; });
+  }
+  const A = new T.Vector3(), Q = new T.Quaternion(), R = new T.Quaternion(), E = new T.Euler();
   return {
-    group, cards,
+    group, cards, get held() { return held; },
     load() { if (asked) return; asked = true; texture('img/certs.webp', t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; mat.map = t; mat.needsUpdate = true; }); },
-    focus(i) { wanted = i; },
-    update(dt, show, side, tall) {
-      group.visible = show > .01; if (show > .001) this.load(); if (!group.visible) return;
-      const gap = rad(360 / 5.5), k = 1 - Math.exp(-dt * 4.5);
-      if (wanted >= 0) { let d = (side - wanted * gap - turn) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; turn += d * (dt ? k : 1); } else turn += dt * .16;
+    focus(i) { if (i < 0 || i === held) return; swing = i > held ? 1 : -1; held = i; read(i); read((i + 1) % n); },
+    update(dt, show, side, tall, camera, mx = 0, my = 0) {
+      group.visible = show > .01; if (show > .001) { this.load(); read(held); } if (!group.visible) return;
+      const gap = rad(360 / 5.5), k = 1 - Math.exp(-dt * 3.4), P = camera.projectionMatrix.elements; turn += dt * .16; swing *= Math.exp(-dt * 2.6); px += (mx - px) * (dt ? k : 0); py += (my - py) * (dt ? k : 0);
       cards.forEach((c, i) => {
-        c.userData.near += ((wanted === i ? 1 : 0) - c.userData.near) * (dt ? k : 1); const f = c.userData.near, a = i * gap + turn, r = (tall ? 2.3 : 2.75) + f * 1.5, s = ease(i * .035, i * .035 + .55, show);
-        c.position.set(Math.sin(a) * r * s, ((n - 1) / 2 - i) * .82 * (1 - f * .35), Math.cos(a) * r * s); c.rotation.set(0, a, 0); c.scale.setScalar(Math.max(.001, s * (1 + f * .28)));
+        const u = c.userData; u.near += ((held === i ? 1 : 0) - u.near) * (dt ? k : 1); const f = u.near, a = i * gap + turn, r = tall ? 2.3 : 2.75, s = ease(i * .035, i * .035 + .55, show);
+        c.position.set(Math.sin(a) * r * s, ((n - 1) / 2 - i) * .82, Math.cos(a) * r * s); c.rotation.set(0, a, 0); c.scale.setScalar(Math.max(.001, s)); c.renderOrder = 0;
+        if (f < .002) return;
+        // in front: big, facing you, leaning a little with the mouse. It swings in from the side it came from.
+        const g = f * f * (3 - 2 * f) * ease(.35, 1, show), far = Math.max(u.h * P[5] / (tall ? .74 : 1.12), u.w * P[0] / (tall ? 1.72 : .92)), X = tall ? 0 : .37, Y = tall ? .40 : -.06;
+        A.set((X + P[8]) / P[0] * far, (Y + P[9]) / P[5] * far, -far).applyMatrix4(camera.matrixWorld); c.position.lerp(A, g); c.position.y += Math.sin(g * Math.PI) * .5;
+        E.set(-.06 + py * .16, -.16 + px * .3 + swing * 1.5 * (1 - g), .02); R.setFromEuler(E); Q.copy(camera.quaternion).multiply(R); c.quaternion.slerp(Q, g);
       });
     },
   };

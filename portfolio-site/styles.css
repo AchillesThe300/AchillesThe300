@@ -95,7 +95,7 @@ h3 + .when + p { margin-top: 10px !important; }
 }
 .marks li:nth-child(1) { --i: 0; } .marks li:nth-child(2) { --i: 1; } .marks li:nth-child(3) { --i: 2; } .marks li:nth-child(4) { --i: 3; }
 @keyframes shine { to { background-position: 260% 0; } }
-@keyframes land { from { opacity: 0; transform: translateY(-34px) scale(1.25); } }
+@keyframes land { 0% { transform: none; } 45% { transform: translateY(-14px) scale(1.12); } }
 .facts { margin-top: 24px; }
 .facts li { padding: 14px 0; border-top: 1px solid var(--line); }
 .text .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 32px; max-width: none; }
@@ -287,3 +287,31 @@ dt { font-weight: 600; } dd { color: var(--soft); }
 .text #crew li { border-color: var(--line); } .text #crew button { color: rgb(11 20 32 / .70); } .text #crew button:hover, .text #crew .on button, .text #crew a { color: #0b1420; }
 @media (max-width: 819px) { .text #crew button { background: rgb(11 20 32 / .08); } .text #crew .on button { background: #0b1420; color: #fff; } }
 @media (min-width: 820px) and (max-width: 1080px) { header { grid-template-columns: auto 1fr auto; } header nav { justify-self: center; gap: 15px; } header nav a { font-size: 15px; } header a[download] { white-space: nowrap; padding-inline: 13px; font-size: 15px; } #hands-on .text > p, #seen { max-width: 38vw; } }
+
+/* the glass button in the picture */
+#wow { position: fixed; z-index: 4; left: 69%; bottom: 30px; transform: translateX(-50%) translateY(10px); min-height: 56px; padding: 0 28px; border: 1.5px solid rgb(255 255 255 / .75); border-radius: 28px; background: rgb(12 16 28 / .52); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); color: #fff; font-size: 18px; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity .4s, transform .4s var(--ease), visibility .4s, background-color .2s, color .2s; }
+#wow.on { opacity: 1; visibility: visible; transform: translateX(-50%); } @media (hover: hover) { #wow:hover { background: #fff; color: #0b1626; } } #wow:active { transform: translateX(-50%) scale(.95); } .flat #wow, #wow[hidden] { display: none; }
+body:has(#wow.on) #hint { bottom: 100px; }
+
+/* the tour: only the picture, one big line and three small buttons */
+.watch { margin: 0; } @media (min-width: 820px) and (min-aspect-ratio: 19/20) { .hero .watch { position: absolute; left: 50%; bottom: clamp(20px, 4vh, 44px); transform: translateX(-50%); z-index: 1; } .hero .lead, .hero .resumes { grid-row: 1; } } #watch { gap: 12px; min-height: 54px; padding: 0 28px 0 24px; border: 0; border-radius: 27px; background: #0b1626; color: #fff; font-size: 18px; box-shadow: 0 14px 34px -12px rgb(11 22 38 / .7); transition: transform .25s var(--ease), background-color .2s; } #watch:hover { transform: scale(1.05); background: var(--signal); } .flat .watch { display: none; }
+#tour { position: fixed; z-index: 4; inset: auto 0 0; padding: 0 var(--gutter) 34px; color: #fff; } #tour[hidden] { display: none; }
+#tour::before { content: ""; position: absolute; z-index: -1; inset: -34svh 0 0; pointer-events: none; background: linear-gradient(transparent, rgb(3 6 14 / .34) 45%, rgb(3 6 14 / .82)); }
+#tour .say { margin: 0 0 24px; max-width: 17em; font-size: clamp(34px, 4.3vw, 68px); line-height: 1.06; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; text-shadow: 0 2px 26px rgb(3 6 14 / .6); } #tour .say.in { animation: say .9s .25s both var(--ease); }
+@keyframes say { from { opacity: 0; clip-path: inset(0 100% -20% 0); } to { opacity: 1; clip-path: inset(0 0 -20% 0); } }
+#tour .bars { display: flex; gap: 6px; margin-bottom: 16px; } #tour .bars i { flex: 1; height: 4px; border-radius: 2px; background: rgb(255 255 255 / .28); overflow: hidden; } #tour .bars u { display: block; height: 100%; border-radius: 2px; background: #fff; transform-origin: 0 50%; transform: scaleX(0); }
+#tour .keys { display: flex; gap: 10px; margin: 0; } #tour button { min-height: 46px; padding: 0 20px; border: 1.5px solid rgb(255 255 255 / .6); background: rgb(8 12 22 / .35); color: #fff; font-size: 16px; } #tour button:hover { background: #fff; color: #0b1626; }
+.touring main .text, .touring nav, .touring #wow, .touring #hint, .touring #tags, .touring .credit, .touring #pin { opacity: 0 !important; visibility: hidden !important; pointer-events: none; } .touring main .text { transition: opacity .3s; } .touring header { color: #fff; }
+
+/* certificates: one in front, the others as a strip */
+.js:not(.flat) .which { margin-top: 22px; min-height: 4.3em; } .which b { display: block; font-size: clamp(23px, 2.1vw, 32px); font-weight: 600; line-height: 1.16; letter-spacing: -.025em; } .which span { display: block; margin-top: 6px; color: var(--soft); font-size: 17px; }
+.text .turner { margin-top: 16px; gap: 10px; } .turner .round { width: 52px; padding: 0; justify-content: center; border-radius: 26px; } .turner span { margin-left: 6px; color: var(--soft); } .flat .which, .flat .turner { display: none; }
+.js:not(.flat) .wall { grid-template-columns: repeat(6, 1fr); gap: 10px; max-width: 470px; margin-top: 24px; } .js:not(.flat) .wall b, .js:not(.flat) .wall .from { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .js:not(.flat) .wall a { position: relative; border-radius: 7px; } .js:not(.flat) .wall img { aspect-ratio: 1.29; object-fit: cover; object-position: 50% 30%; opacity: .72; } .js:not(.flat) .wall a:hover img { opacity: 1; }
+.js:not(.flat) .wall [aria-current] img { opacity: 1; outline: 3px solid var(--signal); outline-offset: 2px; }
+@media (max-width: 819px), (max-aspect-ratio: 19/20) {
+  #wow { left: 50%; bottom: 40svh; min-height: 48px; padding: 0 22px; font-size: 16px; z-index: 3; } .watch { margin: 18px 0 0; } #watch { width: 100%; justify-content: center; } .text .watch + .acts { margin-top: 10px; }
+  #tour { padding-bottom: 22px; } #tour .say { font-size: clamp(31px, 9vw, 54px); margin-bottom: 20px; } #tour .keys button { flex: 1; justify-content: center; }
+  .js:not(.flat) .which { margin-top: 12px; min-height: 0; } .which b { font-size: 21px; } .which span { font-size: 16px; } .js:not(.flat) .wall { max-width: none; gap: 8px; margin-top: 16px; } .text .turner .round { flex: 0 0 52px; }
+}
+@media (max-height: 700px) and (min-width: 820px) { #orbit button, #seen button { padding-block: 7px 8px; } .text #orbit { margin-top: 14px; } #tour { padding-bottom: 24px; } #wow { bottom: 22px; min-height: 50px; } }
+@media (prefers-reduced-motion: reduce) { #tour .say.in { animation: none; } }
