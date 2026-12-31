@@ -2,6 +2,7 @@
 // knows how far away everything is, so near things slide past far things when you move. Rain, steam, fire and lights are live.
 import * as T from './vendor/three/three.module.min.js';
 import { createParade } from './parade.js';
+import { createBooks } from './books.js';
 
 const rad = d => d * Math.PI / 180, mix = (a, b, t) => a + (b - a) * t;
 const ease = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
@@ -16,6 +17,7 @@ const PLACE = {
   gpu:   { file: 'chip', step: 1.1, zoom: .98, tip: 5, tallZoom: 1.45, tallTip: -4 },
   google:{ file: 'campus', step: .9, zoom: 1.2, tip: 14, tallZoom: 1.75, tallTip: 4 },
   parade:{ file: 'street', step: .5, zoom: .92, tip: 7, tallZoom: 1.2, tallTip: 2 },
+  river: { file: 'books', step: .9, zoom: .96, tip: 9, tallZoom: 1.3, tallTip: 9 },
   phone: { file: 'hospital', step: .16, zoom: .92, tip: 4, tallZoom: 1.14, tallTip: 7, steam: [[.70, -.44, -.92, .16, .28]] },
 };
 
@@ -33,7 +35,7 @@ const TRAILS = [[[1.95,-1.55,-17.53],[1.95,5.36,-17.53],[1.44,9.82,-24.47],[0.71
 export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(70, 1, .05, 200);
   const shared = { toShip: { value: new T.Matrix4() }, eyeAt: { value: new T.Vector3() }, bay: { value: 0 }, show: { value: 0 }, view: { value: new T.Vector2(1, 1) }, time: { value: 0 }, size: { value: 1 }, pick: { value: -1 }, sent: { value: 0 } };
-  const made = {}, most = small ? 2 : 3; let order = 0;
+  const kept = {}, made = {}, most = small ? 2 : 3; let order = 0;
   const live = (vertexShader, fragmentShader, uniforms = {}, more = {}) => new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, vertexShader, fragmentShader: OPENING + fragmentShader, uniforms: { ...shared, ...uniforms }, ...more });
   const quad = new T.PlaneGeometry(1, 1);
   const copies = (shape, n, attrs) => { const g = new T.InstancedBufferGeometry(); g.setIndex(shape.index.clone()); for (const k in shape.attributes) g.setAttribute(k, shape.attributes[k].clone()); for (const k in attrs) g.setAttribute(k, new T.InstancedBufferAttribute(new Float32Array(attrs[k][0]), attrs[k][1])); g.instanceCount = n; return g; };
@@ -151,7 +153,9 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
     // data runs along the wires into the chip, and out again
     gpu: () => { const out = [], y = -8.52, C = [[.45, 1.5, .55], [.25, 1.4, .9], [.9, 1.6, .5]]; for (let q = -14; q <= 14; q++) { const a = q * .62, b = q * 1.18, z = 9.5 + Math.abs(q) * .72, p = [[a, y, -3], [a, y, -z], [b, y, -(z + Math.abs(b - a))], [b, y, -24.5]]; out.push([q % 2 ? p : p.reverse(), C[(q + 14) % 3], q % 3 ? .12 : .2, span(7, 15), rnd()]); } return [roads(out)]; },
     // confetti, fireworks, and a band that plays when you click it
-    parade: w => (w.band = createParade({ live, mesh, copies, quad, lights, small, still, shared, rnd })).parts,
+    parade: w => (w.play = createParade({ live, mesh, copies, quad, lights, small, still, shared, rnd })).parts,
+    // a flock of books, and the light on the school you picked
+    river: w => { w.play = createBooks({ live, mesh, copies, lights, small, still, shared, rnd }); if (kept.river >= 0) w.play.calm(kept.river); return w.play.parts; },
     // every app climbs into the night on its own trail, and drops sparks
     google: () => [launches(TRAILS), drift(TRAILS.flatMap(p => Array.from({ length: small ? 3 : 6 }, () => { const [x, y, z] = p[3]; return [[x, y, z], [x + span(-.5, .5), y - span(1.4, 3.2), z + span(-.4, .4)], [2., span(.6, 1.1), .25], span(.05, .11), span(.35, .7), rnd(), .05]; })))],
   };
@@ -170,7 +174,7 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
       const raw = Uint8Array.from(atob(j.far), c => c.charCodeAt(0)), q = new Uint16Array(raw.buffer), pos = new Float32Array(j.w * j.h * 3), uv = new Float32Array(j.w * j.h * 2), idx = new Uint32Array((j.w - 1) * (j.h - 1) * 6);
       let k = 0; for (let y = 0; y < j.h; y++) for (let x = 0; x < j.w; x++) { const i = y * j.w + x, u = x / (j.w - 1), v = y / (j.h - 1), r = 1 / Math.max(q[i] / 65535 * j.most, 1 / 70), d = way(u, v, r); pos.set(d, i * 3); uv[i * 2] = u; uv[i * 2 + 1] = v; if (x < j.w - 1 && y < j.h - 1) { idx.set([i, i + j.w, i + 1, i + 1, i + j.w, i + j.w + 1], k); k += 6; } }
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(new T.BufferAttribute(idx, 1));
-      w.group.add(mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, uniforms: { ...shared, ...w.uniforms, warm: { value: { phone: .10, pho: .14, wok: .05, gpu: .34, mars: .24, google: .06, parade: .08 }[name] } },
+      w.group.add(mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, uniforms: { ...shared, ...w.uniforms, warm: { value: { phone: .10, pho: .14, wok: .05, gpu: .34, mars: .24, google: .06, parade: .08, river: .06 }[name] } },
         vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
         fragmentShader: `${OPENING} varying vec2 u; uniform sampler2D map, near; uniform vec4 box; uniform float warm, sharp; void main(){ float r, w = opening(r); if (w < .002) discard; vec3 c = texture2D(map, u).rgb;
           vec2 q = (u - box.xy) / (box.zw - box.xy), k = smoothstep(vec2(0.), vec2(.05), q) * smoothstep(vec2(0.), vec2(.05), 1. - q); if (sharp * k.x * k.y > 0.) c = mix(c, texture2D(near, q).rgb, sharp * k.x * k.y);
@@ -199,9 +203,9 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
     async soon(names) { for (const n of names) { if (made[n] || ahead.has(n)) continue; ahead.add(n); const f = PLACE[n].file || n; for (const q of [`${f}.json`, `${f}.webp`, ...(f === n ? [] : [`${f}-near${small ? '-phone' : ''}.webp`])]) await fetch(`worlds/${q}`, { priority: 'low' }).then(r => r.blob()).catch(() => {}); } },
     // which hospital room is under the pointer, or -1
     room(x, y) { const w = made.phone; if (!w?.group.visible || shared.show.value < .9) return -1; P.set(x * 2 - 1, 1 - y * 2, .5).unproject(camera).sub(camera.position); if (P.z > -.01) return -1; const t = (-13.2 - camera.position.z) / P.z, a = camera.position.x + P.x * t, b = camera.position.y + P.y * t; return ROOM.findIndex(([c, d]) => Math.abs(a - c) < 1.62 && Math.abs(b - d) < 1.36); },
-    // the band in the parade: who is under the pointer, who gets the light, and who plays
-    player(x, y) { const w = made.parade; return w?.band && w.group.visible && shared.show.value > .9 ? w.band.hit(x, y, camera) : -1; },
-    point(i) { made.parade?.band?.point(i); }, strike(i) { made.parade?.band?.strike(i); draw(); if (still) setTimeout(draw, 1250); },
+    // the things you can click in a world (the band, the books): which one is under the pointer, which one gets the light, and which one goes
+    thing(name, x, y) { const w = made[name]; return w?.play && w.group.visible && shared.show.value > .9 ? w.play.hit(x, y, camera) : -1; },
+    point(name, i) { made[name]?.play?.point(i); }, strike(name, i, quiet) { kept[name] = i; const p = made[name]?.play; if (!p) return; quiet && p.calm ? p.calm(i) : p.strike(i); draw(); if (still) setTimeout(draw, 1250); },
     call(i) { shared.pick.value = i; shared.sent.value = still ? 2 : shared.time.value; draw(); },      // light one line from the phone, or none with -1
     // main: the outside camera. ship: the rocket's place. inside: 0 outside the glass, 1 inside. eye: where to stand and look.
     // Answers how much of the screen the world covers: 0 nothing, 1 a part, 2 all of it.

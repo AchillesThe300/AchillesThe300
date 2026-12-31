@@ -4,6 +4,7 @@ import { createSound } from './sound.js';
 import { createGame, createDesk } from './game.js';
 import { createWall } from './windows.js';
 import { BAND } from './parade.js';
+import { facing } from './books.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -103,18 +104,23 @@ if (inPreview) document.addEventListener('click', e => {
   e.preventDefault(); fetch(a.href).then(q => { if (!q.ok) throw q; return q.blob(); }).then(data => saver.save({ filename: file, data })).catch(err => { if (err?.code !== 'declined' && err?.code !== 'rate_limited') web(); });
 });
 
-// Skills: the open row and the satellite in front are always the same one. It moves on by itself until somebody picks.
-const skills = $$('#orbit li'); let skill = 0, chosen = false;
-function pickSkill(i, mine = true) {
-  if (mine) chosen = true; skill = (i + skills.length) % skills.length; skills.forEach((li, k) => { const on = k === skill, box = li.lastElementChild; li.classList.toggle('on', on); li.firstElementChild.setAttribute('aria-expanded', on); box.style.height = on ? box.scrollHeight + 'px' : ''; }); view?.skill(skill);
+// A list with one open row. go(row, number, mine): what the 3D does with it. every: how many milliseconds until it moves on by itself, until somebody picks.
+function rows(list, go, every) {
+  const all = [...list.children]; let now = 0, chosen = false;
+  const pick = (i, mine = true) => { if (mine) chosen = true; now = (i + all.length) % all.length; all.forEach((li, k) => { const on = k === now, box = li.lastElementChild; li.classList.toggle('on', on); li.firstElementChild.setAttribute('aria-expanded', on); box.style.height = on ? box.scrollHeight + 'px' : ''; }); go(all[now], now, mine); };
+  all.forEach((li, i) => li.firstElementChild.addEventListener('click', () => pick(i)));
+  if (every && !still) { let there = false; new IntersectionObserver(([e]) => there = e.isIntersecting, { threshold: .6 }).observe(list); setInterval(() => { if (there && !chosen && !document.hidden) pick(now + 1, false); }, every); }
+  return Object.assign(pick, { all });
 }
-skills.forEach((li, i) => li.firstElementChild.addEventListener('click', () => pickSkill(i)));
-if (!still) { let there = false; new IntersectionObserver(([e]) => there = e.isIntersecting, { threshold: .6 }).observe($('#orbit')); setInterval(() => { if (there && !chosen && !document.hidden) pickSkill(skill + 1, false); }, 5200); }
+// Skills: the open row and the satellite in front are always the same one
+const pickSkill = rows($('#orbit'), (li, i) => view?.skill(i), 5200), skills = pickSkill.all;
+// Schools: the open row turns you to that school's book, lights it up and sends small books into the air
+const pickSchool = rows($('#schools'), li => { const i = +li.dataset.book; view?.strike('river', i); view?.face(facing[i]); }), schools = pickSchool.all;
 
 // Music: a click on a player plays one note. The button lets the whole band play the start of an old song that belongs to everybody.
 const SONG = [[0, 1], [2, 1], [3, 1], [4, 5], [0, 1], [2, 1], [3, 1], [4, 5], [0, 1], [2, 1], [3, 1], [4, 2], [2, 2], [0, 2], [2, 2], [1, 5], [2, 1], [2, 1], [1, 1], [0, 3], [0, 1], [2, 2], [4, 2], [4, 1], [3, 4], [2, 1], [3, 1], [4, 2], [2, 2], [0, 2], [1, 2], [0, 4]];     // which note (0 is C), and how many beats
 const bandButton = $('#band'), BEAT = .27; let song = [];
-function strike(i, long) { const p = BAND[i]; if (!p) return; sound.note(p.plays, p.note, long); view?.strike(i); }
+function strike(i, long) { const p = BAND[i]; if (!p) return; sound.note(p.plays, p.note, long); view?.strike('parade', i); }
 function stopBand() { song.forEach(clearTimeout); song = []; bandButton.textContent = 'Play the whole band'; }
 function playBand() {
   stopBand(); bandButton.textContent = 'Stop the band'; let t = .05; const at = (when, go) => song.push(setTimeout(go, when * 1000)), voice = n => BAND.findIndex(p => p.note === n && !/bass|snare/.test(p.plays));
@@ -169,16 +175,17 @@ document.fonts?.ready.then(() => { measure(); update(); });
 try {
   view = createScene($('#sky'), { still, guest, onSky, pin: $('#pin'), hint, flash: $('#flash'), tags: Object.fromEntries($$('#tags a').map(a => [a.dataset.bay, a])), onProgress: p => $('#load').style.setProperty('--done', p) });
   view.skills(skills.map(li => ({ name: li.firstElementChild.textContent, skills: [...li.querySelectorAll('span')].map(s => s.textContent) })));
-  update(); await document.fonts?.load('600 40px "Host Grotesk"').catch(() => {}); await view.load();
+  view.strike('river', 2, true); update(); await document.fonts?.load('600 40px "Host Grotesk"').catch(() => {}); await view.load();
   document.documentElement.classList.add('ready'); update(); ahead(); view.start({ intro: page.id === 'home' && scrollY < 40, full: first() });
   const SPOT = { pho: '#pho-saigon', wok: '#golden-wok', mars: '#wall-life', gpu: '#gpu-cloud', google: '#google-developer-groups', phone: '#experience' };
+  const click = { parade: i => strike(i, .55), river: i => { pickSchool(schools.findIndex(li => +li.dataset.book === i)); sound.play('yes'); } };
   const free = e => !e.target.closest('a, button, .text, header, dialog');
-  const over = e => { if (!free(e)) return {}; const cert = view.certAt(e.clientX, e.clientY); const sat = view.skillAt(e.clientX, e.clientY); if (sat >= 0) return { sat }; const player = view.playerAt(e.clientX, e.clientY); if (player >= 0) return { player }; const room = desk.on ? view.roomAt(e.clientX, e.clientY) : -1; return cert >= 0 ? { cert } : room >= 0 ? { room } : { bay: view.bayAt(e.clientX, e.clientY) }; };
+  const over = e => { if (!free(e)) return {}; const cert = view.certAt(e.clientX, e.clientY); const sat = view.skillAt(e.clientX, e.clientY); if (sat >= 0) return { sat }; const thing = view.thingAt(e.clientX, e.clientY); if (thing >= 0) return { thing }; const room = desk.on ? view.roomAt(e.clientX, e.clientY) : -1; return cert >= 0 ? { cert } : room >= 0 ? { room } : { bay: view.bayAt(e.clientX, e.clientY) }; };
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return; if (view.dragging) { document.body.style.cursor = 'grabbing'; return; }
-    const o = over(e), tag = e.target.closest('#tags a'); document.body.style.cursor = o.bay || o.cert >= 0 || o.room >= 0 || o.sat >= 0 || o.player >= 0 ? 'pointer' : ''; view.hover(o.bay || tag?.dataset.bay || null); view.point(o.player ?? -1); $$('#tags a').forEach(a => a.classList.toggle('hot', a.dataset.bay === o.bay));
+    const o = over(e), tag = e.target.closest('#tags a'); document.body.style.cursor = o.bay || o.cert >= 0 || o.room >= 0 || o.sat >= 0 || o.thing >= 0 ? 'pointer' : ''; view.hover(o.bay || tag?.dataset.bay || null); view.point(o.thing ?? -1); $$('#tags a').forEach(a => a.classList.toggle('hot', a.dataset.bay === o.bay));
   }, { passive: true });
-  addEventListener('click', e => { if (view.dragged) return; const o = over(e); if (getSelection().toString()) return; if (o.cert >= 0) showPaper(o.cert); else if (o.player >= 0) strike(o.player, .55); else if (o.sat >= 0) { pickSkill(o.sat); sound.play('yes'); } else if (o.room >= 0) { desk.pick(o.room); sound.play('yes'); } else if (o.bay) into(o.bay); });
+  addEventListener('click', e => { if (view.dragged) return; const o = over(e); if (getSelection().toString()) return; if (o.cert >= 0) showPaper(o.cert); else if (o.thing >= 0) click[view.world]?.(o.thing); else if (o.sat >= 0) { pickSkill(o.sat); sound.play('yes'); } else if (o.room >= 0) { desk.pick(o.room); sound.play('yes'); } else if (o.bay) into(o.bay); });
   // a click on a glass world flies into it, and the page jumps to its section behind the picture
   const into = bay => { const go = () => { document.body.classList.remove('diving'); leap = true; history.pushState(null, '', SPOT[bay]); show(SPOT[bay]); leap = false; }; if (view.dive(bay, go)) { document.body.classList.add('diving'); view.hover(null); sound.play?.('yes'); } else location.hash = SPOT[bay]; };
   $('#tags').addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); into(a.dataset.bay); });
