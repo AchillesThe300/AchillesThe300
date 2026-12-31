@@ -14,7 +14,7 @@ const PLACE = {
   wok:   { step: .22, tip: -5, steam: [[-1.45, .02, -2.93, 1.1, .75], [0, .02, -2.93, 1.1, .75], [1.45, .02, -2.93, 1.1, .75]], fire: [[-1.45, -.70, -2.93], [0, -.70, -2.93], [1.45, -.70, -2.93]] },
   gpu:   { step: .45, tip: -4 },
   google:{ step: .34, tip: -7 },
-  phone: { step: .13, tip: -9, steam: [[.70, -.42, -.95, .16, .28]] },
+  phone: { file: 'hospital', step: .16, zoom: .92, tip: 4, tallZoom: 1.14, tallTip: 7, steam: [[.70, -.44, -.92, .16, .28]] },
 };
 
 // Only what is inside the window's opening shows. Every world material shares this.
@@ -26,7 +26,7 @@ const OPENING = `
     return smoothstep(.006, -.012, rim) * step(0., h.z) * show;
   }`;
 
-export function createWorlds(renderer, { small, still, puffs, draw }) {
+export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(70, 1, .05, 200);
   const shared = { toShip: { value: new T.Matrix4() }, eyeAt: { value: new T.Vector3() }, bay: { value: 0 }, show: { value: 0 }, view: { value: new T.Vector2(1, 1) }, time: { value: 0 }, size: { value: 1 }, pick: { value: -1 }, sent: { value: 0 } };
   const made = {}, most = small ? 2 : 3; let order = 0;
@@ -85,21 +85,37 @@ export function createWorlds(renderer, { small, still, puffs, draw }) {
           float on = how.y < .5 ? step(.45, h(floor(time * (3. + 5. * how.z)) + how.z * 91.)) : how.y < 1.5 ? pow(max(0., sin(time * 7.5 + how.z * 3.1416)), 3.) : how.y < 2.5 ? .45 + .55 * sin(time * 1.4 + how.z * 6.283) : .22 + .95 * pow(.5 + .5 * sin(time * 2.6 - how.z * 6.283), 3.); c = tint * on; }`,
       `varying vec3 c; void main(){ float r, w = opening(r), d = length(gl_PointCoord - .5) * 2.; gl_FragColor = vec4(c * (pow(max(0., 1. - d), 2.2) * .9 + smoothstep(.30, .12, d) * .9) * w, 1.); }`), {}); o.frustumCulled = false; o.renderOrder = 4; return o;
   }
-  // fifty calls a day: a light runs from the phone to the part of the hospital that needs it
+  // fifty calls a day: a light runs from the phone into the room that needs it, and the room lights up when the call lands
+  const ROOM = [[0, 1], [4, 0], [2, 1], [1, 1], [1, 0], [1, 2], [4, 1], [3, 1], [3, 0], [0, 2]].map(([c, f]) => [-6.8 + 3.4 * c, -3.5 + 3 * f + 1.38 - 1.32]);   // radiology, pharmacy, code team, surgery, emergency, maternity, security, laboratory, patient information, children
   function calls() {
-    const from = [0, -.36, -.98], to = [[-15, 6, -50], [-6, 9.5, -50], [1, 13, -50], [-20, 2, -50], [-8, -1.2, -38], [-33, 8, -47], [14, 3, -56], [24, 4.5, -56], [6.2, 8, -51], [-11, 13, -50]], steps = 60, pos = [], idx = [], f = [], c = [], s = [];
+    const from = [0, -.36, -.98], steps = 60, pos = [], idx = [], f = [], c = [], s = [], group = new T.Group(), timing = `float head = fract(k.x + time * k.y) * 1.5, mine = step(abs(k.x * 10. - pick), .5), free = step(pick, -.5);`;
     for (let i = 0; i <= steps; i++) { pos.push(i / steps, -1, 0, i / steps, 1, 0); if (i < steps) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); } const strip = new T.BufferGeometry(); strip.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); strip.setIndex(idx);
-    to.forEach((p, i) => { f.push(...from); c.push(...p); s.push(i / to.length, .13 + rnd() * .07); });
-    return mesh(copies(strip, to.length, { f: [f, 3], c: [c, 3], s: [s, 2] }), live(
-      `attribute vec3 f, c; attribute vec2 s; uniform vec2 view; uniform float pick; varying float t, e; varying vec2 k; vec3 at(float t){ float q = 1. - t; vec3 b = vec3(f.x + c.x * .012, .10, -2.2), g = vec3(c.x * .45, max(1.8, c.y * .6), -22.); return f*q*q*q + b*3.*q*q*t + g*3.*q*t*t + c*t*t*t; }
-        void main(){ t = position.x * position.x * .4 + position.x * .6; e = position.y; k = s; vec4 p = projectionMatrix * viewMatrix * vec4(at(t), 1.), q = projectionMatrix * viewMatrix * vec4(at(t + .01), 1.); vec2 d = normalize((q.xy / q.w - p.xy / p.w) * view + 1e-5); p.xy += vec2(-d.y, d.x) * e * (2.6 + 4. * step(abs(s.x * 10. - pick), .5)) / view * 2. * p.w; gl_Position = p; }`,
-      `varying float t, e; varying vec2 k; uniform float time, pick, sent; void main(){ float r, w = opening(r), head = fract(k.x + time * k.y) * 1.5, d = head - t, run = d > 0. ? exp(-d * 9.) : exp(d * 90.);
-        float mine = step(abs(k.x * 10. - pick), .5), far = (time - sent) * 1.7 - t, lit = far > 0. ? .9 + 2.6 * exp(-far * 5.) : 0.; vec3 tint = mix(vec3(1.5,.62,.20), vec3(.45,1.7,.85), mine); run = mix(run * (pick < -.5 ? 1. : .12), lit, mine);
-        gl_FragColor = vec4(tint * (1. - e * e) * (.07 + run) * smoothstep(0., .02, t) * (1. - smoothstep(.96, 1., t)) * w, 1.); }`), 5);
+    ROOM.forEach(([x, y], i) => { f.push(...from); c.push(x, y, -13.6); s.push(i / ROOM.length, .15 + rnd() * .07); });
+    group.add(mesh(copies(strip, ROOM.length, { f: [f, 3], c: [c, 3], s: [s, 2] }), live(
+      `attribute vec3 f, c; attribute vec2 s; uniform vec2 view; uniform float pick; varying float t, e; varying vec2 k; vec3 at(float t){ float q = 1. - t; vec3 b = vec3(c.x * .16, .75, -2.4), g = vec3(c.x * .86, c.y + 1.9, -10.); return f*q*q*q + b*3.*q*q*t + g*3.*q*t*t + c*t*t*t; }
+        void main(){ t = position.x * position.x * .4 + position.x * .6; e = position.y; k = s; vec4 p = projectionMatrix * viewMatrix * vec4(at(t), 1.), q = projectionMatrix * viewMatrix * vec4(at(t + .01), 1.); vec2 d = normalize((q.xy / q.w - p.xy / p.w) * view + 1e-5); p.xy += vec2(-d.y, d.x) * e * (3.2 + 2.2 * step(abs(s.x * 10. - pick), .5)) / view * 2. * p.w; gl_Position = p; }`,
+      `varying float t, e; varying vec2 k; uniform float time, pick, sent; void main(){ ${timing} float r, w = opening(r), d = head - t, run = d > 0. ? exp(-d * 7.) : exp(d * 90.);
+        float far = (time - sent) * 1.7 - t, lit = far > 0. ? .9 + 2.6 * exp(-far * 5.) : 0.; vec3 tint = mix(vec3(1.7,.60,.16), vec3(.45,1.7,.85), mine); run = mix(run * (free > .5 ? 1.25 : .10), lit, mine);
+        float core = 1. - smoothstep(.18, .42, abs(e)); gl_FragColor = vec4(tint * ((1. - e * e) * .55 + core * .8) * (.05 + run) * smoothstep(0., .02, t) * w, 1.); }`), 5));
+    const at = [], how = []; ROOM.forEach(([x, y], i) => { at.push(x, y, -13.0); how.push(s[i * 2], s[i * 2 + 1]); });
+    group.add(mesh(copies(quad, ROOM.length, { at: [at, 3], s: [how, 2] }), live(
+      `attribute vec3 at; attribute vec2 s; varying vec2 p, k; void main(){ p = position.xy * 2.; k = s; gl_Position = projectionMatrix * viewMatrix * vec4(at + vec3(position.x * 3.24, position.y * 2.72, 0.), 1.); }`,
+      `varying vec2 p, k; uniform float time, pick, sent; void main(){ ${timing} float r, w = opening(r), d = head - 1., land = d > 0. ? exp(-d * 7.) : 0., since = (time - sent) - .62, on = since > 0. ? .42 + .8 * exp(-since * 3.) : 0.; vec2 q = 1. - smoothstep(vec2(.90, .86), vec2(1.), abs(p)); float edge = 1. - smoothstep(0., .16, min((1. - abs(p.x)) * 1.2, 1. - abs(p.y)));
+        float a = mix(land * free * .62, on, mine); vec3 tint = mix(vec3(1.,.50,.16), vec3(.30,1.,.55), mine); gl_FragColor = vec4(tint * a * (.42 + edge * .9) * max(q.x * q.y, edge * .5) * w, 1.); }`), 4));
+    return group;
+  }
+  // the letters on the hospital's roof. A link made for one employer (?for=Name) writes that name here.
+  function roof(words) {
+    const c = document.createElement('canvas'), g = c.getContext('2d'), map = new T.CanvasTexture(c); c.width = small ? 1024 : 2048; c.height = c.width / 8; map.colorSpace = T.NoColorSpace; map.generateMipmaps = true; map.anisotropy = 4;
+    const write = () => { const h = c.height; let size = h * .78; g.font = `700 ${size}px "Host Grotesk", sans-serif`; size *= Math.min(1, c.width * .93 / g.measureText(words).width); g.font = `700 ${size}px "Host Grotesk", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, c.width, h); g.globalCompositeOperation = 'lighter';
+      g.fillStyle = '#00f'; g.shadowColor = '#00f'; g.shadowBlur = h * .16; g.fillText(words, c.width / 2, h * .53); g.fillText(words, c.width / 2, h * .53); g.shadowBlur = 0; g.fillStyle = '#f00'; g.fillText(words, c.width / 2, h * .53); map.needsUpdate = true; draw(); };
+    write(); document.fonts?.load('700 40px "Host Grotesk"').then(write).catch(() => {});
+    const m = mesh(new T.PlaneGeometry(10.6, 1.325), live('varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+      `uniform sampler2D map; uniform float time; varying vec2 u; void main(){ float r, w = opening(r); vec4 t = texture2D(map, u); float on = .94 + .06 * sin(time * 2.1 + u.x * 9.); gl_FragColor = vec4((vec3(1.,.93,.82) * t.r * 1.25 + vec3(1.,.36,.07) * t.b * .85) * on * w, 1.); }`, { map: { value: map } }), 6); m.position.set(0, 4.84, -13.0); m.scale.setScalar(.953); return m;
   }
   // the heartbeat line on the alarm screen: a = where the screen stands around you, r = how far away
   function heartbeat() {
-    const a = .62, r = 1.34, w = .74, h = w * 760 / 1280, m = mesh(new T.PlaneGeometry(w * 1224 / 1280, w * 180 / 1280), live(
+    const a = .86, r = 1.28, w = .74, h = w * 760 / 1280, m = mesh(new T.PlaneGeometry(w * 1224 / 1280, w * 180 / 1280), live(
       'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
       `varying vec2 u; uniform float time; float beat(float x){ x = fract(x); return .10 * exp(-pow((x - .22) * 26., 2.)) - .12 * exp(-pow((x - .34) * 70., 2.)) + .78 * exp(-pow((x - .37) * 74., 2.)) - .22 * exp(-pow((x - .405) * 70., 2.)) + .17 * exp(-pow((x - .60) * 16., 2.)); }
         void main(){ float r, w = opening(r), x = u.x * 3.4, now = fract(time * .24), y = .30 + beat(x) * .8, s = (beat(x + .012) - beat(x - .012)) * .8 / (.024 / 3.4) * .147, d = abs(u.y - y) / sqrt(1. + s * s * .9), old = fract(now - u.x); vec3 c = vec3(.15,1.,.55) * (smoothstep(.035, .010, d) + .35 * exp(-d * 26.)) * pow(1. - old, 1.3); c += vec3(.02,.10,.06) * (step(.96, fract(u.x * 24.)) + step(.94, fract(u.y * 5.))) * .5; gl_FragColor = vec4(c * w, 1.); }`), 4);
@@ -128,7 +144,8 @@ export function createWorlds(renderer, { small, still, puffs, draw }) {
           c *= mix(.55, 1., smoothstep(0., -.10, r)) * smoothstep(0., .012, u.x) * smoothstep(1., .988, u.x); gl_FragColor = vec4(c, w); }` }), 0));
       if (p.steam) w.group.add(steam(p.steam)); if (p.fire) w.group.add(fire(p.fire));
       if (name === 'pho') w.group.add(rings(), rain()); if (name === 'mars') { const wheel = []; for (let i = 0; i < 64; i++) { const a = i * Math.PI / 32, x = 9.4 * Math.cos(a), t = .42; wheel.push([27 + x * Math.cos(t) + .9 * Math.sin(t), 11.4 + 9.4 * Math.sin(a) - 1.61, -(49 + x * Math.sin(t) - .9 * Math.cos(t)), 1.7, .74, .26, .95, 3, i * 4 / 64]); } w.group.add(dust(), lights(wheel)); }
-      if (name === 'phone') { const a = [Math.cos(.12), Math.sin(.12)], bar = (x, y, z) => [x, z - 1.32, -(y + .02)], G = -3.6; w.group.add(calls(), heartbeat(), lights([[...bar(-5.5 + a[0] - .55 * -a[1], 32 + a[1] - .55 * a[0], G + 2.95), 1.4, .12, .10, 2.2, 1, 0], [...bar(-5.5 + a[0] + .55 * -a[1], 32 + a[1] + .55 * a[0], G + 2.95), .2, .42, 1.6, 2.2, 1, 1], [.137, -.375, -.99, 1.5, .55, .15, .11, 2, 0]])); }
+      if (name === 'phone') { const city = []; for (let i = 0; i < 26; i++) { const q = -1.5 + rnd() * 3; if (Math.abs(q) > .62) city.push([60 * Math.sin(q), -3 + rnd() * 7, -60 * Math.cos(q), 1., .66, .32, .8, 2, rnd()]); }
+        w.group.add(calls(), heartbeat(), roof(guest || 'Your Hospital'), lights([[-6.44, -3.10, -14.16, 1.6, .10, .08, 1.7, 1, 0], [-6.44, -3.10, -14.88, .16, .42, 1.8, 1.7, 1, 1], [-13.4, -2.77, -8.62, 1.6, .10, .08, 2.4, 1, 0], [-13.4, -2.77, -9.62, .16, .42, 1.8, 2.4, 1, 1], [-1.35, .62, -16.6, .14, .36, 1.7, 2.6, 1, 0], [1.35, .62, -16.6, .14, .36, 1.7, 2.6, 1, 1], [-6.7, 7.35, -15.02, 1.7, .10, .06, 1.6, 2, 0], [9.6, 5.9, -15.1, 1.7, .12, .06, .9, 1, .5], [.137, -.375, -.99, 1.5, .55, .15, .11, 2, 0], ...city])); }
       if (j.spots.length) w.group.add(lights(j.spots.map(([u, v, r, a, b, c]) => [...way(u, v, r * .985), a / 255 * 1.1, b / 255 * 1.1, c / 255 * 1.1, .045, 0, rnd()])));
       w.ready = true; if (still) { w.fade = 1; draw(); }
     }).catch(e => { console.warn('A world could not load', name, e); w.failed = true; });
@@ -146,6 +163,8 @@ export function createWorlds(renderer, { small, still, puffs, draw }) {
     has: n => !!made[n]?.ready,
     // fetch the pictures of a page before you get there, one after the other, so that a world is ready when you fly in
     async soon(names) { for (const n of names) { if (made[n] || ahead.has(n)) continue; ahead.add(n); const f = PLACE[n].file || n; for (const q of [`${f}.json`, `${f}.webp`, ...(f === n ? [] : [`${f}-near${small ? '-phone' : ''}.webp`])]) await fetch(`worlds/${q}`, { priority: 'low' }).then(r => r.blob()).catch(() => {}); } },
+    // which hospital room is under the pointer, or -1
+    room(x, y) { const w = made.phone; if (!w?.group.visible || shared.show.value < .9) return -1; P.set(x * 2 - 1, 1 - y * 2, .5).unproject(camera).sub(camera.position); if (P.z > -.01) return -1; const t = (-13.2 - camera.position.z) / P.z, a = camera.position.x + P.x * t, b = camera.position.y + P.y * t; return ROOM.findIndex(([c, d]) => Math.abs(a - c) < 1.62 && Math.abs(b - d) < 1.36); },
     call(i) { shared.pick.value = i; shared.sent.value = still ? 2 : shared.time.value; draw(); },      // light one line from the phone, or none with -1
     // main: the outside camera. ship: the rocket's place. inside: 0 outside the glass, 1 inside. eye: where to stand and look.
     // Answers how much of the screen the world covers: 0 nothing, 1 a part, 2 all of it.

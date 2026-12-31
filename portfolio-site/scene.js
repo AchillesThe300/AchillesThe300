@@ -32,7 +32,7 @@ export const SHOTS = {
   papers:   { at: [0, -.1, 0], az: -10, el: 4, w: 9, h: 11.8, roll: 88, alt: 9, dawn: .55, certs: 1 },
   desk:     { at: bay('phone', 76), az: 13, el: 5, w: 2.6, h: 2.6, roll: 76, alt: 12, flame: .8, dawn: .25, calls: 1 },
   hackathon:{ at: bay('mars', 80), az: 16, el: 9, w: 2.6, h: 2.6, roll: 80, night: 1, alt: 66, earth: LOW },
-  cargo:    { at: [-5.9, -3.5, 0], side: 'c', az: -14, el: 7, w: 28, h: 15, roll: 17, night: 1, alt: 62, earth: [6, -131, -150, 100] },
+  cargo:    { at: [-8.2, -6.7, 0], side: 'c', az: -14, el: 7, w: 38, h: 18.5, roll: 15, night: 1, alt: 62, earth: [6, -131, -150, 100] },
   cargoTall: { at: [-1.25, -.45, 0], az: -30, el: 9, w: 15, h: 10, roll: 40, night: 1, alt: 62, earth: LOW },
   arrive:   { at: [4.6, -6.3, 0], az: -8, el: 10, w: 32, h: 30, roll: 30, night: 1, alt: 90, earth: [-.10, -2.39, -9.6, 3.62], aim: [.085, .02], rise: [.166, .112] },
   arriveTall: { at: [2.6, -3.6, 0], az: -8, el: 10, w: 27, h: 26, roll: 34, night: 1, alt: 90, earth: [.2, -.96, -9.6, 1.43], aim: [.050, -.03], rise: [.092, .036] },
@@ -45,6 +45,8 @@ export const SHOTS = {
   noseTall: { at: [-.2, -2.3, 0], az: 14, el: -4, w: 13.4, h: 12.4, roll: 24, alt: 15, crew: 1 },
   school:   { at: [2.6, 3.7, 0], az: -20, el: 15, w: 6.2, h: 7, roll: 58, alt: 13, cap: 1 },
   certs:    { at: [0, -.1, 0], az: -8, el: 5, w: 9, h: 11.8, roll: 90, night: 1, alt: 66, earth: [10, -112, -150, 100], certs: 1 },
+  field:    { at: [-8.6, -7.3, 0], side: 'c', az: -14, el: 7, w: 40, h: 21, roll: 14, night: 1, alt: 62, earth: [6, -131, -150, 100] },
+  fieldTall: { at: [-1.25, -.45, 0], az: -30, el: 9, w: 15, h: 10, roll: 40, night: 1, alt: 62, earth: LOW },
   engines:  { at: [-2.55, -7, 0], az: -36, el: -24, w: 6.4, h: 7, roll: 68, night: 1, alt: 70, earth: [-40, -118, -150, 100], flame: .6 },
   music:    { at: [.4, .2, 0], az: 24, el: -7, w: 10.5, h: 13, roll: 58, night: 1, alt: 74, earth: [40, -112, -150, 100] },
 
@@ -55,8 +57,8 @@ export const SHOTS = {
   gpu:      { at: bay('gpu', 84), az: 14, el: 6, w: 2.5, h: 2.6, roll: 84, night: 1, alt: 72, earth: LOW },
   google:   { at: bay('google', 86), az: -13, el: 10, w: 2.5, h: 2.6, roll: 86, night: 1, alt: 74, earth: LOW },
 
-  contact:  { at: [6.6, -7.4, 0], side: 'l', az: -10, el: 9, w: 27, h: 25, roll: 46, night: 1, alt: 90, earth: [-.4, -11, -12.6, 13.6], aim: [-.05, -.03], rise: [.655, .055] },
-  contactTall: { at: [2.2, -6.4, 0], az: -10, el: 9, w: 25, h: 24, roll: 46, night: 1, alt: 90, earth: [-.4, -11, -12.6, 13.6], aim: [.05, .037], rise: [.3, .16] },
+  contact:  { at: [15, -11.6, 0], side: 'l', az: -10, el: 9, w: 46, h: 40, roll: 38, night: 1, alt: 90, earth: [-.4, -11, -12.6, 13.6], aim: [.01, -.115], rise: [.655, .055] },
+  contactTall: { at: [10, -1.5, 0], az: -10, el: 9, w: 40, h: 40, roll: 52, night: 1, alt: 90, earth: [-.4, -11, -12.6, 13.6], aim: [.0, -.035], rise: [.3, .16] },
 };
 function facing([ex, ey, ez, er], [ax, ay]) {                // where the line of sight meets the globe, and the turn that brings Cambridge there
   const n = Math.hypot(ax, ay, 1), d = [ax / n, ay / n, -1 / n], b = d[0] * ex + d[1] * ey + d[2] * ez, t = b - Math.sqrt(b * b - (ex * ex + ey * ey + ez * ez - er * er));
@@ -67,12 +69,12 @@ for (const k in SHOTS) { const q = SHOTS[k] = { ...base, ...SHOTS[k] }; if (q.ai
 
 // Stops that go through the glass: which world, and the way you look at the start and the end of the stop (degrees to the right). Two more numbers: the same on a phone.
 export const INSIDE = {
-  desk: ['phone', -5, 5], hackathon: ['mars', -7, 1, 4, 9], phone: ['phone', 2, -4], board: ['phone', -40, -45, -30, -36], switch: ['phone', 1, -2],
+  desk: ['phone', -6, -2], hackathon: ['mars', -7, 1, 4, 9], phone: ['phone', -3, -7], board: ['phone', 21, 15, 17, 13], switch: ['phone', 1, -2],
   mars: ['mars', 1, -7, 9, 4], pho: ['pho', -8, 8], wok: ['wok', -12, 11], gpu: ['gpu', 8, -10], google: ['google', -9, 8],
 };
 const NAMES = ['google', 'gpu', 'wok', 'pho', 'mars', 'phone'];
 
-export function createScene(canvas, { still = false, onProgress = () => {}, onSky = () => {}, pin, hint, flash, tags = {} } = {}) {
+export function createScene(canvas, { still = false, onProgress = () => {}, onSky = () => {}, pin, hint, flash, tags = {}, guest = '' } = {}) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap;
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(28, 1, .3, 900);
@@ -196,7 +198,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
   for (let i = 0; i < 5; i++) front.push(cloud((rnd() * 2 - 1) * 22, 31 + i * 7, 4 + rnd() * 4, 9 + rnd() * 6, .7));
   cloudLayer(back, 1); cloudLayer(front, 5);
 
-  const worlds = createWorlds(renderer, { small, still, puffs: cu.map, draw });
+  const worlds = createWorlds(renderer, { small, still, puffs: cu.map, draw, guest });
 
   // ---------- light ----------
   const envScene = new T.Scene(); {
@@ -438,7 +440,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
       const near = goal[IN] > .001 ? (B && B[IN] > A[IN] ? b : a) : null, at = t >= 1 ? b : near; goalWorld = at && INSIDE[at] ? INSIDE[at][0] : null; goalShot = goalWorld ? at : null; worlds.want([...new Set([wa, wb].filter(Boolean))]);
       pull = speed; if (!now || still) now = goal.slice(); if (still) draw();
     },
-    call: i => worlds.call(i), get inside() { return v.in || 0; }, get world() { return world; }, get height() { return v.night || 0; }, get power() { return v.flame || 0; },
+    call: i => worlds.call(i), roomAt: (x, y) => ready && now && v.in > .9 ? worlds.room(x / W, y / H) : -1, get inside() { return v.in || 0; }, get world() { return world; }, get height() { return v.night || 0; }, get power() { return v.flame || 0; },
     start({ intro = false, full = false } = {}) { if (still) { draw(); return; } if (intro) { launch = 0; opening = full ? 1 : 0; } last = performance.now(); requestAnimationFrame(frame); },
     get dragged() { return moved > 6; }, get dragging() { return held && moved > 6; },
     hover(n) { hot = n; }, focus(i) { certs.focus(i); if (still) draw(); },

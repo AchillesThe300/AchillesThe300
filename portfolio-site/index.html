@@ -15,7 +15,7 @@
 <a class="skip" href="#contact">Skip to resume and contact</a>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div id="flash" aria-hidden="true"></div>
-<p id="pin" aria-hidden="true"><i></i><span>Cambridge, Massachusetts</span></p>
+<div id="pin"><i></i><span aria-hidden="true">Cambridge, Massachusetts</span><a class="ring" href="tel:+15074978076" aria-label="Call me: (507) 497-8076" tabindex="-1"><u></u><img src="img/phone-base.webp" alt="" width="952" height="854"><img class="cap" src="img/phone-cap.webp" alt="" width="952" height="854"></a></div>
 <div id="tags">
   <a href="#google-developer-groups" data-bay="google">Google program</a><a href="#gpu-cloud" data-bay="gpu">GPU cloud</a><a href="#golden-wok" data-bay="wok">Golden Wok</a><a href="#pho-saigon" data-bay="pho">Pho Saigon</a><a href="#wall-life" data-bay="mars">Wall-Life</a><a href="#experience" data-bay="phone">Hospital</a>
 </div>
@@ -42,7 +42,7 @@
   <section class="stop hero" data-shot="hero" data-tone="day">
     <div class="text wide">
       <h1>David “Toan” Juni</h1>
-      <p class="lead">When the hospital phone rings, I answer. I’m a communication operator and Harvard Extension School student in Cambridge, Massachusetts, open to healthcare jobs.</p>
+      <p class="lead"><span data-for="Hello {name}! When your phone rings, I answer.">When the hospital phone rings, I answer.</span> I’m a communication operator and Harvard Extension School student in Cambridge, Massachusetts, open to healthcare jobs.</p>
       <ul class="marks">
         <li><a href="#wall-life"><img src="img/logo-nasa.svg" width="110" height="92" alt="NASA"><span>Space Apps Hackathon</span></a></li>
         <li><a href="#gpu-cloud"><img src="img/logo-nvidia.svg" width="164" height="30" alt="NVIDIA"><span>6G Developer Program</span></a></li>
@@ -53,11 +53,11 @@
     </div>
     <p class="cue">Scroll to fly</p>
   </section>
-  <section class="stop world" data-shot="desk" data-tone="night">
+  <section class="stop world big" data-shot="desk" data-tone="night">
     <div class="text">
-      <h2>Over 50 calls a day reach the right person</h2>
-      <p>One caller needs a nurse. The next needs help right now. I run the switchboard at CommonSpirit Health, send every call to the right place, watch the security and medical alarms, and alert the code team in an emergency.</p>
-      <p class="acts"><a class="plain" href="#try-my-job">Try my job</a><a class="plain" href="#experience">See my experience</a></p>
+      <h2 data-for="At {name}, every call will find the right room">Every call finds the right room</h2>
+      <p>A nurse needs the pharmacy. A family needs a room number. A patient needs the code team now. I run the switchboard at CommonSpirit Health, answer 50+ calls a day, and watch the security and medical alarms.</p>
+      <p class="acts"><a class="play" href="#try-my-job"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z" fill="currentColor"/></svg>Try my job</a><a class="link" href="#experience">See my experience</a></p>
     </div>
   </section>
   <section class="stop world big" data-shot="hackathon" data-tone="night">
@@ -81,7 +81,7 @@
   </section>
   <section class="stop bare big" data-shot="arrive" data-tone="night">
     <div class="text">
-      <h2>Your next operator is one call away</h2>
+      <h2 data-for="{name}, your next operator is one call away">Your next operator is one call away</h2>
       <p>I already run a hospital switchboard: 50+ calls a day, security and medical alarms, and emergency codes. I’m certified in Basic Life Support and study business administration at Harvard Extension School.</p>
       <p class="acts"><a class="go" href="resumes/David-Juni-Hospital-Resume.pdf" download>Hospital resume</a><a class="plain" href="#contact">Contact me</a></p>
     </div>
@@ -91,14 +91,17 @@
 <article class="page" id="experience">
   <section class="stop world" data-shot="phone" data-tone="night">
     <div class="text">
-      <h1>Experience</h1>
-      <ul class="jump"><li><a href="#try-my-job">Try my job</a></li><li><a href="#certificates">11 certificates</a></li><li><a href="#developer-groups">Google Founder</a></li><li><a href="#education">Harvard</a></li><li><a href="#skills">Skills</a></li><li><a href="#music">Music</a></li></ul>
+      <h1 data-for="I can keep {name} connected">I keep a hospital connected</h1>
+      <p class="when">Communication Operator, CommonSpirit Health<br>August 2026 to present, 50+ calls a day</p>
+      <div id="desk"><p class="ringing">“Can I say good night to my daughter?”</p><p class="sent">Connected to Children’s floor</p></div>
+      <p class="acts"><a class="play" href="#try-my-job"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02z"/></svg>Take the next call</a><a class="link" href="#certificates">See my 11 certificates</a></p>
+      <p class="small">Example calls. Pick any room to send one there.</p>
     </div>
   </section>
   <section class="stop world short" id="operator" data-shot="board" data-tone="night">
     <div class="text">
-      <h2>Communication Operator</h2>
-      <p class="when">CommonSpirit Health, Lexington<br>August 2026 to present</p>
+      <h2>What I do on every shift</h2>
+      <p class="when">Communication Operator<br>CommonSpirit Health, Lexington</p>
       <ul class="facts">
         <li>I route 50+ calls a day through the hospital switchboard, fast and to the right person.</li>
         <li>I watch the security and medical alarms and start the emergency protocols quickly.</li>
@@ -113,6 +116,17 @@
       <p class="note" aria-live="polite">The calls are made up.</p>
       <div class="board" hidden></div>
       <p class="acts"><button type="button" class="go">Answer the phone</button></p>
+    </div>
+  </section>
+  <section class="stop" id="hands-on" data-shot="field" data-tone="night">
+    <div class="text wide full">
+      <h2>I learn with my hands</h2>
+      <ul class="panes four">
+        <li><span class="pane"><img src="img/me-artemis.webp" width="960" height="967" loading="lazy" alt="David beside the orange Orion crew survival suit at the Artemis III exhibit"></span><b>Artemis III and Orion</b><span class="tell">Up close with the suit made for NASA’s Moon crews.</span></li>
+        <li><span class="pane"><img src="img/me-imts.webp" width="900" height="900" loading="lazy" alt="David in front of the IMTS 100 years wall in Chicago"></span><b>IMTS Student Summit</b><span class="tell">One hundred years of manufacturing technology, in Chicago.</span></li>
+        <li><span class="pane"><video src="clips/me-welding.mp4" poster="img/me-welding.webp" width="540" height="604" muted loop playsinline preload="none" aria-label="David welding in virtual reality with a headset on"></video></span><b>VR welding</b><span class="tell">Practicing a weld on Lincoln Electric’s VRTEX simulator.</span></li>
+        <li><span class="pane"><video src="clips/me-racing.mp4" poster="img/me-racing.webp" width="540" height="604" muted loop playsinline preload="none" aria-label="David driving a racing simulator with three screens"></video></span><b>Racing simulator</b><span class="tell">Testing high-speed control at IMTS.</span></li>
+      </ul>
     </div>
   </section>
   <section class="stop" id="certificates" data-shot="papers" data-tone="day">
@@ -192,8 +206,6 @@
       <p class="when">Kentucky Music Educators Association, for saxophone, clarinet and drumline</p>
       <h3>Business Law Section member</h3>
       <p class="when">American Bar Association, August 2022 to present</p>
-      <h3>IMTS Smartforce Student Summit</h3>
-      <p class="when">Chicago. I tried advanced manufacturing tools and the VR welding and racing simulators.</p>
     </div>
   </section>
 </article>
@@ -254,11 +266,13 @@
 <article class="page" id="contact">
   <section class="stop" data-shot="contact" data-tone="night">
     <div class="text">
-      <h1>Open to healthcare jobs</h1>
-      <p class="lead">Is your hospital hiring? Call or email me. I’m in Cambridge, Massachusetts<span id="clock"></span>.</p>
-      <p class="acts resumes"><a class="go" href="resumes/David-Juni-Hospital-Resume.pdf" download>Hospital resume</a><a class="plain" href="resumes/David-Juni-Google-Resume.pdf" download>Google resume</a><a class="plain" href="resumes/David-Juni-NVIDIA-Resume.pdf" download>NVIDIA resume</a><a class="plain" href="resumes/David-Juni-Spotify-Resume.pdf" download>Spotify resume</a></p>
-      <p class="mail"><a href="mailto:David.Juni.Works@outlook.com">David.Juni.Works@outlook.com</a> <a href="tel:+15074978076">(507) 497-8076</a> <button type="button" id="copy">Copy email</button></p>
-      <p class="acts"><a class="link" href="https://www.linkedin.com/in/davidjuni">LinkedIn</a><a class="link" href="https://github.com/AchillesThe300">GitHub</a></p>
+      <h1 data-for="{name}, your turn to call">Your turn to call</h1>
+      <p class="lead"><span data-for="I would love to work at {name}.">I’m open to healthcare jobs.</span> I’m in Cambridge, Massachusetts<span id="clock"></span>.</p>
+      <p class="acts first"><a class="go" href="tel:+15074978076"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02z"/></svg>(507) 497-8076</a><a class="plain" href="mailto:David.Juni.Works@outlook.com">Email me</a></p>
+      <p class="mail"><a href="mailto:David.Juni.Works@outlook.com">David.Juni.Works@outlook.com</a> <button type="button" id="copy">Copy email</button></p>
+      <h2 class="small">Download my resume</h2>
+      <p class="acts resumes"><a class="plain" href="resumes/David-Juni-Hospital-Resume.pdf" download>Hospital</a><a class="plain" href="resumes/David-Juni-Google-Resume.pdf" download>Google</a><a class="plain" href="resumes/David-Juni-NVIDIA-Resume.pdf" download>NVIDIA</a><a class="plain" href="resumes/David-Juni-Spotify-Resume.pdf" download>Spotify</a></p>
+      <p class="acts last"><a class="link" href="https://www.linkedin.com/in/davidjuni">LinkedIn</a><a class="link" href="https://github.com/AchillesThe300">GitHub</a><a class="link" href="david-juni.vcf" download>Save my contact</a></p>
     </div>
     <p class="cue credit">Earth pictures: NASA</p>
   </section>

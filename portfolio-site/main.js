@@ -1,7 +1,7 @@
 // Pages, scrolling and small helpers. The 3D view is in scene.js.
 import { createScene } from './scene.js';
 import { createSound } from './sound.js';
-import { createGame } from './game.js';
+import { createGame, createDesk } from './game.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9,7 +9,15 @@ document.documentElement.classList.add('js');
 $$('.stop').forEach(s => s.classList.add(s.dataset.tone));
 
 history.scrollRestoration = 'manual';
-const hint = $('#hint'), upright = matchMedia('(max-width: 819px), (max-aspect-ratio: 19/20)'); let view = null, page = null, stops = [], spans = [];
+// A link made for one employer: ?for=Mass%20General greets them by name, on the page and on the hospital's roof. links.html makes these links.
+const guest = (new URLSearchParams(location.search).get('for') || '').normalize('NFC').replace(/[^\p{L}\p{N} &'’.,-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+if (guest) {
+  document.documentElement.classList.add('guest');
+  for (const q of document.querySelectorAll('[data-for]')) q.textContent = q.dataset.for.replaceAll('{name}', guest);
+  for (const a of document.querySelectorAll('a[href^="mailto:"]')) a.href = a.href.split('?')[0] + '?subject=' + encodeURIComponent('Communication Operator for ' + guest);
+  document.title = 'David Juni for ' + guest;
+}
+const hint = $('#hint'), upright = matchMedia('(max-width: 819px), (max-aspect-ratio: 19/20)'); const deskBox = $('#desk'); let desk = null, view = null, page = null, stops = [], spans = [];
 
 // ---------- which page ----------
 function measure() {
@@ -26,7 +34,7 @@ function show(hash, first) {
   if (hash === '#my-certificates') hash = '#certificates';
   const spot = document.getElementById(hash.slice(1)) || $('#home'), next = spot.closest('.page') || $('#home'), changed = next !== page;
   if (changed) {
-    page = next; $$('.page').forEach(p => p.classList.toggle('on', p === page)); stops = [...page.querySelectorAll('.stop')];
+    page = next; document.body.dataset.page = page.id; $$('.page').forEach(p => p.classList.toggle('on', p === page)); stops = [...page.querySelectorAll('.stop')];
     $$('nav a').forEach(a => a.hash === '#' + page.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     const h = page.querySelector('h1'); h.tabIndex = -1; if (!first) h.focus({ preventScroll: true });
   }
@@ -50,6 +58,7 @@ function update(k) {
   const go = spans[i][1] > spans[i][0] ? Math.min(1, Math.max(0, (y - spans[i][0]) / (spans[i][1] - spans[i][0]))) : 0;   // how far along a tall stop
   const card = (t < .5 ? a : b).querySelector('.text').getBoundingClientRect().top; hint.style.bottom = upright.matches && card < innerHeight * .84 ? innerHeight - card + 16 + 'px' : '';   // the hint rides on top of the words
   view?.fly(a.dataset.shot, b.dataset.shot, t, speed, go, t > .3 && t < .5 ? 1 : Math.min(1, card / innerHeight));
+  desk?.show(stops[0].contains(deskBox) && y < spans[0][1] + innerHeight * .25);
   if (!sky) setTone((t < .5 ? a : b).dataset.tone);
 }
 function ahead() { if (view && !navigator.connection?.saveData) view.soon(stops.map(q => q.dataset.shot)); }                   // the rooms of this page, before you reach them
@@ -85,7 +94,7 @@ $('#copy').addEventListener('click', async e => {
 let saver = null; const inPreview = !!window.claude?.use;
 if (inPreview) window.claude.use('downloads').then(d => saver = d).catch(() => {});
 if (inPreview) document.addEventListener('click', e => {
-  const a = e.target.closest('a[download]'); if (!a) return;
+  const a = e.target.closest('a[download]'); if (!a?.dataset.web) return;
   const file = a.getAttribute('href').split('/').pop(), web = () => { a.href = a.dataset.web; a.removeAttribute('download'); };
   if (!saver) { web(); return; }
   e.preventDefault(); fetch(a.href).then(q => { if (!q.ok) throw q; return q.blob(); }).then(data => saver.save({ filename: file, data })).catch(err => { if (err?.code !== 'declined' && err?.code !== 'rate_limited') web(); });
@@ -125,6 +134,7 @@ $$('[data-cert]').forEach(a => { const i = papers.findIndex(q => q.href === a.hr
 const sound = createSound(), speaker = $('#sound');
 speaker.addEventListener('click', () => { const on = sound.toggle(); speaker.setAttribute('aria-pressed', on); speaker.title = on ? 'Turn sound off' : 'Turn sound on'; });
 createGame($('#game'), { settle: () => { measure(); const at = landing($('#try-my-job')); if (Math.abs(at - scrollY) > 8) scrollTo({ top: at, behavior: still ? 'instant' : 'smooth' }); update(); }, call: i => view?.call(i), play: name => sound.play(name), resume: $('.hero .resumes .go') });
+desk = createDesk(deskBox, { still, call: i => view?.call(i) });
 setInterval(() => { if (sound.on && view) sound.set({ inside: view.inside, world: view.world, height: view.height, power: view.power }); }, 200);
 document.addEventListener('visibilitychange', () => sound.pause(document.hidden));
 
@@ -133,17 +143,17 @@ function first() { try { const seen = sessionStorage.getItem('launched'); sessio
 show(location.hash || '#home', true);
 document.fonts?.ready.then(() => { measure(); update(); });
 try {
-  view = createScene($('#sky'), { still, onSky, pin: $('#pin'), hint, flash: $('#flash'), tags: Object.fromEntries($$('#tags a').map(a => [a.dataset.bay, a])), onProgress: p => $('#load').style.setProperty('--done', p) });
+  view = createScene($('#sky'), { still, guest, onSky, pin: $('#pin'), hint, flash: $('#flash'), tags: Object.fromEntries($$('#tags a').map(a => [a.dataset.bay, a])), onProgress: p => $('#load').style.setProperty('--done', p) });
   update(); await view.load();
   document.documentElement.classList.add('ready'); update(); ahead(); view.start({ intro: page.id === 'home' && scrollY < 40, full: first() });
   const SPOT = { pho: '#pho-saigon', wok: '#golden-wok', mars: '#wall-life', gpu: '#gpu-cloud', google: '#google-developer-groups', phone: '#experience' };
   const free = e => !e.target.closest('a, button, .text, header, dialog');
-  const over = e => { if (!free(e)) return {}; const cert = view.certAt(e.clientX, e.clientY); return cert >= 0 ? { cert } : { bay: view.bayAt(e.clientX, e.clientY) }; };
+  const over = e => { if (!free(e)) return {}; const cert = view.certAt(e.clientX, e.clientY); const room = desk.on ? view.roomAt(e.clientX, e.clientY) : -1; return cert >= 0 ? { cert } : room >= 0 ? { room } : { bay: view.bayAt(e.clientX, e.clientY) }; };
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return; if (view.dragging) { document.body.style.cursor = 'grabbing'; return; }
-    const o = over(e), tag = e.target.closest('#tags a'); document.body.style.cursor = o.bay || o.cert >= 0 ? 'pointer' : ''; view.hover(o.bay || tag?.dataset.bay || null); $$('#tags a').forEach(a => a.classList.toggle('hot', a.dataset.bay === o.bay));
+    const o = over(e), tag = e.target.closest('#tags a'); document.body.style.cursor = o.bay || o.cert >= 0 || o.room >= 0 ? 'pointer' : ''; view.hover(o.bay || tag?.dataset.bay || null); $$('#tags a').forEach(a => a.classList.toggle('hot', a.dataset.bay === o.bay));
   }, { passive: true });
-  addEventListener('click', e => { if (view.dragged) return; const o = over(e); if (getSelection().toString()) return; if (o.cert >= 0) showPaper(o.cert); else if (o.bay) location.hash = SPOT[o.bay]; });
+  addEventListener('click', e => { if (view.dragged) return; const o = over(e); if (getSelection().toString()) return; if (o.cert >= 0) showPaper(o.cert); else if (o.room >= 0) { desk.pick(o.room); sound.play('yes'); } else if (o.bay) location.hash = SPOT[o.bay]; });
 } catch (err) {
   console.warn('The 3D view could not start, showing a picture instead.', err); document.documentElement.classList.add('flat'); speaker.hidden = true; sky = false; document.body.removeAttribute('style'); update();
 }

@@ -12,6 +12,18 @@ const URGENT = [['A patient on 3 West has stopped breathing!', 5], ['Room 214! M
 const pick = list => list[Math.floor(Math.random() * list.length)];
 
 // call(i) lights the line to place i in the 3D room, call(-1) puts all lines back. play(name) makes a sound if sound is on.
+// The start of Experience: calls come in by themselves, a light runs to the right room, and a click on any room sends one there.
+const DESK = [['My X-ray is at nine. Where do I go?', 'Radiology'], ['I’m a nurse on 3 West. Is my patient’s medicine ready?', 'Pharmacy'], ['Room 214! My patient’s heart has stopped!', 'The code team is on the way'], ['My dad is in surgery. Who can tell me how he is?', 'Surgery'], ['I’m two minutes away with my son. He can’t breathe well.', 'Emergency'],
+  ['My sister just had her baby! Which room is she in?', 'Maternity'], ['Someone is shouting in the lobby and won’t leave.', 'Security'], ['Are my patient’s blood results back?', 'Laboratory'], ['My grandmother was admitted today. Can I see her?', 'Patient information'], ['Can I say good night to my daughter?', 'Children’s floor']];
+const TURNS = [1, 5, 8, 2, 7, 4, 6, 3];
+export function createDesk(box, { call, still }) {
+  const say = box.querySelector('.ringing'), to = box.querySelector('.sent'); let on = false, n = 0, wait = 0;
+  function put(i, hold) { clearTimeout(wait); const [words, place] = DESK[i]; box.classList.remove('done'); void box.offsetWidth; say.textContent = `“${words}”`; to.textContent = place.includes(' is ') ? place : `Connected to ${place}`; box.classList.toggle('urgent', i === 2);
+    wait = setTimeout(() => { call(i); box.classList.add('done'); if (!still || hold) wait = setTimeout(next, hold ? 6500 : 4300); }, still ? 0 : 1500); }
+  function next() { if (on) put(TURNS[n++ % TURNS.length]); }
+  return { pick: i => { if (on) put(i, true); }, get on() { return on; }, show(yes) { if (yes === on) return; on = yes; clearTimeout(wait); if (yes) next(); else call(-1); } };
+}
+
 export function createGame(box, { call, play, resume, settle }) {
   const $ = s => box.querySelector(s), title = $('h2'), say = $('.say'), note = $('.note'), board = $('.board'), acts = $('.acts'), begin = $('.acts button');
   const words = title.textContent; let round = [], at = 0, first = 0, clean = true, since = 0, wait = 0;
