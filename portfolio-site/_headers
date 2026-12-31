@@ -1,0 +1,29 @@
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; media-src 'self'; font-src 'self'; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Access-Control-Allow-Origin: https://davidjuniportfolio.org
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+/certificates/*
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/links
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/404
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/fonts/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/vendor/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
