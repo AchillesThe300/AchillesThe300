@@ -9,6 +9,7 @@ import { createLaunch } from './launch.js';
 import { createWow } from './wow.js';
 import { createBalloons } from './balloon.js';
 import { createVisor } from './visor.js';
+import { createStreet } from './street.js';
 
 const rad = d => d * Math.PI / 180, mix = (a, b, t) => a + (b - a) * t;
 const ease = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
@@ -25,6 +26,7 @@ const PLACE = {
   parade:{ file: 'street', step: .5, zoom: .92, tip: 7, tallZoom: 1.2, tallTip: 2 },
   river: { file: 'books', step: .9, zoom: .96, tip: 9, tallZoom: 1.3, tallTip: 9 },
   orion: { file: 'orion', step: .16, zoom: .76, tip: 3.2, tallZoom: 1.12, tallTip: 4 },
+  front: { file: 'front', step: .5, zoom: 1.34, tip: -9.6, tallZoom: 1.5, tallTip: -9 },
   phone: { file: 'hospital', step: .16, zoom: .92, tip: 4, tallZoom: 1.14, tallTip: 7, steam: [[.70, -.44, -.92, .16, .28]] },
 };
 
@@ -116,32 +118,32 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
   }
   // fifty calls a day: a light runs from the phone into the room that needs it, and the room lights up when the call lands
   const ROOM = [[0, 1], [4, 0], [2, 1], [1, 1], [1, 0], [1, 2], [4, 1], [3, 1], [3, 0], [0, 2]].map(([c, f]) => [-6.8 + 3.4 * c, -3.5 + 3 * f + 1.38 - 1.32]);   // radiology, pharmacy, code team, surgery, emergency, maternity, security, laboratory, patient information, children
-  function calls() {
-    const from = [0, -.36, -.98], steps = 60, pos = [], idx = [], f = [], c = [], s = [], group = new T.Group(), timing = `float head = fract(k.x + time * k.y) * 1.5, mine = step(abs(k.x * 10. - pick), .5), free = step(pick, -.5);`;
+  function calls(from = [0, -.36, -.98], over = {}, far = from[2] < -2) {
+    const steps = 60, pos = [], idx = [], f = [], c = [], s = [], group = new T.Group(), timing = `float head = fract(k.x + time * k.y) * 1.5, mine = step(abs(k.x * 10. - pick), .5), free = step(pick, -.5);`;
     for (let i = 0; i <= steps; i++) { pos.push(i / steps, -1, 0, i / steps, 1, 0); if (i < steps) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); } const strip = new T.BufferGeometry(); strip.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); strip.setIndex(idx);
     ROOM.forEach(([x, y], i) => { f.push(...from); c.push(x, y, -13.6); s.push(i / ROOM.length, .15 + rnd() * .07); });
     group.add(mesh(copies(strip, ROOM.length, { f: [f, 3], c: [c, 3], s: [s, 2] }), live(
-      `attribute vec3 f, c; attribute vec2 s; uniform vec2 view; uniform float pick; varying float t, e; varying vec2 k; vec3 at(float t){ float q = 1. - t; vec3 b = vec3(c.x * .16, .75, -2.4), g = vec3(c.x * .86, c.y + 1.9, -10.); return f*q*q*q + b*3.*q*q*t + g*3.*q*t*t + c*t*t*t; }
+      `attribute vec3 f, c; attribute vec2 s; uniform vec2 view; uniform float pick; varying float t, e; varying vec2 k; vec3 at(float t){ float q = 1. - t; vec3 b = ${far ? 'vec3(c.x * .34, f.y + 3.4, -6.2), g = vec3(c.x * .92, c.y + 2.2, -9.6)' : 'vec3(c.x * .16, .75, -2.4), g = vec3(c.x * .86, c.y + 1.9, -10.)'}; return f*q*q*q + b*3.*q*q*t + g*3.*q*t*t + c*t*t*t; }
         void main(){ t = position.x * position.x * .4 + position.x * .6; e = position.y; k = s; vec4 p = projectionMatrix * viewMatrix * vec4(at(t), 1.), q = projectionMatrix * viewMatrix * vec4(at(t + .01), 1.); vec2 d = normalize((q.xy / q.w - p.xy / p.w) * view + 1e-5); p.xy += vec2(-d.y, d.x) * e * (3.2 + 2.2 * step(abs(s.x * 10. - pick), .5)) / view * 2. * p.w; gl_Position = p; }`,
       `varying float t, e; varying vec2 k; uniform float time, pick, sent; void main(){ ${timing} float r, w = opening(r), d = head - t, run = d > 0. ? exp(-d * 7.) : exp(d * 90.);
         float far = (time - sent) * 1.7 - t, lit = far > 0. ? .9 + 2.6 * exp(-far * 5.) : 0.; vec3 tint = mix(vec3(1.7,.60,.16), vec3(.45,1.7,.85), mine); run = mix(run * (free > .5 ? 1.25 : .10), lit, mine);
-        float core = 1. - smoothstep(.18, .42, abs(e)); gl_FragColor = vec4(tint * ((1. - e * e) * .55 + core * .8) * (.05 + run) * smoothstep(0., .02, t) * w, 1.); }`), 5));
+        float core = 1. - smoothstep(.18, .42, abs(e)); gl_FragColor = vec4(tint * ((1. - e * e) * .55 + core * .8) * (.05 + run) * smoothstep(0., .02, t) * w, 1.); }`, over), 5));
     const at = [], how = []; ROOM.forEach(([x, y], i) => { at.push(x, y, -13.0); how.push(s[i * 2], s[i * 2 + 1]); });
     group.add(mesh(copies(quad, ROOM.length, { at: [at, 3], s: [how, 2] }), live(
       `attribute vec3 at; attribute vec2 s; varying vec2 p, k; void main(){ p = position.xy * 2.; k = s; gl_Position = projectionMatrix * viewMatrix * vec4(at + vec3(position.x * 3.24, position.y * 2.72, 0.), 1.); }`,
       `varying vec2 p, k; uniform float time, pick, sent; void main(){ ${timing} float r, w = opening(r), d = head - 1., land = d > 0. ? exp(-d * 7.) : 0., since = (time - sent) - .62, on = since > 0. ? .42 + .8 * exp(-since * 3.) : 0.; vec2 q = 1. - smoothstep(vec2(.90, .86), vec2(1.), abs(p)); float edge = 1. - smoothstep(0., .16, min((1. - abs(p.x)) * 1.2, 1. - abs(p.y)));
-        float a = mix(land * free * .62, on, mine); vec3 tint = mix(vec3(1.,.50,.16), vec3(.30,1.,.55), mine); gl_FragColor = vec4(tint * a * (.42 + edge * .9) * max(q.x * q.y, edge * .5) * w, 1.); }`), 4));
+        float a = mix(land * free * .62, on, mine); vec3 tint = mix(vec3(1.,.50,.16), vec3(.30,1.,.55), mine); gl_FragColor = vec4(tint * a * (.42 + edge * .9) * max(q.x * q.y, edge * .5) * w, 1.); }`, over), 4));
     return group;
   }
   // the letters on the hospital's roof. A link made for one employer (?for=Name) writes that name here.
-  const lit = { value: -99 }; let roofWords = guest || 'Your Hospital', relight = null;   // lit: when a visitor typed a new name
-  function roof() {
+  const lit = { value: -99 }; let roofWords = guest || 'Your Hospital', relights = new Set();   // lit: when a visitor typed a new name
+  function roof(big = .953, on = lit) {
     const c = document.createElement('canvas'), g = c.getContext('2d'), map = new T.CanvasTexture(c); c.width = small ? 1024 : 2048; c.height = c.width / 8; map.colorSpace = T.NoColorSpace; map.generateMipmaps = true; map.anisotropy = 4;
     const write = () => { const words = roofWords, h = c.height; let size = h * .78; g.font = `700 ${size}px "Host Grotesk", sans-serif`; size *= Math.min(1, c.width * .93 / g.measureText(words).width); g.font = `700 ${size}px "Host Grotesk", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, c.width, h); g.globalCompositeOperation = 'lighter';
       g.fillStyle = '#00f'; g.shadowColor = '#00f'; g.shadowBlur = h * .16; g.fillText(words, c.width / 2, h * .53); g.fillText(words, c.width / 2, h * .53); g.shadowBlur = 0; g.fillStyle = '#f00'; g.fillText(words, c.width / 2, h * .53); map.needsUpdate = true; draw(); };
-    relight = write; write(); document.fonts?.load('700 40px "Host Grotesk"').then(write).catch(() => {});
+    relights.add(write); write(); document.fonts?.load('700 40px "Host Grotesk"').then(write).catch(() => {});
     const m = mesh(new T.PlaneGeometry(10.6, 1.325), live('varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-      `uniform sampler2D map; uniform float time, lit; varying vec2 u; void main(){ float r, w = opening(r); vec4 t = texture2D(map, u); float on = .94 + .06 * sin(time * 2.1 + u.x * 9.), age = (time - lit) * 1.1 - u.x; on *= age > .5 ? 1. + .9 * exp(-(age - .5) * 2.4) : age < 0. ? 0. : step(.45, fract(sin(floor(age * 26.) * 12.99 + floor(u.x * 14.)) * 43758.5)); gl_FragColor = vec4((vec3(1.,.93,.82) * t.r * 1.25 + vec3(1.,.36,.07) * t.b * .85) * on * w, 1.); }`, { map: { value: map }, lit }), 6); m.position.set(0, 4.84, -13.0); m.scale.setScalar(.953); return m;
+      `uniform sampler2D map; uniform float time, lit; varying vec2 u; void main(){ float r, w = opening(r); vec4 t = texture2D(map, u); float on = .94 + .06 * sin(time * 2.1 + u.x * 9.), age = (time - lit) * 1.1 - u.x; on *= age > .5 ? 1. + .9 * exp(-(age - .5) * 2.4) : age < 0. ? 0. : step(.45, fract(sin(floor(age * 26.) * 12.99 + floor(u.x * 14.)) * 43758.5)); gl_FragColor = vec4((vec3(1.,.93,.82) * t.r * 1.25 + vec3(1.,.36,.07) * t.b * .85) * on * w, 1.); }`, { map: { value: map }, lit: on }), 6); m.position.set(0, 4.84 + (big - .953) * .6, -13.0); m.scale.setScalar(big); return m;
   }
   // the heartbeat line on the alarm screen: a = where the screen stands around you, r = how far away
   function heartbeat() {
@@ -161,6 +163,8 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
       drift(Array.from({ length: small ? 16 : 26 }, (_, i) => { const x = span(-5.5, 5.5), z = -span(7, 14); return [[x, -1.4, z], [x * 1.25 + span(-1, 1), span(4.5, 7.5), z - 2], [[1.7, .72, .22], [1.7, .42, .16], [1.5, .95, .45]][i % 3], span(.30, .52), span(.018, .034), rnd(), .22]; }))],
     // sparks fly up around the dragon
     wok: w => [...wow(w, 'wok'), drift(Array.from({ length: small ? 60 : 120 }, () => { const a = rnd() * 6.283, d = span(.4, 2.1), x = d * Math.sin(a), z = -8.2 + d * Math.cos(a), k = span(1.2, 2.2); return [[x, -.7, z], [x * k, span(3.5, 7.5), -8.2 + (z + 8.2) * k], [2.2, span(.55, 1.05), .16], span(.05, .12), span(.09, .22), rnd(), span(.10, .30)]; }))],
+    // the hospital across the street: calls come in by themselves
+    front: w => { w.play = createStreet({ live, mesh, copies, quad, small, still, shared, rooms: ROOM, calls, tall: tallWorld, draw }); return [...w.play.parts, roof(1.16, w.play.lit), lights([[-6.44, -3.10, -14.16, 1.6, .10, .08, 1.7, 1, 0], [-6.44, -3.10, -14.88, .16, .42, 1.8, 1.7, 1, 1], [-8.62, -2.77, -8.92, 1.6, .10, .08, 2.6, 1, 0], [-8.62, -2.77, -9.92, .16, .42, 1.8, 2.6, 1, 1], [-6.7, 7.35, -15.02, 1.7, .10, .06, 1.6, 2, 0], [9.6, 5.9, -15.1, 1.7, .12, .06, .9, 1, .5], [-1.35, .62, -16.6, .14, .36, 1.7, 2.6, 1, 0], [1.35, .62, -16.6, .14, .36, 1.7, 2.6, 1, 1]])]; },
     // my three jobs in the hospital
     phone: w => { w.play = createShift({ live, mesh, copies, quad, small, still, shared, rnd }); w.play.strike(kept.phone ?? -1); return w.play.parts; },
     // data runs along the wires into the chip, and out again
@@ -189,7 +193,7 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
       const raw = Uint8Array.from(atob(j.far), c => c.charCodeAt(0)), q = new Uint16Array(raw.buffer), pos = new Float32Array(j.w * j.h * 3), uv = new Float32Array(j.w * j.h * 2), idx = new Uint32Array((j.w - 1) * (j.h - 1) * 6);
       let k = 0; for (let y = 0; y < j.h; y++) for (let x = 0; x < j.w; x++) { const i = y * j.w + x, u = x / (j.w - 1), v = y / (j.h - 1), r = 1 / Math.max(q[i] / 65535 * j.most, 1 / 70), d = way(u, v, r); pos.set(d, i * 3); uv[i * 2] = u; uv[i * 2 + 1] = v; if (x < j.w - 1 && y < j.h - 1) { idx.set([i, i + j.w, i + 1, i + 1, i + j.w, i + j.w + 1], k); k += 6; } }
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(new T.BufferAttribute(idx, 1));
-      w.group.add(mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, uniforms: { ...shared, ...w.uniforms, warm: { value: { phone: .10, pho: .14, wok: .05, gpu: .34, mars: .24, google: .06, parade: .08, river: .06, orion: .06 }[name] } },
+      w.group.add(mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, uniforms: { ...shared, ...w.uniforms, warm: { value: { front: .12, phone: .10, pho: .14, wok: .05, gpu: .34, mars: .24, google: .06, parade: .08, river: .06, orion: .06 }[name] } },
         vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
         fragmentShader: `${OPENING} varying vec2 u; uniform sampler2D map, near; uniform vec4 box; uniform float warm, sharp; void main(){ float r, w = opening(r); if (w < .002) discard; vec3 c = texture2D(map, u).rgb;
           vec2 q = (u - box.xy) / (box.zw - box.xy), k = smoothstep(vec2(0.), vec2(.05), q) * smoothstep(vec2(0.), vec2(.05), 1. - q); if (sharp * k.x * k.y > 0.) c = mix(c, texture2D(near, q).rgb, sharp * k.x * k.y);
@@ -220,7 +224,7 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
     room(x, y) { const w = made.phone; if (!w?.group.visible || shared.show.value < .9) return -1; P.set(x * 2 - 1, 1 - y * 2, .5).unproject(camera).sub(camera.position); if (P.z > -.01) return -1; const t = (-13.2 - camera.position.z) / P.z, a = camera.position.x + P.x * t, b = camera.position.y + P.y * t; return ROOM.findIndex(([c, d]) => Math.abs(a - c) < 1.62 && Math.abs(b - d) < 1.36); },
     // the things you can click in a world (the band, the books): which one is under the pointer, which one gets the light, and which one goes
     thing(name, x, y) { const w = made[name]; return w?.play && w.group.visible && shared.show.value > .9 ? w.play.hit(x, y, camera) : -1; },
-    sign(words) { roofWords = words || 'Your Hospital'; lit.value = still ? -99 : shared.time.value; relight?.(); },
+    sign(words) { roofWords = words || 'Your Hospital'; lit.value = still ? -99 : shared.time.value; if (!still) made.front?.play?.power(); relights.forEach(f => f()); },
     step: name => made[name]?.play?.step ?? 0, point(name, i) { made[name]?.play?.point(i); }, strike(name, i, quiet) { kept[name] = i; const p = made[name]?.play; if (!p) return; quiet && p.calm ? p.calm(i) : p.strike(i); draw(); if (still) setTimeout(draw, 1250); },
     call(i) { shared.pick.value = i; shared.sent.value = still ? 2 : shared.time.value; draw(); },      // light one line from the phone, or none with -1
     // main: the outside camera. ship: the rocket's place. inside: 0 outside the glass, 1 inside. eye: where to stand and look.
@@ -229,7 +233,7 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
       for (const n in made) made[n].group.visible = false;
       const it = made[name]; if (!it?.ready || inside < .01) { if (it) it.fade = still ? 1 : 0; return 0; }
       it.fade = Math.min(1, it.fade + (still ? 1 : dt * 2.4)); it.group.visible = true; const crisp = it.uniforms.sharp; if (crisp.value > 0 && crisp.value < 1) crisp.value = Math.min(1, crisp.value + dt * 1.5);
-      shared.time.value = still ? 4 : time; shared.view.value.set(w, h); shared.bay.value = x; shared.show.value = ease(.02, .42, inside) * it.fade;
+      shared.time.value = still ? 4 : time; it.play?.tick?.(time, inside, !tall || cy > .42); shared.view.value.set(w, h); shared.bay.value = x; shared.show.value = ease(.02, .42, inside) * it.fade;
       inv.copy(ship).invert(); shared.toShip.value.copy(inv).multiply(main.matrixWorld).multiply(main.projectionMatrixInverse); shared.eyeAt.value.copy(main.position).applyMatrix4(inv);
       // the world's own wide camera: seen from outside, the view is squeezed into the window; inside, it opens up
       P.set(x, 0, 1).applyMatrix4(ship); const away = P.distanceTo(main.position); P.project(main);

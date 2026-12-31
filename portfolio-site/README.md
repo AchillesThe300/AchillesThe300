@@ -27,6 +27,7 @@ It needs no build step. Put the folder on any web host.
 
 ## Newer parts
 - `books.js`: Education, the flying books and the four schools you can pick (`blender/world_river.py`).
+- `street.js`: Home, the hospital across the wet street (`blender/world_front.py`, the same building as `world_hospital.py` without the desk). The power comes on room by room, the phone rings, the bubble says who is calling (`DESK` in `game.js`, made-up calls) and a light runs to the room. A click on a room calls it, and a new name on the roof switches the power on again.
 - `visor.js`: Experience, the photos and videos in the space suit's visor (`blender/world_suit.py`). `SEEN` lists what plays; `part` is the piece of a photo the visor shows. Other people's name badges are blurred in the pictures.
 - `pulse.js` and `cpr.js`: Basic Life Support, the heart of blood cells and the pace (100 to 120 pushes a minute, 30 in a round).
 - `extras.js`, `createCrew`: the four formations of the fifteen small rockets.

@@ -25,7 +25,7 @@ export function createSound() {
     { const f = filter('bandpass', 700, .6), g = gain(.10); sway(g.gain, .085, .035, .23); bed('parade', line(hiss, f, g)); }                       // a crowd, far away
     { const f = filter('lowpass', 420); bed('google', line(deep, f, gain(.20))); }
     let beat = 0; timer = setInterval(() => { if (!on || document.hidden) return; beat++;
-      if (now.inside > .7 && now.world === 'phone' && beat % 9 === 2) ring(); if (now.inside > .7 && now.world === 'wok') crackle(); if (now.inside > .7 && now.world === 'google' && Math.random() < .6) typing(); if (now.inside > .7 && now.world === 'pho' && beat % 2) drop(); }, 1000);
+      if (now.inside > .7 && (now.world === 'phone' || now.world === 'front') && beat % 9 === 2) ring(); if (now.inside > .7 && now.world === 'wok') crackle(); if (now.inside > .7 && now.world === 'google' && Math.random() < .6) typing(); if (now.inside > .7 && now.world === 'pho' && beat % 2) drop(); }, 1000);
   }
   // a desk phone, far enough away to be polite
   function ring() { const t = ctx.currentTime; for (const at of [0, .5]) for (const f of [660, 830]) { const o = ctx.createOscillator(), g = gain(0); o.frequency.value = f; g.gain.setValueAtTime(0, t + at); g.gain.linearRampToValueAtTime(.022, t + at + .02); g.gain.setValueAtTime(.022, t + at + .28); g.gain.exponentialRampToValueAtTime(.0004, t + at + .42); o.connect(g); g.connect(out); o.start(t + at); o.stop(t + at + .45); } }
@@ -53,7 +53,7 @@ export function createSound() {
   function mix() {
     if (!ctx) return; const { inside, world, height, power } = now, away = 1 - Math.min(1, inside * 1.15);
     to(beds.engine, away * (.35 + .4 * power) * (1 - .45 * height)); to(beds.wind, away * (1 - height)); to(beds.space, away * height);
-    for (const n of ['mars', 'pho', 'wok', 'gpu', 'google', 'phone', 'parade']) to(beds[n], n === world ? inside : 0);
+    for (const n of ['mars', 'pho', 'wok', 'gpu', 'google', 'phone', 'parade']) to(beds[n], n === (world === 'front' ? 'phone' : world) ? inside : 0);
   }
   return {
     get on() { return on; },

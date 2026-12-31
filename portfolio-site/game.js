@@ -13,7 +13,7 @@ const pick = list => list[Math.floor(Math.random() * list.length)];
 
 // call(i) lights the line to place i in the 3D room, call(-1) puts all lines back. play(name) makes a sound if sound is on.
 // The start of Experience: calls come in by themselves, a light runs to the right room, and a click on any room sends one there.
-const DESK = [['My X-ray is at nine. Where do I go?', 'Radiology'], ['I’m a nurse on 3 West. Is my patient’s medicine ready?', 'Pharmacy'], ['Room 214! My patient’s heart has stopped!', 'The code team is on the way'], ['My dad is in surgery. Who can tell me how he is?', 'Surgery'], ['I’m two minutes away with my son. He can’t breathe well.', 'Emergency'],
+export const DESK = [['My X-ray is at nine. Where do I go?', 'Radiology'], ['I’m a nurse on 3 West. Is my patient’s medicine ready?', 'Pharmacy'], ['Room 214! My patient’s heart has stopped!', 'The code team is on the way'], ['My dad is in surgery. Who can tell me how he is?', 'Surgery'], ['I’m two minutes away with my son. He can’t breathe well.', 'Emergency'],
   ['My sister just had her baby! Which room is she in?', 'Maternity'], ['Someone is shouting in the lobby and won’t leave.', 'Security'], ['Are my patient’s blood results back?', 'Laboratory'], ['My grandmother was admitted today. Can I see her?', 'Patient information'], ['Can I say good night to my daughter?', 'Children’s floor']];
 const TURNS = [1, 5, 8, 2, 7, 4, 6, 3];
 export function createDesk(box, { call, still }) {

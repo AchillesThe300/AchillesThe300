@@ -18,7 +18,7 @@ const BAY = { google: -4.87, gpu: -3.13, wok: -1.39, pho: .35, mars: 2.09, phone
 const HEART = [3, 11, 0];
 const rad = d => d * Math.PI / 180, mix = (a, b, t) => a + (b - a) * t;
 const ease = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-BAY.parade = BAY.pho; BAY.river = BAY.google; BAY.orion = BAY.gpu;                  // these have no room of their own on the rocket: you fly in through that window
+BAY.parade = BAY.pho; BAY.river = BAY.google; BAY.orion = BAY.gpu; BAY.front = BAY.phone;                  // these have no room of their own on the rocket: you fly in through that window
 const bay = (name, roll) => [BAY[name] * Math.cos(rad(roll)), BAY[name] * Math.sin(rad(roll)), .3];
 
 // at: what the camera looks at. az, el: from which side and how high. w, h: how much must fit in view.
@@ -87,7 +87,7 @@ for (const k in SHOTS) { const q = SHOTS[k] = { ...base, ...SHOTS[k] }; if (q.ai
 
 // Stops that go through the glass: which world, and the way you look at the start and the end of the stop (degrees to the right). Two more numbers: the same on a phone.
 export const INSIDE = {
-  desk: ['phone', -6, -2], hackathon: ['mars', -7, 1, 4, 9], phone: ['phone', -3, -7], board: ['phone', 21, 15, 17, 13], switch: ['phone', 1, -2],
+  desk: ['front', -4, 1, -1, 1], hackathon: ['mars', -7, 1, 4, 9], phone: ['phone', -3, -7], board: ['phone', 21, 15, 17, 13], switch: ['phone', 1, -2],
   mars: ['mars', 1, -7, 9, 4], pho: ['pho', -8, 8], wok: ['wok', -12, 11], gpu: ['gpu', 8, -10], google: ['google', -9, 8], river: ['river', 15, 21, 17, 19], hands: ['orion', 3, 6, 3, -2], music: ['parade', -3, 4, -3, 3], newyork: ['parade', -30, -40, -34, -42], florida: ['parade', 27, 36, 30, 38], ratings: ['parade', 6, 12, 4, 10], boa: ['parade', -18, -26, -28, -36], nationals: ['parade', -18, -26, -28, -36],
 };
 const NAMES = ['google', 'gpu', 'wok', 'pho', 'mars', 'phone'];
