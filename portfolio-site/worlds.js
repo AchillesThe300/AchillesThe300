@@ -13,6 +13,7 @@ const PLACE = {
   pho:   { step: .50, tip: -4, steam: [[2.27, -.16, -4.69, 1.5, .9], [-.75, -.84, -2.90, .55, .42], [-.44, -.84, -3.13, .55, .42]] },
   wok:   { step: .22, tip: -5, steam: [[-1.45, .02, -2.93, 1.1, .75], [0, .02, -2.93, 1.1, .75], [1.45, .02, -2.93, 1.1, .75]], fire: [[-1.45, -.70, -2.93], [0, -.70, -2.93], [1.45, -.70, -2.93]] },
   gpu:   { step: .45, tip: -4 },
+  google:{ step: .34, tip: -7 },
   phone: { step: .13, tip: -9, steam: [[.70, -.42, -.95, .16, .28]] },
 };
 
@@ -116,7 +117,7 @@ export function createWorlds(renderer, { small, still, puffs, draw }) {
       const raw = Uint8Array.from(atob(j.far), c => c.charCodeAt(0)), q = new Uint16Array(raw.buffer), pos = new Float32Array(j.w * j.h * 3), uv = new Float32Array(j.w * j.h * 2), idx = new Uint32Array((j.w - 1) * (j.h - 1) * 6);
       let k = 0; for (let y = 0; y < j.h; y++) for (let x = 0; x < j.w; x++) { const i = y * j.w + x, u = x / (j.w - 1), v = y / (j.h - 1), r = 1 / Math.max(q[i] / 65535 * j.most, 1 / 70), d = way(u, v, r); pos.set(d, i * 3); uv[i * 2] = u; uv[i * 2 + 1] = v; if (x < j.w - 1 && y < j.h - 1) { idx.set([i, i + j.w, i + 1, i + 1, i + j.w, i + j.w + 1], k); k += 6; } }
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(new T.BufferAttribute(idx, 1));
-      w.group.add(mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, uniforms: { ...shared, ...w.uniforms, warm: { value: { phone: .10, pho: .14, wok: .20, gpu: .34, mars: .24 }[name] } },
+      w.group.add(mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, uniforms: { ...shared, ...w.uniforms, warm: { value: { phone: .10, pho: .14, wok: .20, gpu: .34, mars: .24, google: .16 }[name] } },
         vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
         fragmentShader: `${OPENING} varying vec2 u; uniform sampler2D map; uniform float warm; void main(){ float r, w = opening(r); if (w < .002) discard; vec3 c = texture2D(map, u).rgb; float p = max(c.r, max(c.g, c.b)); c *= 1. + warm * smoothstep(.80, 1., p);
           c *= mix(.55, 1., smoothstep(0., -.10, r)) * smoothstep(0., .012, u.x) * smoothstep(1., .988, u.x); gl_FragColor = vec4(c, w); }` }), 0));

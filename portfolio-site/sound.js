@@ -22,11 +22,14 @@ export function createSound() {
     { const f = filter('highpass', 3300), g = gain(.05); sway(g.gain, .045, .018, 5.3); const roar = filter('bandpass', 190, .6), r = gain(.4); sway(r.gain, .36, .12, 2.1); bed('wok', line(hiss, f, g), line(deep, roar, r)); }
     { const f = filter('bandpass', 760, .5); bed('gpu', line(hiss, f, gain(.055)), tone(120, .030), tone(240, .012), tone(359, .005)); }
     { const f = filter('lowpass', 320); bed('phone', line(deep, f, gain(.22))); }
+    { const f = filter('lowpass', 420); bed('google', line(deep, f, gain(.20))); }
     let beat = 0; timer = setInterval(() => { if (!on || document.hidden) return; beat++;
-      if (now.inside > .7 && now.world === 'phone' && beat % 9 === 2) ring(); if (now.inside > .7 && now.world === 'wok') crackle(); if (now.inside > .7 && now.world === 'pho' && beat % 2) drop(); }, 1000);
+      if (now.inside > .7 && now.world === 'phone' && beat % 9 === 2) ring(); if (now.inside > .7 && now.world === 'wok') crackle(); if (now.inside > .7 && now.world === 'google' && Math.random() < .6) typing(); if (now.inside > .7 && now.world === 'pho' && beat % 2) drop(); }, 1000);
   }
   // a desk phone, far enough away to be polite
   function ring() { const t = ctx.currentTime; for (const at of [0, .5]) for (const f of [660, 830]) { const o = ctx.createOscillator(), g = gain(0); o.frequency.value = f; g.gain.setValueAtTime(0, t + at); g.gain.linearRampToValueAtTime(.022, t + at + .02); g.gain.setValueAtTime(.022, t + at + .28); g.gain.exponentialRampToValueAtTime(.0004, t + at + .42); o.connect(g); g.connect(out); o.start(t + at); o.stop(t + at + .45); } }
+  // somebody in the workshop typing
+  function typing() { const t = ctx.currentTime; for (let i = 0; i < 7; i++) { const at = t + i * .11 + Math.random() * .07, o = ctx.createOscillator(), g = gain(0); o.type = 'triangle'; o.frequency.value = 1100 + Math.random() * 700; g.gain.setValueAtTime(.010 * Math.random() + .003, at); g.gain.exponentialRampToValueAtTime(.0001, at + .022); o.connect(g); g.connect(out); o.start(at); o.stop(at + .04); } }
   function crackle() { const t = ctx.currentTime; for (let i = 0; i < 4; i++) { const at = t + Math.random(), o = ctx.createOscillator(), g = gain(0); o.type = 'triangle'; o.frequency.value = 1500 + Math.random() * 2600; g.gain.setValueAtTime(.014 * Math.random(), at); g.gain.exponentialRampToValueAtTime(.0001, at + .03); o.connect(g); g.connect(out); o.start(at); o.stop(at + .05); } }
   function drop() { const t = ctx.currentTime + Math.random() * .6, o = ctx.createOscillator(), g = gain(0), f = 900 + Math.random() * 900; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.7, t + .06); g.gain.setValueAtTime(.012, t); g.gain.exponentialRampToValueAtTime(.0001, t + .11); o.connect(g); g.connect(out); o.start(t); o.stop(t + .13); }
   // the call game: a call connects, or it was the wrong department
@@ -35,7 +38,7 @@ export function createSound() {
   function mix() {
     if (!ctx) return; const { inside, world, height, power } = now, away = 1 - Math.min(1, inside * 1.15);
     to(beds.engine, away * (.35 + .4 * power) * (1 - .45 * height)); to(beds.wind, away * (1 - height)); to(beds.space, away * height);
-    for (const n of ['mars', 'pho', 'wok', 'gpu', 'phone']) to(beds[n], n === world ? inside : 0);
+    for (const n of ['mars', 'pho', 'wok', 'gpu', 'google', 'phone']) to(beds[n], n === world ? inside : 0);
   }
   return {
     get on() { return on; },

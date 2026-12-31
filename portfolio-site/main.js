@@ -90,9 +90,10 @@ if (inPreview) document.addEventListener('click', e => {
 });
 
 // the logo plate leans a little towards the mouse
-const plate = $('.marks');
+const plate = $('.marks'), panes = $('.panes');
 if (!still && matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => {
-  if (page.id !== 'home' || scrollY > innerHeight) return;
+  if (page.id !== 'home') return;
+  panes.style.setProperty('--mx', (e.clientX / innerWidth * 2 - 1).toFixed(3)); panes.style.setProperty('--my', (e.clientY / innerHeight * 2 - 1).toFixed(3));
   plate.style.setProperty('--ry', ((e.clientX / innerWidth - .5) * 7).toFixed(2) + 'deg'); plate.style.setProperty('--rx', ((.35 - e.clientY / innerHeight) * 7).toFixed(2) + 'deg');
 }, { passive: true });
 
@@ -126,13 +127,14 @@ setInterval(() => { if (sound.on && view) sound.set({ inside: view.inside, world
 document.addEventListener('visibilitychange', () => sound.pause(document.hidden));
 
 // ---------- start ----------
+function first() { try { const seen = sessionStorage.getItem('launched'); sessionStorage.setItem('launched', '1'); return !seen; } catch { return true; } }   // the long opening plays once, a reload gets the short one
 show(location.hash || '#home', true);
 document.fonts?.ready.then(() => { measure(); update(); });
 try {
-  view = createScene($('#sky'), { still, onSky, pin: $('#pin'), hint, tags: Object.fromEntries($$('#tags a').map(a => [a.dataset.bay, a])), onProgress: p => $('#load').style.setProperty('--done', p) });
+  view = createScene($('#sky'), { still, onSky, pin: $('#pin'), hint, flash: $('#flash'), tags: Object.fromEntries($$('#tags a').map(a => [a.dataset.bay, a])), onProgress: p => $('#load').style.setProperty('--done', p) });
   update(); await view.load();
-  document.documentElement.classList.add('ready'); update(); view.start({ intro: page.id === 'home' && scrollY < 40 });
-  const SPOT = { pho: '#pho-saigon', wok: '#golden-wok', mars: '#wall-life', gpu: '#gpu-cloud', phone: '#experience' };
+  document.documentElement.classList.add('ready'); update(); view.start({ intro: page.id === 'home' && scrollY < 40, full: first() });
+  const SPOT = { pho: '#pho-saigon', wok: '#golden-wok', mars: '#wall-life', gpu: '#gpu-cloud', google: '#google-developer-groups', phone: '#experience' };
   const free = e => !e.target.closest('a, button, .text, header, dialog');
   const over = e => { if (!free(e)) return {}; const cert = view.certAt(e.clientX, e.clientY); return cert >= 0 ? { cert } : { bay: view.bayAt(e.clientX, e.clientY) }; };
   addEventListener('pointermove', e => {

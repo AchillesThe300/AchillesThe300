@@ -11,7 +11,7 @@ function copies(shape, count, attrs) {
 // ---------- exhaust smoke: puffs leave the engine, grow and thin out. There is none in space. ----------
 export function createSmoke(cu, count, rnd) {
   const seed = []; for (let i = 0; i < count; i++) seed.push((i + rnd() * .6) / count, rnd() * 6.283, Math.floor(rnd() * 6), rnd());
-  const u = { map: cu.map, night: cu.night, dawn: cu.dawn, time: cu.time, engine: cu.engine, back: { value: new T.Vector3(0, -1, 0) }, power: { value: 1 } };
+  const u = { map: cu.map, night: cu.night, dawn: cu.dawn, dark: cu.dark, time: cu.time, engine: cu.engine, back: { value: new T.Vector3(0, -1, 0) }, power: { value: 1 } };
   const m = new T.Mesh(copies(plane, count, { seed: [seed, 4] }), new T.ShaderMaterial({
     transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, uniforms: u,
     vertexShader: `attribute vec4 seed; uniform vec3 engine, back; uniform float time, power; varying vec2 u; varying float a, hot;
@@ -21,9 +21,9 @@ export function createSmoke(cu, count, rnd) {
         u = vec2(uv.x * .5 + mod(seed.z, 2.) * .5, 1. - (floor(seed.z / 2.) + 1. - uv.y) / 3.);
         vec4 p = viewMatrix * vec4(c, 1.); vec2 k = position.xy * vec2(.5, .34) * s; p.xy += mat2(cos(q), -sin(q), sin(q), cos(q)) * k;
         a = smoothstep(0., .07, age) * pow(1. - age, 1.5) * smoothstep(2.5, 8., -p.z) * min(1., power * 1.3); hot = exp(-way * .16); gl_Position = projectionMatrix * p; }`,
-    fragmentShader: `uniform sampler2D map; uniform float night, dawn; varying vec2 u; varying float a, hot;
+    fragmentShader: `uniform sampler2D map; uniform float night, dawn, dark; varying vec2 u; varying float a, hot;
       void main(){ vec4 t = texture2D(map, u); float k = t.a * a * .62 * (1. - smoothstep(.12, .5, night)); if (k < .004) discard; float l = pow(t.r, .9);
-        vec3 c = mix(mix(vec3(.60,.66,.74), vec3(.66,.64,.74), dawn), mix(vec3(1.), vec3(1.,.93,.85), dawn), l); c = mix(c, mix(vec3(.95,.38,.12), vec3(1.05,.82,.52), l), min(.9, hot * 1.5));
+        vec3 c = mix(mix(vec3(.60,.66,.74), vec3(.66,.64,.74), dawn), mix(vec3(1.), vec3(1.,.93,.85), dawn), l); c = mix(c, c * vec3(.10,.12,.21), dark); c = mix(c, mix(vec3(.95,.38,.12), vec3(1.05,.82,.52), l), min(.9, hot * (1.5 + dark * 1.6)));
         gl_FragColor = vec4(c * k, k); }` }));
   m.frustumCulled = false; m.renderOrder = 1.5; return { mesh: m, uniforms: u };
 }
