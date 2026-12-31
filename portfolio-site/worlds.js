@@ -11,7 +11,7 @@ const way = (u, v, r = 1) => { const a = rad((u - .5) * WIDE), b = rad((.5 - v) 
 const PLACE = {
   mars:  { file: 'mars2', step: .55, zoom: .76, tip: 1.5, tallZoom: 1.16, tallTip: 1 },
   pho:   { file: 'bowl', step: .75, zoom: 1.0, tip: -5, tallZoom: 1.55, tallTip: -17, steam: [[.9, -2.1, -6.4, 4.4, 1.7], [2.6, -2.1, -8.2, 4.2, 1.7], [-1.9, -2.1, -6.6, 3.6, 1.4]] },
-  wok:   { step: .22, tip: -5, steam: [[-1.45, .02, -2.93, 1.1, .75], [0, .02, -2.93, 1.1, .75], [1.45, .02, -2.93, 1.1, .75]], fire: [[-1.45, -.70, -2.93], [0, -.70, -2.93], [1.45, -.70, -2.93]] },
+  wok:   { file: 'dragon', step: .6, zoom: 1.12, tip: 15, tallZoom: 2.1, tallTip: 19, fire: [[0, -2.12, -8.2, 4.6, 2.6], [0, -.95, -8.2, 5.0, 6.8], [0, -.95, -8.2, 2.7, 8.6]] },
   gpu:   { file: 'chip', step: 1.1, zoom: .98, tip: 5, tallZoom: 1.45, tallTip: -4 },
   google:{ step: .34, tip: -7 },
   phone: { file: 'hospital', step: .16, zoom: .92, tip: 4, tallZoom: 1.14, tallTip: 7, steam: [[.70, -.44, -.92, .16, .28]] },
@@ -70,12 +70,12 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
   }
   function fire(list) {
     const g = new T.CylinderGeometry(.33, .17, .30, 48, 10, true).translate(0, .15, 0), group = new T.Group();
-    list.forEach(([x, y, z], i) => { for (const [s, t] of [[1, 0], [.80, 3]]) { const o = mesh(g, live(
+    list.forEach(([x, y, z, wide = 1, high = 1], i) => { for (const [s, t] of [[1, 0], [.80, 3]]) { const o = mesh(g, live(
       'varying vec3 o; varying float t; void main(){ o = position; t = uv.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-      `varying vec3 o; varying float t; uniform float time, own; float h(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); } float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
-        void main(){ float r, w = opening(r), a = atan(o.x, o.z), k = ns(vec2(abs(a) * 5. + own * 7., t * 2.4 - time * 3.4)) * .62 + ns(vec2(abs(a) * 11. + own * 3., t * 5. - time * 6.4)) * .38; float f = smoothstep(t * .92, t * .92 + .22, k * .98) * (1. - t * t);
-          vec3 c = mix(vec3(1.,.22,.02), vec3(1.,.74,.26), smoothstep(.15, .75, f)); c = mix(vec3(.16,.34,1.), c, smoothstep(0., .16, t)); gl_FragColor = vec4(c * f * 1.15 * w, 1.); }`, { own: { value: i * 5 + t } }), 3); o.position.set(x, y, z); o.scale.setScalar(s); group.add(o); } });
-    const n = 26, at = []; for (const [x, y, z] of list) for (let i = 0; i < n; i++) { const a = rnd() * 6.283; at.push(x + Math.cos(a) * .3, y + .1, z + Math.sin(a) * .3, rnd()); }
+      `varying vec3 o; varying float t; uniform float time, own, many; float h(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); } float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+        void main(){ float r, w = opening(r), a = atan(o.x, o.z), k = ns(vec2(abs(a) * 5. * many + own * 7., t * 2.4 - time * 3.4)) * .62 + ns(vec2(abs(a) * 11. * many + own * 3., t * 5. - time * 6.4)) * .38; float f = smoothstep(t * .92, t * .92 + .22, k * .98) * (1. - t * t);
+          vec3 c = mix(vec3(1.,.22,.02), vec3(1.,.74,.26), smoothstep(.15, .75, f)); c = mix(vec3(.16,.34,1.), c, smoothstep(0., .16, t)); gl_FragColor = vec4(c * f * (many > 1.5 ? .50 : 1.15) * w, 1.); }`, { own: { value: i * 5 + t }, many: { value: wide > 2 ? 2 : 1 } }), 3); o.position.set(x, y, z); o.scale.set(s * wide, high, s * wide); group.add(o); } });
+    const n = 26, at = []; for (const [x, y, z, wide = 1] of list) for (let i = 0; i < n; i++) { const a = rnd() * 6.283; at.push(x + Math.cos(a) * .3 * wide, y + .1, z + Math.sin(a) * .3 * wide, rnd()); }
     group.add(mesh(copies(quad, list.length * n, { at: [at, 4] }), live(
       `attribute vec4 at; uniform float time; varying vec2 p; varying float a; void main(){ float t = fract(time * (.35 + at.w * .4) + at.w * 7.); p = position.xy * 2.; vec3 c = at.xyz + vec3(sin(time * 2. + at.w * 60.) * .10 * t, t * (.5 + at.w * .7), .1 * t); vec4 q = viewMatrix * vec4(c, 1.); q.xy += position.xy * .016; a = (1. - t) * step(.35, fract(at.w * 17.)); gl_Position = projectionMatrix * q; }`,
       `varying vec2 p; varying float a; void main(){ float r, w = opening(r); gl_FragColor = vec4(vec3(1.6,.62,.14) * max(0., 1. - length(p)) * a * w, 1.); }`), 5));
@@ -132,6 +132,8 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
     // lanterns leave the bowl for the night sky, and the boats' lamps breathe
     pho: () => [lights([[-2.19, -1.50, -5.12, 1.5, .62, .18, .55, 2, 0], [2.83, -1.54, -5.06, 1.5, .62, .18, .55, 2, .4], [-2.72, -1.66, -9.7, 1.5, .62, .18, .5, 2, .7], [2.92, -1.66, -10.1, 1.5, .62, .18, .5, 2, .2], [3.87, -1.70, -6.34, 1.5, .62, .18, .5, 2, .55]]),
       drift(Array.from({ length: small ? 16 : 26 }, (_, i) => { const x = span(-5.5, 5.5), z = -span(7, 14); return [[x, -1.4, z], [x * 1.25 + span(-1, 1), span(4.5, 7.5), z - 2], [[1.7, .72, .22], [1.7, .42, .16], [1.5, .95, .45]][i % 3], span(.30, .52), span(.018, .034), rnd(), .22]; }))],
+    // sparks fly up around the dragon
+    wok: () => [drift(Array.from({ length: small ? 60 : 120 }, () => { const a = rnd() * 6.283, d = span(.4, 2.1), x = d * Math.sin(a), z = -8.2 + d * Math.cos(a), k = span(1.2, 2.2); return [[x, -.7, z], [x * k, span(3.5, 7.5), -8.2 + (z + 8.2) * k], [2.2, span(.55, 1.05), .16], span(.05, .12), span(.09, .22), rnd(), span(.10, .30)]; }))],
     // data runs along the wires into the chip, and out again
     gpu: () => { const out = [], y = -8.52, C = [[.45, 1.5, .55], [.25, 1.4, .9], [.9, 1.6, .5]]; for (let q = -14; q <= 14; q++) { const a = q * .62, b = q * 1.18, z = 9.5 + Math.abs(q) * .72, p = [[a, y, -3], [a, y, -z], [b, y, -(z + Math.abs(b - a))], [b, y, -24.5]]; out.push([q % 2 ? p : p.reverse(), C[(q + 14) % 3], q % 3 ? .12 : .2, span(7, 15), rnd()]); } return [roads(out)]; },
   };
@@ -150,7 +152,7 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
       const raw = Uint8Array.from(atob(j.far), c => c.charCodeAt(0)), q = new Uint16Array(raw.buffer), pos = new Float32Array(j.w * j.h * 3), uv = new Float32Array(j.w * j.h * 2), idx = new Uint32Array((j.w - 1) * (j.h - 1) * 6);
       let k = 0; for (let y = 0; y < j.h; y++) for (let x = 0; x < j.w; x++) { const i = y * j.w + x, u = x / (j.w - 1), v = y / (j.h - 1), r = 1 / Math.max(q[i] / 65535 * j.most, 1 / 70), d = way(u, v, r); pos.set(d, i * 3); uv[i * 2] = u; uv[i * 2 + 1] = v; if (x < j.w - 1 && y < j.h - 1) { idx.set([i, i + j.w, i + 1, i + 1, i + j.w, i + j.w + 1], k); k += 6; } }
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(new T.BufferAttribute(idx, 1));
-      w.group.add(mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, uniforms: { ...shared, ...w.uniforms, warm: { value: { phone: .10, pho: .14, wok: .20, gpu: .34, mars: .24, google: .16 }[name] } },
+      w.group.add(mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, uniforms: { ...shared, ...w.uniforms, warm: { value: { phone: .10, pho: .14, wok: .05, gpu: .34, mars: .24, google: .16 }[name] } },
         vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
         fragmentShader: `${OPENING} varying vec2 u; uniform sampler2D map, near; uniform vec4 box; uniform float warm, sharp; void main(){ float r, w = opening(r); if (w < .002) discard; vec3 c = texture2D(map, u).rgb;
           vec2 q = (u - box.xy) / (box.zw - box.xy), k = smoothstep(vec2(0.), vec2(.05), q) * smoothstep(vec2(0.), vec2(.05), 1. - q); if (sharp * k.x * k.y > 0.) c = mix(c, texture2D(near, q).rgb, sharp * k.x * k.y);

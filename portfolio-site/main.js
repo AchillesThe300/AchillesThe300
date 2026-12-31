@@ -28,8 +28,9 @@ function measure() {
 // where to stop so that a section's words are in full view
 function landing(s) {
   const r = s.querySelector('.text').getBoundingClientRect(), H = innerHeight, sheet = getComputedStyle(s).alignItems === 'end';
-  return r.top + scrollY - (r.height > H - 110 ? 96 : sheet ? H - r.height - 14 : (H - r.height) / 2);
+  return r.top + scrollY - (r.height > H - 110 ? 96 : sheet ? H - r.height - 14 : Math.max((H - r.height) / 2, Math.min(92, H - r.height - 12)));
 }
+let leap = false;
 function show(hash, first) {
   if (hash === '#my-certificates') hash = '#certificates';
   const spot = document.getElementById(hash.slice(1)) || $('#home'), next = spot.closest('.page') || $('#home'), changed = next !== page;
@@ -40,7 +41,7 @@ function show(hash, first) {
   }
   measure();
   const at = spot !== page && stops.includes(spot) ? landing(spot) : 0;
-  scrollTo({ top: at, behavior: changed || still ? 'instant' : 'smooth' }); update(changed && !first ? 2.3 : 3.2);  if (changed && !first) setTimeout(ahead, 1200);
+  scrollTo({ top: at, behavior: changed || still || leap ? 'instant' : 'smooth' }); update(changed && !first ? 2.3 : 3.2);  if (changed && !first) setTimeout(ahead, 1200);
 }
 
 // ---------- scroll position to camera shot ----------
@@ -153,7 +154,10 @@ try {
     if (e.pointerType !== 'mouse') return; if (view.dragging) { document.body.style.cursor = 'grabbing'; return; }
     const o = over(e), tag = e.target.closest('#tags a'); document.body.style.cursor = o.bay || o.cert >= 0 || o.room >= 0 ? 'pointer' : ''; view.hover(o.bay || tag?.dataset.bay || null); $$('#tags a').forEach(a => a.classList.toggle('hot', a.dataset.bay === o.bay));
   }, { passive: true });
-  addEventListener('click', e => { if (view.dragged) return; const o = over(e); if (getSelection().toString()) return; if (o.cert >= 0) showPaper(o.cert); else if (o.room >= 0) { desk.pick(o.room); sound.play('yes'); } else if (o.bay) location.hash = SPOT[o.bay]; });
+  addEventListener('click', e => { if (view.dragged) return; const o = over(e); if (getSelection().toString()) return; if (o.cert >= 0) showPaper(o.cert); else if (o.room >= 0) { desk.pick(o.room); sound.play('yes'); } else if (o.bay) into(o.bay); });
+  // a click on a glass world flies into it, and the page jumps to its section behind the picture
+  const into = bay => { const go = () => { document.body.classList.remove('diving'); leap = true; history.pushState(null, '', SPOT[bay]); show(SPOT[bay]); leap = false; }; if (view.dive(bay, go)) { document.body.classList.add('diving'); view.hover(null); sound.play?.('yes'); } else location.hash = SPOT[bay]; };
+  $('#tags').addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); into(a.dataset.bay); });
 } catch (err) {
   console.warn('The 3D view could not start, showing a picture instead.', err); document.documentElement.classList.add('flat'); speaker.hidden = true; sky = false; document.body.removeAttribute('style'); update();
 }

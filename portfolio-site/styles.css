@@ -43,10 +43,8 @@ body, #sky { touch-action: pan-y pinch-zoom; }          /* a finger moving sidew
 #tags a { position: fixed; z-index: 3; left: 0; top: 0; color: #fff; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity .4s, visibility .4s; }
 #tags a.on { opacity: 1; visibility: visible; }
 #tags a { font-size: 17px; font-weight: 600; white-space: nowrap; }
-#tags a::before { content: ""; position: absolute; left: calc(50% - .75px); top: 4px; width: 1.5px; height: 30px; background: rgb(255 255 255 / .7); transform-origin: 0 0; transition: transform .35s var(--ease); }
-#tags a { line-height: 1.3; padding-top: 40px; display: flex; justify-content: center; text-underline-offset: 6px; text-decoration-thickness: 2px; text-shadow: 0 1px 12px #04070f, 0 0 3px #04070f; }
-#tags a:hover, #tags a.hot { text-decoration-line: underline; }
-@media (max-width: 1420px) { #tags a:nth-child(even) { padding-top: 70px; } #tags a:nth-child(even)::before { height: 60px; } }          /* narrow windows: the names stand in two rows, so they never touch */
+#tags a { line-height: 1.3; padding: 12px 6px 6px; text-align: center; text-shadow: 0 1px 12px #04070f, 0 0 3px #04070f; } #tags b, #tags span { display: block; } #tags b { font-weight: 600; font-size: clamp(17px, 1.55vw, 24px); text-underline-offset: 5px; text-decoration-thickness: 2px; } #tags span { font-size: clamp(14px, 1.12vw, 17px); font-weight: 400; color: rgb(233 239 250 / .82); }
+#tags a:hover b, #tags a.hot b { text-decoration-line: underline; } .diving .stop .text { opacity: 0; transition: opacity .35s; }
 
 /* top bar */
 header { position: fixed; z-index: 4; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 22px var(--gutter); transition: color .25s; }
@@ -240,7 +238,7 @@ dt { font-weight: 600; } dd { color: var(--soft); }
   .works .text.wide, .flat .works .text.wide { width: 100%; padding-inline: 0; overflow: hidden; } .works h2 { padding-inline: 20px; }
   .panes { display: flex; gap: 22px; margin-top: 18px; padding: 12px 24px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; perspective: none; scrollbar-width: none; touch-action: pan-x pan-y; } .panes::-webkit-scrollbar { display: none; }
   .panes li, .panes li:nth-child(n) { flex: 0 0 min(66vw, 300px); scroll-snap-align: start; transform: none; } .pane { height: clamp(150px, 27svh, 260px); border-radius: 34px; } .panes b { font-size: 22px; } .panes i { font-size: 15px; } .tell { font-size: 16px; }
-  .wall { grid-template-columns: 1fr 1fr; gap: 16px 14px; } .wall a { font-size: 16px; } .about { padding: 14px 16px; } dialog { width: 94vw; } .about .turn { width: 100%; } .about .turn button { flex: 1; } #tags { display: none; }
+  .wall { grid-template-columns: 1fr 1fr; gap: 16px 14px; } .wall a { font-size: 16px; } .about { padding: 14px 16px; } dialog { width: 94vw; } .about .turn { width: 100%; } .about .turn button { flex: 1; } #tags a { padding-top: 5px; } #tags b { font-size: 16px; } #tags span { display: none; }
 }
 
 @media (max-width: 819px) and (max-height: 780px) { .hero .lead { font-size: 17px; line-height: 1.38; margin-top: 10px; } .marks { margin-top: 12px; } .hero .acts { margin-top: 16px; } .hero .resumes a { min-height: 46px; } }

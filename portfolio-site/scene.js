@@ -4,6 +4,7 @@ import * as T from './vendor/three/three.module.min.js';
 import { GLTFLoader } from './vendor/three/GLTFLoader.js';
 import { MeshoptDecoder } from './vendor/three/meshopt_decoder.module.js';
 import { createGlow, DISPLAY } from './glow.js';
+import { createGlobes } from './globes.js';
 import { createWorlds } from './worlds.js';
 import { arcs, sunrise } from './arcs.js';
 import { createSmoke, createCalls, createCertificates, createLife, createCrew, createCap } from './extras.js';
@@ -50,7 +51,8 @@ export const SHOTS = {
   engines:  { at: [-2.55, -7, 0], az: -36, el: -24, w: 6.4, h: 7, roll: 68, night: 1, alt: 70, earth: [-40, -118, -150, 100], flame: .6 },
   music:    { at: [.4, .2, 0], az: 24, el: -7, w: 10.5, h: 13, roll: 58, night: 1, alt: 74, earth: [40, -112, -150, 100] },
 
-  fleet:    { at: [-1.25, 0, 0], side: 'b', az: -11, el: 9, w: 17.1, h: 6.4, night: 1, alt: 62, earth: [4, -106, -150, 100], tags: 1 },
+  fleet:    { at: [-1.25, 0, 0], side: 'f', az: -16, el: 10, w: 15.5, h: 3, roll: 8, night: 1, alt: 62, earth: [4, -106, -150, 100], tags: 1 },
+  fleetTall: { at: [-1.25, 0, 0], side: 'f', az: -30, el: 9, w: 21, h: 4, roll: 40, night: 1, alt: 62, earth: LOW, tags: 1 },
   mars:     { at: bay('mars', 86), az: -15, el: 8, w: 2.5, h: 2.6, roll: 86, night: 1, alt: 66, earth: LOW },
   pho:      { at: bay('pho', 84), az: 12, el: 13, w: 2.5, h: 2.6, roll: 84, night: 1, alt: 68, earth: LOW },
   wok:      { at: bay('wok', 86), az: -13, el: 12, w: 2.5, h: 2.6, roll: 86, night: 1, alt: 70, earth: LOW },
@@ -252,6 +254,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
   };
 
   const certs = createCertificates((...a) => std(...a), (f, ok) => textures.load(f, t => { ok(t); draw(); })); scene.add(certs.group);
+  const globes = createGlobes(scene, { textures, still }); globes.changed = () => still && draw();
   const crew = createCrew((...a) => std(...a), rnd), cap = createCap((...a) => std(...a)); ship.add(crew.group, cap.group); let tip = 5.6;
 
   async function load() {
@@ -288,7 +291,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
   // ---------- camera ----------
   const keys = ['x', 'y', 'z', 'az', 'el', 'w', 'h', 'cx', 'cy', 'aw', 'ah', 'roll', 'night', 'alt', 'flame', 'heart', 'ex', 'ey', 'ez', 'er', 'lat', 'lon', 'dawn', 'name', 'calls', 'certs', 'tags', 'crew', 'cap', 'in', 'yaw', 'pitch', 'go', 'rise', 'rx', 'ry'];
   const tall = () => W < 820 || W / H < .95;
-  const region = side => tall() ? [.5, side === 'b' ? .36 : .26, .98, side === 'b' ? .5 : .42] : side === 'b' ? [.5, .67, .92, .56] : side === 'c' ? [.5, .50, .96, .98] : side === 'l' ? [.29, .52, .50, .84] : [.72, .52, .54, .86];
+  const region = side => tall() ? [.5, side === 'b' ? .36 : .26, .98, side === 'b' ? .5 : .42] : side === 'b' ? [.5, .67, .92, .56] : side === 'f' ? [.73, .29, .46, .30] : side === 'c' ? [.5, .50, .96, .98] : side === 'l' ? [.29, .52, .50, .84] : [.72, .52, .54, .86];
   const vec = name => { if (tall() && SHOTS[name + 'Tall']) name += 'Tall'; const s = SHOTS[name], words = H < 700 ? 420 : 478, r = name === 'heroTall' ? [.5, (H - words + 66) / 2 / H, .98, Math.max(.2, (H - words - 66) / H)] : region(s.side); let e = s.earth; if (r[2] > .9 && e[3] < 50 && !s.aim) e = [-.75, e[1] + .12, e[2] * 1.5, e[3]];   // on a phone, step back so the whole Earth fits
     let face = s.face, up = s.rise || [.4, .1]; if (s.rise && !tall()) { const k = Math.max(.78, Math.min(1.2, W / H / 1.94)); e = [e[0] * k, ...e.slice(1)]; face = facing(e, [s.aim[0] * k, s.aim[1]]); up = [up[0] * k, up[1]]; }      // a wider window spreads the picture out
     return [...s.at, s.az, s.el, s.w, s.h, ...r, s.roll, s.night, s.alt, s.flame, s.heart, ...e, ...face, s.dawn, s.name, s.calls, s.certs, s.tags, s.crew, s.cap, 0, 0, 0, 0, s.rise ? 1 : 0, ...up]; };
@@ -296,7 +299,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
   const within = (name, go) => { const [w, l, m, tl = l, tm = m] = INSIDE[name], [a, b] = tall() ? [tl, tm] : [l, m], q = vec(name), set = o => { for (const k in o) q[keys.indexOf(k)] = o[k]; }, asp = W / H, up = tall();
     set({ x: 0, y: BAY[w], z: .3, az: 0, el: 0, w: up ? .01 : 1.15 + .325 * asp, h: up ? 1.549 : .01, cx: .5, cy: .5, aw: 1, ah: 1, roll: 90, in: 1, yaw: mix(a, b, go), go }); return q; };
   let goal = null, now = null, pull = 3.2, clock = 0, launch = 1, opening = 0, hurry = false, mx = 0, my = 0, tx = 0, ty = 0, spinX = 0, spinY = 0, dragX = 0, dragY = 0, hot = null;
-  let world = null, worldShot = null, goalWorld = null, goalShot = null, lookX = 0, lookY = 0, toX = 0, toY = 0, cover = 0, looked = false, open = 1, toFree = 1;
+  let words = 1, world = null, worldShot = null, goalWorld = null, goalShot = null, lookX = 0, lookY = 0, toX = 0, toY = 0, cover = 0, looked = false, open = 1, toFree = 1;
   const Z = new T.Vector3(0, 0, 1), size = new T.Vector2(), V = new T.Vector3(), Q = new T.Quaternion(), M = new T.Matrix4(), E = new T.Vector3(), SUN = new T.Vector3();
   const v = {};
   function place(dt) {
@@ -329,6 +332,8 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
       halo.lookAt(camera.position); halo.scale.setScalar(1.25 / Math.sqrt(Math.max(.02, 1 - s * s))); halo.material.uniforms.edge.value = .8; 
     }
     if (heart) { heart.visible = v.heart > .02; const b = clock * 1.15 % 1, beat = still ? 0 : Math.exp(-((b - .12) ** 2) / .0022) + .55 * Math.exp(-((b - .34) ** 2) / .003); heart.scale.setScalar((.6 + .4 * v.heart) * (1 + .055 * beat)); heart.rotation.y = -.35 + (still ? 0 : Math.sin(clock * .5) * .22); }
+    globes.update({ show: v.tags * ease(.9, 1, launch), dt, clock, W, H, tall: tall(), floor: words * H, camera, cx: v.cx, cy: v.cy, hot, mx, my, from: (n, out) => out.set(BAY[n], 0, .6).applyAxisAngle(Z, ship.rotation.z).add(lift.position) });
+    if (globes.deep && globes.waited > 1 && (cover === 2 || globes.waited > 6)) globes.done();
     if (pin) {
       const on = v.er < 50 && show > .96 && goal && Math.abs(v.er - goal[keys.indexOf('er')]) < .12;
       if (on) { const la = rad(PIN[0]), lo = rad(PIN[1]); V.set(Math.cos(la) * Math.cos(lo), Math.sin(la), -Math.cos(la) * Math.sin(lo)); globe.updateWorldMatrix(true, false); V.applyMatrix4(globe.matrixWorld).project(camera); const x = (V.x * .5 + .5) * W; pin.classList.toggle('under', W < 820); pin.classList.toggle('left', W >= 820 && x > W - 225); pin.style.transform = `translate(${x.toFixed(1)}px, ${((.5 - V.y * .5) * H).toFixed(1)}px)`; }
@@ -359,9 +364,9 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
       lean: [mx * .7 + sway * Math.sin(clock * .31) * .30, my * .5 + sway * Math.sin(clock * .43) * .16, (inside - 1) * 1.1 + v.go * .75], cx: up ? .5 : .67, cy: up ? mix(.29, .47, ease(.45, .95, open)) : .5, floor: up ? Math.max(.62, Math.min(1, open + .06)) : 1 });
     if (hint) hint.classList.toggle('on', cover === 2 && !looked && open > .45 && v.in > .97);
   }
-  // the window labels follow the windows
+  // the names under the glass worlds
   function label() {
-    const on = v.tags > .9 && !tall(); for (const n in tags) { const el = tags[n]; el.classList.toggle('on', on); if (!on) continue; V.set(BAY[n], -1.16, .2).applyAxisAngle(Z, ship.rotation.z).add(lift.position).project(camera); el.style.transform = `translate(calc(${((V.x * .5 + .5) * W).toFixed(1)}px - 50%), ${((.5 - V.y * .5) * H).toFixed(1)}px)`; }
+    const on = v.tags > .93 && !globes.deep; for (const n in tags) { const el = tags[n], b = globes.spot(n); el.classList.toggle('on', on && !!b); if (!on || !b) continue; el.style.transform = `translate(calc(${b.x.toFixed(1)}px - 50%), ${(b.y + b.r).toFixed(1)}px)`; }
   }
   // ---------- drawing, with glow where the device can keep up ----------
   let shine = createGlow(renderer, small);
@@ -384,7 +389,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
     // While you scroll, the picture may be drawn with fewer dots to stay smooth. Half a second after you stop, it is drawn again with every dot your screen has.
     const calm = clock - stirred > .5 && !held && launch === 1 && cover !== 1 && restOk; if (calm !== resting && (resting || most() > dpr * 1.06)) { resting = calm; restTimes = []; dots(calm ? most() : dpr); }
     place(dt); enter(dt); paint();
-    if (resting) { if (raw < 3) restTimes.push(raw); if (restTimes.length >= 20) { const mid = restTimes.sort((a, b) => a - b)[10]; restTimes = []; if (mid > .07) { restOk = resting = false; dots(dpr); } } return; }
+    if (resting) { if (raw < 3) restTimes.push(raw); if (restTimes.length >= 20) { const mid = restTimes.sort((a, b) => a - b)[10]; restTimes = []; if (mid > .07) { restOk = resting = false; dots(dpr); paint(); } } return; }
     if (cover !== wasCover) { wasCover = cover; times = []; spent = 0; }                       // the flight through the glass draws both sides, so it doesn't count
     if (raw < 3 && cover !== 1 && launch === 1) { spent += raw; times.push(raw); }
     if (times.length >= 45 || (spent > 1.5 && times.length >= 9)) { const mid = times.sort((a, b) => a - b)[times.length >> 1]; times = []; spent = 0; settled = true; tune(mid); }   // the middle one, so a single hiccup while loading doesn't count
@@ -404,7 +409,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
     }
   }
   const most = () => { const own = devicePixelRatio || 1; return Math.max(Math.min(own, 1), Math.min(own, small ? 2.6 : 2, Math.sqrt(5.6e6 / (W * H)))); };
-  function sharp(q) { dpr = q; if (!resting) dots(q); }
+  function sharp(q) { dpr = q; if (!resting) { dots(q); if (ready && now) paint(); } }                       // a new size empties the canvas, so draw at once
   function dots(dpr) { renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); renderer.getDrawingBufferSize(size); shine?.size(size.x, size.y); stars.material.uniforms.dpr.value = dpr; }
   function resize() {
     W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; if (!settled) dpr = still ? most() : Math.min(devicePixelRatio || 1, small ? 2 : 1.75);
@@ -426,11 +431,11 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
 
   const ray = new T.Raycaster(), box = new T.Box3();
   return {
-    load, resize, soon: shots => worlds.soon([...new Set(shots.map(n => INSIDE[n]?.[0]).filter(Boolean))]),
+    load, resize, soon: shots => { if (shots.includes('fleet')) globes.want(); return worlds.soon([...new Set(shots.map(n => INSIDE[n]?.[0]).filter(Boolean))]); },
     // fly: shot a, shot b and how far between them; quick jumps when motion is turned off
     // Between two worlds the way goes out through one window and in through the next. go: how far along stop a you have scrolled. free: how much of the screen is above the words.
     fly(a, b, t, speed = 3.2, go = 0, free = 1) {
-      if (goal) stirred = clock; toFree = free; hurry = a !== 'hero' || t > .04;              // whoever scrolls or leaves doesn't have to wait for the opening
+      if (goal) stirred = clock; toFree = free; words = free; hurry = a !== 'hero' || t > .04;              // whoever scrolls or leaves doesn't have to wait for the opening
       const wa = INSIDE[a]?.[0], wb = INSIDE[b]?.[0], path = [], long = [];
       if (a === b || t <= 0) path.push(wa ? within(a, go) : vec(a)); else if (t >= 1) path.push(wb ? within(b, 0) : vec(b));
       else if (wa && wa === wb) { path.push(within(a, 1), within(b, 0)); long.push(1); }
@@ -443,12 +448,14 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
     call: i => worlds.call(i), roomAt: (x, y) => ready && now && v.in > .9 ? worlds.room(x / W, y / H) : -1, get inside() { return v.in || 0; }, get world() { return world; }, get height() { return v.night || 0; }, get power() { return v.flame || 0; },
     start({ intro = false, full = false } = {}) { if (still) { draw(); return; } if (intro) { launch = 0; opening = full ? 1 : 0; } last = performance.now(); requestAnimationFrame(frame); },
     get dragged() { return moved > 6; }, get dragging() { return held && moved > 6; },
-    hover(n) { hot = n; }, focus(i) { certs.focus(i); if (still) draw(); },
+    hover(n) { hot = n; },
+    // into one of the glass worlds. go: moves the page to its section
+    dive(n, go) { if (still || !(v.tags > .5) || !globes.spot(n)) return false; worlds.want([n]); return globes.dive(n, () => { go(); now = goal.slice(); world = goalWorld; worldShot = goalShot; lookX = lookY = toX = toY = 0; }); }, focus(i) { certs.focus(i); if (still) draw(); },
     // which certificate is under the pointer, if any
     certAt(x, y) { if (!ready || !now || v.certs < .6) return -1; ray.setFromCamera(new T.Vector2(x / W * 2 - 1, 1 - y / H * 2), camera); const q = ray.intersectObjects([...certs.cards, hull], true)[0]; return q && q.object.userData.i !== undefined ? q.object.userData.i : -1; },
     // which bay is under the pointer, if any
     bayAt(x, y) {
-      if (!ready || !now || v.certs > .6 || v.in > .3) return null; ray.setFromCamera(new T.Vector2(x / W * 2 - 1, 1 - y / H * 2), camera); const r = ray.ray.clone(); ship.updateMatrixWorld(); r.applyMatrix4(M.copy(ship.matrixWorld).invert());
+      if (!ready || !now || v.certs > .6 || v.in > .3) return null; ray.setFromCamera(new T.Vector2(x / W * 2 - 1, 1 - y / H * 2), camera); if (v.tags > .5) return globes.at(x, y); const r = ray.ray.clone(); ship.updateMatrixWorld(); r.applyMatrix4(M.copy(ship.matrixWorld).invert());
       for (const n in BAY) { box.min.set(BAY[n] - .8, -.8, -1); box.max.set(BAY[n] + .8, .8, 1); if (r.intersectsBox(box)) return n; } return null;
     },
   };
