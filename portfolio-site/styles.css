@@ -475,11 +475,11 @@ body:has(#wow.on) #hint { bottom: 100px; }
 
 /* A big window (a Mac with the browser full size): the words grow with it. Music keeps its own look. */
 @media (min-width: 1500px) and (min-height: 820px) and (min-aspect-ratio: 19/20) {
-  .stop:where(:not(#music *)) .text { width: min(43vw, 820px); font-size: 24px; } .stop:where(:not(#music *)) .text.wide { width: min(100%, 62vw); font-size: 23px; } #my-resumes .text.wide { width: 100%; }
-  :root:not(#k) .stop:where(:not(#music *)) .text .when { font-size: 21px; } :root:not(#k) .stop:where(:not(#music *)) .text .small:not(h2) { font-size: 19px; }
-  .stop:where(:not(#music *)) .text h2 { font-size: clamp(64px, 4.2vw, 84px); } .stop.big:where(:not(#music *)) .text h2 { font-size: clamp(72px, 4.6vw, 92px); } .stop[data-shot=hackathon] .text h2 { font-size: 70px; max-width: 10.6em; }
-  .stop:where(:not(#music *)) .text .rows { max-width: 640px; } .stop:where(:not(#music *)) .text .rows p { font-size: 22.5px; } :root:not(#k) .stop:where(:not(#music *)) .text .rows button { font-size: 22px; }
-  :root:not(#k) .stop:where(:not(#music *)) .text .acts > * { font-size: 22px; } :root:not(#k) .stop:where(:not(#music *)) .text .acts > .tagband { font-size: 18px; } .stop:where(:not(#music *)) .text .acts .soft { font-size: 19px; }
+  .stop:where(:not(#music *, .hero)) .text { font-size: 24px; } .stop:where(:not(#music *, .hero)) .text.wide { font-size: 23px; } .stop:where(:not(#music *, .hero)) .text:where(:not(.wide)) { width: min(43vw, 820px); }
+  :root:not(#k) .stop:where(:not(#music *, .hero)) .text .when { font-size: 21px; } :root:not(#k) .stop:where(:not(#music *, .hero)) .text .small:not(h2) { font-size: 19px; }
+  .stop:where(:not(#music *, .hero)) .text h2 { font-size: clamp(64px, 4.2vw, 84px); } .stop.big:where(:not(#music *, .hero)) .text h2 { font-size: clamp(72px, 4.6vw, 92px); } .stop[data-shot=hackathon] .text h2 { font-size: 70px; max-width: 10.6em; }
+  .stop:where(:not(#music *, .hero)) .text .rows { max-width: 640px; } .stop:where(:not(#music *, .hero)) .text .rows p { font-size: 22.5px; } :root:not(#k) .stop:where(:not(#music *, .hero)) .text .rows button { font-size: 22px; }
+  :root:not(#k) .stop:where(:not(#music *, .hero)) .text .acts > * { font-size: 22px; } :root:not(#k) .stop:where(:not(#music *, .hero)) .text .acts > .tagband { font-size: 18px; } .stop:where(:not(#music *, .hero)) .text .acts .soft { font-size: 19px; }
   .from-jobs { font-size: 18px !important; } #which span { font-size: 21px; } #which em { font-size: 20px; } #ask .which span, .text #ask span { font-size: 22px; } #days small { font-size: 16px; } #invite-form label, #invite-form legend { font-size: 19px; } #sign label { font-size: 19px; }
   #sheets img { aspect-ratio: 680 / 640; } #sheets span { font-size: 18px; } #my-resumes .text { padding-top: 30px; } #card span, #card-row .credit { font-size: 18px; } #keys b { font-size: 20px; }
 }
