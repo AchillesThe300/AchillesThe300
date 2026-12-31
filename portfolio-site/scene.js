@@ -7,7 +7,6 @@ import { createGlow, DISPLAY } from './glow.js';
 import { createGlobes } from './globes.js';
 import { createOrbit } from './orbit.js';
 import { createBands } from './bands.js';
-import { createHonors } from './honors.js';
 import { createPhone } from './phone.js';
 import { createWorlds } from './worlds.js';
 import { arcs, sunrise } from './arcs.js';
@@ -30,12 +29,12 @@ const bay = (name, roll) => [BAY[name] * Math.cos(rad(roll)), BAY[name] * Math.s
 // rise: where the sun comes up behind the Earth. With it, calls fly over the Earth to Cambridge.
 // earth: [x, y, distance, radius] as seen from the camera. face: latitude and longitude turned to the viewer.
 // in: 1 is through the glass, standing in the world behind that window. yaw, pitch: which way you look there. go: how far you have scrolled there.
-const base = { side: 'r', in: 0, yaw: 0, pitch: 0, go: 0, az: 0, el: 5, w: 8, h: 8, roll: 0, night: 0, alt: 0, flame: 1, heart: 0, earth: [0, -190, -200, 100], face: [20, -84], dawn: 0, dusk: 0, honors: 0, name: 0, calls: 0, certs: 0, bands: 0, tags: 0, crew: 0, cap: 0, sats: 0, rise: null };
+const base = { side: 'r', in: 0, yaw: 0, pitch: 0, go: 0, az: 0, el: 5, w: 8, h: 8, roll: 0, night: 0, alt: 0, flame: 1, heart: 0, earth: [0, -190, -200, 100], face: [20, -84], dawn: 0, dusk: 0, name: 0, calls: 0, certs: 0, bands: 0, tags: 0, crew: 0, cap: 0, sats: 0, rise: null, lean: 0, sunAz: -14.5 };
 const LOW = [6, -109, -150, 100], NEAR = [0, -.55, -9.4, 3.3];
 const PIN = [42.374, -71.11];                                // Cambridge, Massachusetts: latitude, longitude
 export const SHOTS = {
-  hero:     { at: [-1.95, 3.9, 0], side: 'c', az: -3, el: 1.5, w: 24.6, h: 15.6, roll: 86, alt: -7, dawn: 1, dusk: 1, honors: 1, flame: 1.25, name: 1 },
-  heroTall: { at: [.1, -.5, 0], az: -16, el: 3, w: 11.4, h: 14.6, roll: 80, dawn: .8, dusk: 1, honors: 1 },
+  hero:     { at: [0, .75, 0], side: 'c', az: 0, el: 0, w: 21, h: 15, roll: 88, lean: 42, alt: -1.6, sunAz: 0, dawn: 1, dusk: 1, flame: 1.5, name: 1 },
+  heroTall: { at: [0, .75, 0], az: 0, el: 0, w: 9, h: 12.8, roll: 90, lean: 50, alt: 1, sunAz: 0, dawn: 1, dusk: 1, flame: 1.5, name: 1 },
   reasons:  { at: [1.55, -.1, 0], az: -8, el: 7, w: 8.6, h: 10.4, roll: 90, night: 1, alt: 66, earth: [10, -112, -150, 100], bands: 1 },
   reasonsTall: { at: [0, -.1, 0], az: -8, el: 7, w: 8.6, h: 10.4, roll: 90, night: 1, alt: 66, earth: [10, -112, -150, 100], bands: 1 },
   papers:   { at: [0, -.1, 0], az: -10, el: 4, w: 9, h: 11.8, roll: 88, alt: 9, dawn: .55, certs: 1 },
@@ -269,7 +268,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
   const std = (color, roughness, metalness = 0, more = {}) => show(new T.MeshStandardMaterial({ color, roughness, metalness, ...more }));
   const LOOK = {
     Paint: std(0xffffff, .34), Graphite: std(0x23262a, .42, .35), Alu: std(0xb4b8bd, .32, 1), Steel: std(0xb9bdc2, .24, 1), PanelLine: std(0x55595e, .6), Ink: std(0x08090a, .45),
-    Name: std(0xf6f8fc, .24, .05, { envMapIntensity: 1.3, emissive: 0xfff1e2, emissiveIntensity: .30 }),
+    Name: std(0xf6f8fc, .24, .05, { envMapIntensity: 1.3, emissive: 0xfff1e2, emissiveIntensity: .42 }),
     NameSide: std(0xe8541a, .38, .25, { envMapIntensity: 1.2, emissive: 0xc23a06, emissiveIntensity: .35 }),
     Bell: std(0x6d6763, .27, 1, { side: T.DoubleSide }), PortGlass: std(0x05070a, .04, 0, { envMapIntensity: 1.6 }),
   };
@@ -277,7 +276,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
   const certs = createCertificates((...a) => std(...a), (f, ok) => textures.load(f, t => { ok(t); draw(); })); scene.add(certs.group);
   const globes = createGlobes(scene, { textures, still }); globes.changed = () => still && draw();
   const orbit = createOrbit((...a) => std(...a), { renderer, still }); scene.add(orbit.group);
-  const crew = createCrew((...a) => std(...a), rnd), cap = createCap((...a) => std(...a)); const bands = createBands((...a) => std(...a), { still }), honors = createHonors({ still }); const phone = createPhone({ renderer, show, still, small, redraw: () => still && draw() }); scene.add(honors.group); ship.add(crew.group, cap.group, bands.group); let tip = 5.6;
+  const crew = createCrew((...a) => std(...a), rnd), cap = createCap((...a) => std(...a)); const bands = createBands((...a) => std(...a), { still }); const phone = createPhone({ renderer, show, still, small, redraw: () => still && draw() }); ship.add(crew.group, cap.group, bands.group); let tip = 5.6;
 
   async function load() {
     const names = NAMES, tex = f => new Promise((ok, no) => textures.load(`img/${f}`, t => { t.colorSpace = T.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; step(); ok(t); }, undefined, no));
@@ -304,19 +303,19 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
     });
     parts.heart.position.set(0, 0, 0); heart = createPulse({ mesh: parts.heart, std, rnd, small, still }); heart.group.position.set(...HEART); scene.add(heart.group);
     life = createLife(parts, move);
-    // the name: two words standing in the clouds, with room for the rocket between them
-    const S = 6.35, gap = 1.95; for (const [n, side] of [['name_david', -1], ['name_juni', 1]]) { const o = parts[n], b = move[n].box; paintAll(o, m => LOOK[m.name] || LOOK.Name); o.traverse(q => { if (q.isMesh) q.castShadow = q.receiveShadow = true; }); const base = o.position.clone(); o.position.set(0, 0, 0); const g = new T.Group(); o.position.copy(base); g.add(o); g.scale.setScalar(S); g.position.x = side < 0 ? -gap - b[2] * S : gap - b[0] * S; title.add(g); }
+    // the name: one word on each side of the rocket, as wide as the pair of logo plates below it
+    const S = 5.8, MIDDLE = 8.1; for (const [n, side] of [['name_david', -1], ['name_juni', 1]]) { const o = parts[n], b = move[n].box; paintAll(o, m => LOOK[m.name] || LOOK.Name); o.traverse(q => { if (q.isMesh) q.castShadow = q.receiveShadow = true; }); const base = o.position.clone(); o.position.set(0, 0, 0); const g = new T.Group(); o.position.copy(base); g.add(o); g.scale.setScalar(S); g.position.x = side * MIDDLE + .1 - (b[0] + b[2]) / 2 * S; title.add(g); }
     title.position.set(0, -3.1, -.3); scene.add(title);
     tip = new T.Box3().setFromObject(hull).max.x; ready = true;
   }
 
   // ---------- camera ----------
-  const keys = ['x', 'y', 'z', 'az', 'el', 'w', 'h', 'cx', 'cy', 'aw', 'ah', 'roll', 'night', 'alt', 'flame', 'heart', 'ex', 'ey', 'ez', 'er', 'lat', 'lon', 'dawn', 'dusk', 'honors', 'name', 'calls', 'certs', 'tags', 'crew', 'cap', 'sats', 'bands', 'in', 'yaw', 'pitch', 'go', 'rise', 'rx', 'ry'];
+  const keys = ['x', 'y', 'z', 'az', 'el', 'w', 'h', 'cx', 'cy', 'aw', 'ah', 'roll', 'night', 'alt', 'flame', 'heart', 'ex', 'ey', 'ez', 'er', 'lat', 'lon', 'dawn', 'dusk', 'name', 'calls', 'certs', 'tags', 'crew', 'cap', 'sats', 'bands', 'in', 'yaw', 'pitch', 'go', 'rise', 'rx', 'ry', 'lean', 'sunAz'];
   const tall = () => W < 820 || W / H < .95;
   const region = side => tall() ? [.5, side === 'b' ? .36 : .26, .98, side === 'b' ? .5 : .42] : side === 'b' ? [.5, .67, .92, .56] : side === 'f' ? [.73, .29, .46, .30] : side === 'c' ? [.5, .50, .96, .98] : side === 'l' ? [.29, .52, .50, .84] : [.72, .52, .54, .86];
-  const vec = name => { if (tall() && SHOTS[name + 'Tall']) name += 'Tall'; const s = SHOTS[name], words = H < 700 ? 480 : 545, r = name === 'heroTall' ? [.5, (H - words + 66) / 2 / H, .98, Math.max(.2, (H - words - 66) / H)] : region(s.side); let e = s.earth; if (r[2] > .9 && e[3] < 50 && !s.aim) e = [-.75, e[1] + .12, e[2] * 1.5, e[3]];   // on a phone, step back so the whole Earth fits
+  const vec = name => { if (tall() && SHOTS[name + 'Tall']) name += 'Tall'; const s = SHOTS[name], words = H < 700 ? 480 : 545, r = name === 'heroTall' ? [.495, 261 / H, .98, 330 / H] : region(s.side); let e = s.earth; if (r[2] > .9 && e[3] < 50 && !s.aim) e = [-.75, e[1] + .12, e[2] * 1.5, e[3]];   // on a phone, step back so the whole Earth fits
     let face = s.face, up = s.rise || [.4, .1]; if (s.rise && !tall()) { const k = Math.max(.78, Math.min(1.2, W / H / 1.94)); e = [e[0] * k, ...e.slice(1)]; face = facing(e, [s.aim[0] * k, s.aim[1]]); up = [up[0] * k, up[1]]; }      // a wider window spreads the picture out
-    return [...s.at, s.az, s.el, s.w, s.h, ...r, s.roll, s.night, s.alt, s.flame, s.heart, ...e, ...face, s.dawn, s.dusk, s.honors, s.name, s.calls, s.certs, s.tags, s.crew, s.cap, s.sats, s.bands, 0, 0, 0, 0, s.rise ? 1 : 0, ...up]; };
+    return [...s.at, s.az, s.el, s.w, s.h, ...r, s.roll, s.night, s.alt, s.flame, s.heart, ...e, ...face, s.dawn, s.dusk, s.name, s.calls, s.certs, s.tags, s.crew, s.cap, s.sats, s.bands, 0, 0, 0, 0, s.rise ? 1 : 0, ...up, s.lean, s.sunAz]; };
   // the same stop from the inside: so close to the glass that the window's frame is out of the picture
   const within = (name, go) => { const [w, l, m, tl = l, tm = m] = INSIDE[name], [a, b] = tall() ? [tl, tm] : [l, m], q = vec(name), set = o => { for (const k in o) q[keys.indexOf(k)] = o[k]; }, asp = W / H, up = tall();
     set({ x: 0, y: BAY[w], z: .3, az: 0, el: 0, w: up ? .01 : 1.15 + .325 * asp, h: up ? 1.549 : .01, cx: .5, cy: .5, aw: 1, ah: 1, roll: 90, in: 1, yaw: mix(a, b, go), go }); return q; };
@@ -327,19 +326,19 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
   function place(dt) {
     keys.forEach((k, i) => v[k] = now[i]);
     const show1 = liftoff(), up = 1 - (1 - launch) ** 3, idle = still ? 0 : Math.sin(clock * .7);
-    lift.position.y = show1 ? show1.y : -15 * (1 - up) + idle * .07; ship.rotation.z = rad(v.roll) + (still ? 0 : Math.sin(clock * .43) * .006);
+    lift.position.y = show1 ? show1.y : -15 * (1 - up) + idle * .07; ship.rotation.x = rad(v.lean); ship.rotation.z = rad(v.roll) + (still ? 0 : Math.sin(clock * .43) * .006);
     loads.forEach((l, i) => { l.rotation.z = -ship.rotation.z; const g = 1 + .07 * (NAMES[i] === hot ? 1 : 0); l.scale.setScalar(l.scale.x + (g - l.scale.x) * Math.min(1, dt * 9)); });      // the cargo stays level whichever way the rocket points
     const fov = camera.fov, tan = Math.tan(rad(fov / 2)), aspect = W / H;
     const dist = Math.max(v.h / (2 * tan * v.ah), v.w / (2 * tan * aspect * v.aw)), out = 1 - ease(.2, .9, v.in), drift = still || held ? 0 : Math.sin(clock * .33) * 3.4 * ease(.6, 1, launch), az = rad(v.az + (mx * 6 + spinX + drift) * out), el = rad(Math.min(60, Math.max(-50, v.el + (my * 3.2 + spinY) * out)));
     camera.position.set(v.x + dist * Math.sin(az) * Math.cos(el), v.y + dist * Math.sin(el), v.z + dist * Math.cos(az) * Math.cos(el));
     V.set(v.x, v.y, v.z); if (show1) { const q = show1.shake * v.h; V.x += q * (Math.sin(clock * 61) + Math.sin(clock * 37.3)); V.y += q * (Math.sin(clock * 53.7) + Math.sin(clock * 29.1)); } camera.lookAt(V); camera.setViewOffset(W, H, -(v.cx - .5) * W, -(v.cy - .5) * H, W, H); camera.updateMatrixWorld();
-    title.visible = v.name > .01 && !tall(); title.position.y = -3.1 - (v.alt + 3.4) * .9 - 7 * (1 - (opening ? ease(.60, .94, launch) : ease(0, .55, launch))) + (still ? 0 : Math.sin(clock * .6) * .03);
-    camera.updateMatrixWorld(); certs.update(dt, v.certs, az, tall(), camera, still ? 0 : mx, still ? 0 : my); life?.update(clock, still); crew.update(still ? 0 : clock, v.crew, camera, ship); bands.update(still ? 0 : dt, still ? 0 : clock, v.bands, camera, ship, tall()); honors.update(still ? 0 : dt, clock, v.honors * ease(opening ? .80 : .55, 1, launch), camera, tall()); cap.update(still ? 0 : clock, v.cap, ship.rotation.z, tip);
+    title.visible = v.name > .01 && !tall(); { const wide = 2 * dist * tan * aspect, k = Math.min(1.12, wide / 29.7); title.scale.setScalar(k); title.position.x = v.x; title.position.y = v.y + 2 * dist * tan * .152; } title.position.y += 6 * (1 - (opening ? ease(.60, .94, launch) : ease(0, .55, launch))) + (still ? 0 : Math.sin(clock * .6) * .03);
+    camera.updateMatrixWorld(); certs.update(dt, v.certs, az, tall(), camera, still ? 0 : mx, still ? 0 : my); life?.update(clock, still); crew.update(still ? 0 : clock, v.crew, camera, ship); bands.update(still ? 0 : dt, still ? 0 : clock, v.bands, camera, ship, tall()); cap.update(still ? 0 : clock, v.cap, ship.rotation.z, tip);
     calls.mesh.visible = v.calls > .02; calls.uniforms.show.value = v.calls; calls.uniforms.time.value = still ? 4 : clock; calls.uniforms.size.value.set(W, H); if (calls.mesh.visible) calls.mesh.position.set(BAY.phone, 0, 0).applyAxisAngle(Z, ship.rotation.z).add(lift.position);
     const n = v.night, dawn = v.dawn; dusk.value = v.dusk * (1 - (show1?.dark || 0));  sky.material.uniforms.dawn.value = cu.dawn.value = dawn; sky.material.uniforms.night.value = n; cu.night.value = n; cu.lift.value = v.alt; stars.material.uniforms.night.value = Math.max(ease(.45, 1, n), dark.value * .9, dusk.value * .62); stars.position.copy(camera.position);
     V.set(camera.position.x - 300 * Math.sin(az), camera.position.y, camera.position.z - 300 * Math.cos(az)).project(camera); sky.material.uniforms.horizon.value = Math.min(1.4, Math.max(-.6, V.y * .5 + .5 - .01)); sky.material.uniforms.aspect.value = aspect;
-    V.set(camera.position.x + 300 * Math.sin(rad(-14.5)), camera.position.y + 16, camera.position.z - 300 * Math.cos(rad(-14.5))).project(camera); sky.material.uniforms.sunAt.value.set(V.x * .5 + .5, V.y * .5 + .5);
-    fu.power.value = show1 ? show1.power : v.flame * (1 + .5 * (1 - up)); cu.glow.value = (.6 + 1.1 * v.name) * fu.power.value; engineAt.getWorldPosition(cu.engine.value); fire.intensity = (26 + 60 * (show1?.dark || 0)) * fu.power.value; smoke.uniforms.power.value = fu.power.value; smoke.mesh.visible = n < .5; smoke.uniforms.back.value.set(-Math.cos(ship.rotation.z), -Math.sin(ship.rotation.z), 0);
+    V.set(camera.position.x + 300 * Math.sin(rad(v.sunAz)), camera.position.y + 16, camera.position.z - 300 * Math.cos(rad(v.sunAz))).project(camera); sky.material.uniforms.sunAt.value.set(V.x * .5 + .5, V.y * .5 + .5);
+    fu.power.value = show1 ? show1.power : v.flame * (1 + .5 * (1 - up)); cu.glow.value = (.6 + .3 * v.name) * fu.power.value; engineAt.getWorldPosition(cu.engine.value); fire.intensity = (26 + 60 * (show1?.dark || 0)) * fu.power.value; smoke.uniforms.power.value = fu.power.value; smoke.mesh.visible = n < .5; smoke.uniforms.back.value.set(-Math.cos(ship.rotation.z), -Math.sin(ship.rotation.z) * Math.cos(ship.rotation.x), -Math.sin(ship.rotation.z) * Math.sin(ship.rotation.x));
     const dim = dark.value = show1?.dark || 0; onSky(Math.max(dim, dusk.value, mix(n, 1, ease(.25, .7, v.in)))); scene.environment = n > .5 ? skySpace : skyDay; scene.environmentIntensity = n > .5 ? mix(.55, 1.05, n * 2 - 1) : mix(mix(.92, .78, dawn), .35, n * 2) * (1 - .90 * dim) * (1 - .52 * dusk.value);
     sun.intensity = mix(mix(2.2, 3.3, dawn), 3.4, n) * (1 - .97 * dim); sun.color.setRGB(1, mix(mix(.905, .66, dawn), .97, n), mix(mix(.80, .36, dawn), .93, n)); bounce.intensity = mix(0, .8, n) + .35 * dim + .9 * dusk.value;
     sun.target.position.set(v.er < 50 && n > .9 ? 0 : Math.max(-4, Math.min(4, v.x)), 0, 0); sun.position.set(mix(-12, -21, dawn), mix(16, 6.5, dawn), mix(14, 11, dawn)).add(sun.target.position); sun.shadow.intensity = mix(.62, .95, n);
@@ -479,7 +478,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
     // into one of the glass worlds. go: moves the page to its section
     dive(n, go) { if (still || !(v.tags > .5) || !globes.spot(n)) return false; worlds.want([n]); return globes.dive(n, () => { go(); now = goal.slice(); world = goalWorld; worldShot = goalShot; lookX = lookY = toX = toY = 0; }); }, focus(i) { certs.focus(i); if (still) draw(); },
     // the hospital wristbands
-    honors(list) { honors.set(list); if (still) draw(); }, honorAt(x, y) { if (!ready || !now || v.honors < .6) return -1; ray.setFromCamera(new T.Vector2(x / W * 2 - 1, 1 - y / H * 2), camera); const q = ray.intersectObjects([...honors.hits, hull], true)[0]; return q && honors.hits.includes(q.object) && q.point.z > honors.group.position.z ? q.object.userData.i : -1; }, honor(i) { if (still && i !== honors.hot) { honors.hover(i); draw(); } else honors.hover(i); },
+   
     sign(words) { worlds.sign(words); },
     asks(list) { bands.set(list); }, ask(i) { bands.focus(i); if (still) draw(); }, askAt(x, y) { if (!ready || !now || v.bands < .6) return -1; ray.setFromCamera(new T.Vector2(x / W * 2 - 1, 1 - y / H * 2), camera); const q = ray.intersectObjects(bands.hits, false)[0]; return q ? q.object.userData.i : -1; },
     // which certificate is under the pointer, if any

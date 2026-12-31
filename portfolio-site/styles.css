@@ -141,7 +141,7 @@ h3 + .when + p { margin-top: 10px !important; }
 @media (min-width: 820px) and (min-aspect-ratio: 19/20) {
   .hero { align-items: end; padding-bottom: clamp(26px, 5vh, 52px); }
   .hero .text { width: 100%; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(120px, 19vw, 330px); align-items: end; }
-  .hero h1 { position: absolute; left: var(--gutter); right: var(--gutter); top: 45%; text-align: center; transition: opacity .5s; }
+  .hero h1 { position: absolute; left: var(--gutter); right: var(--gutter); top: 88px; font-size: clamp(50px, 7vw, 124px); line-height: 1; text-align: center; transition: opacity .5s; }
   .ready:not(.flat) .hero h1 { opacity: 0; pointer-events: none; }
   .hero .lead { margin: 0; font-size: clamp(18px, 1.6vw, 24px); max-width: 21em; }
   .hero .resumes { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; justify-self: end; width: min(100%, 366px); } .hero .resumes a { justify-content: center; padding: 0 8px; }
@@ -337,10 +337,8 @@ body:has(#wow.on) #hint { bottom: 100px; }
 @media (max-height: 700px) and (min-width: 820px) { .route svg { width: 104px; height: 170px; } .route { grid-template-columns: 104px 1fr; } #new-york h2, #florida h2, #reasons h2, #developer-groups h2 { font-size: 40px; } #crew button { padding-block: 7px 8px; } #crew { margin-top: 12px; } #developer-groups .acts { margin-top: 14px; } .text .from-jobs { margin-top: 14px; } }
 @media (prefers-reduced-motion: reduce) { .tagband, .judges button, .route li { transition: none !important; } }
 
-/* Home, first screen: the proofs fly around the rocket in 3D, this list is for screen readers, the keyboard and pages without 3D */
+/* Home, first screen */
 .marks, .marks a { color: #0b1626; } .hero .lead > span { display: block; font-weight: 650; letter-spacing: -.025em; line-height: 1.1; font-size: 1.62em; margin-bottom: .42em; text-wrap: balance; }
-.js .honors { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .js .honors:focus-within { width: auto; height: auto; overflow: visible; clip-path: none; left: var(--gutter); top: 50%; z-index: 3; padding: 14px 20px; border-radius: 14px; background: #0b1626; color: #fff; }
-.honors { padding: 0; list-style: none; }
 @media (min-width: 820px) and (min-aspect-ratio: 19/20) { .hero .lead { font-size: clamp(16px, 1.35vw, 21px); max-width: 24em; color: #fff; text-shadow: 0 1px 18px rgb(8 8 34 / .75); } .hero .resumes .plain { background: rgb(9 14 38 / .52); color: #fff; border-color: rgb(255 255 255 / .8); } .hero .resumes .plain:hover { background: #fff; color: #0b1626; } #watch { background: #fff; color: #0b1626; } #watch:hover { background: #ffe3cf; } .hero .lead > span { white-space: nowrap; font-size: clamp(23px, 2.15vw, 34px); } .hero .lead { max-width: 31em; } .hero .lead > .sub { max-width: 25em; } }
 @media (max-width: 819px), (max-aspect-ratio: 19/20) { .hero .lead > span { font-size: min(1.32em, 4.95vw); white-space: nowrap; margin-bottom: .3em; } .hero .plain { background: rgb(9 14 38 / .5); color: #fff; } }
 .years li { padding: 0; background: none; } .stop.world .text .years button { display: block; width: 100%; padding: 12px 8px 13px; border: 0; border-radius: 12px; background: linear-gradient(160deg, #ffe9a8, #f2b52b 58%, #d08f0c); color: #2b1c00; font: inherit; font-size: 14.5px; line-height: 1.25; opacity: .78; transition: transform .35s var(--ease), opacity .3s, box-shadow .3s; } .years button b { font-size: 25px; } .stop.world .text .years button:hover, .stop.world .text .years button[aria-pressed=true] { opacity: 1; background: linear-gradient(160deg, #ffe9a8, #f2b52b 58%, #d08f0c); color: #2b1c00; } .stop.world .text .years button[aria-pressed=true] { transform: translateY(-4px); box-shadow: 0 0 0 2px #fff, 0 14px 30px -10px rgb(242 181 43 / .8); }
@@ -398,3 +396,33 @@ body:has(#wow.on) #hint { bottom: 100px; }
 /* without 3D, a picture of the phone stands beside the words */
 .flat [data-page=contact]::before { display: none; } .flat .stop[data-shot=contact] { background: url("img/phone-cap.webp") 92% 50% / auto min(62svh, 38vw) no-repeat, url("img/phone-base.webp") 92% 50% / auto min(62svh, 38vw) no-repeat; }
 @media (max-width: 819px), (max-aspect-ratio: 19/20) { .flat .stop[data-shot=contact] { background-position: 50% 84px; background-size: auto min(26svh, 60vw); } }
+
+/* Home, first screen: the rocket climbs in the middle, and everything stands evenly on both sides of it */
+@media (min-width: 820px) and (min-aspect-ratio: 19/20) {
+  .hero { --gap: clamp(10px, 1.2vw, 24px); --mid: clamp(130px, 15vw, 330px); }
+  .marks { --logo: clamp(56px, min(6.4vw, 10.6vh), 132px); top: 45%; width: calc(100% - var(--gutter) * 2); grid-template-columns: 1fr 1fr var(--mid) 1fr 1fr; gap: var(--gap); padding: 0; background: none; box-shadow: none; border-radius: 0; transform: none; }
+  .marks::after { content: none; } .marks li:nth-child(3) { grid-column: 4; } .marks li { min-width: 0; }
+  .marks a { --deep: 7px; padding: clamp(10px, 1.7vh, 18px) 12px clamp(10px, 1.6vh, 16px); row-gap: 4px; border-radius: 16px; background: #fffdfb; white-space: nowrap; font-size: clamp(14px, 1.18vw, 18px); box-shadow: 1px 1px 0 #e8541a, 2px 2px 0 #e04e16, 3px 3px 0 #d64812, 4px 4px 0 #cb430f, 5px 5px 0 #bf3d0c, 6px 6px 0 #b3380a, 7px 7px 0 #a63308, 14px 24px 40px -8px rgb(20 6 44 / .6); }
+  .marks a:hover { transform: translate(-3px, -5px); }
+  .hero .text { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; column-gap: calc(var(--mid) + var(--gap) * 2); align-items: end; }
+  .hero .lead { grid-column: 1; grid-row: 1; text-wrap: pretty; } .hero .watch { position: static; transform: none; grid-column: 1; grid-row: 2; margin-top: clamp(12px, 2vh, 20px); } .hero .resumes { grid-column: 2; grid-row: 1 / 3; width: 100%; gap: 10px var(--gap); }
+  .hero .lead > span { font-size: clamp(20px, 2.1vw, 40px); } .marks a { font-size: clamp(13px, 1.18vw, 22px); }
+  .marks { top: 44%; }
+  .hero .resumes a { min-height: 50px; font-size: clamp(16px, 1.25vw, 21px); }
+  #watch { min-height: 48px; font-size: clamp(17px, 1.2vw, 21px); }
+  .flat .sunrise::before { background-position: 50% 100%; background-size: auto calc(100vh - 190px); }
+}
+.hero .resumes a::after { content: ""; flex: none; width: 17px; height: 17px; margin-left: 10px; background: currentColor; -webkit-mask: var(--get) center / contain no-repeat; mask: var(--get) center / contain no-repeat; --get: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 2v9M5 7.5 9 11.5l4-4M2.5 15.5h13'/%3E%3C/svg%3E"); }
+/* the same on a phone: the rocket climbs between two columns of plates */
+@media (max-width: 819px), (max-aspect-ratio: 19/20) {
+  .stop.hero { align-items: start; padding-top: 76px; } .hero .text { display: grid; } .hero h1 { font-size: min(9.2vw, 62px); line-height: 1; text-align: center; text-shadow: 0 2px 0 #e8541a, 0 4px 0 #b3380a, 0 10px 24px rgb(20 6 44 / .5); }
+  .hero .marks { order: 1; grid-template-columns: 1fr 1fr; gap: 14px 96px; margin: 16px -3px 0; padding: 0; background: none; box-shadow: none; border-radius: 0; transform: none; } .hero .marks::after { content: none; }
+  .hero .marks a { grid-template-rows: 48px auto; align-items: center; align-content: center; row-gap: 6px; min-height: 116px; padding: 9px 6px; border-radius: 14px; background: #fffdfb; font-size: 13.5px; line-height: 1.22; white-space: normal; text-wrap: balance; box-shadow: 1px 1px 0 #e8541a, 2px 2px 0 #dc4b14, 3px 3px 0 #cb430f, 4px 4px 0 #b83a0b, 5px 5px 0 #a63308, 10px 18px 30px -8px rgb(20 6 44 / .6); }
+  .hero .marks li:nth-child(1) img { height: 58px; margin: -5px 0; } .hero .marks li:nth-child(2) img { height: auto; width: 116px; } .hero .marks li:nth-child(3) img { height: auto; width: 104px; } .hero .marks li:nth-child(4) img { height: 50px; margin: 0; }
+  .hero .lead { order: 2; margin-top: 40px; text-align: center; text-wrap: balance; } .hero .lead, .hero .watch { justify-self: center; } .hero .watch { width: 100%; order: 3; } .hero .resumes { order: 4; }
+  .hero #watch { background: #fff; color: #0b1626; } .hero .lead, .hero h1 { color: #fff; }
+}
+@media (max-width: 380px) { .hero .text .resumes a { font-size: 15px; padding: 0 5px; } .hero .resumes a::after { width: 14px; margin-left: 7px; } }
+.sunrise header::before { opacity: .35; }
+@media (max-width: 819px) { .flat .sunrise::before { background-position: 50% 130px; background-size: auto 270px; } }
+@media (min-width: 820px) and (min-aspect-ratio: 19/20) { .guest .hero .lead > span { width: auto; max-width: 100%; font-size: clamp(17px, 1.66vw, 32px); } }

@@ -3,6 +3,7 @@
 Four pages in one site: Home, Experience, Projects and Contact. A 3D rocket flies from the clouds to space as you scroll.
 
 - `index.html` has all the words and links.
+- Home's first screen: `SHOTS.hero` and `SHOTS.heroTall` in scene.js. `lean` tips the rocket's nose toward the viewer, `sunAz: 0` puts the sun behind it, and the 3D name keeps the width of the logo plates (`.marks` in styles.css).
 - `styles.css` has the look. `--signal` is the orange, saved for the resume button and the hospital window.
 - `main.js` switches pages, follows the scroll, opens the certificates and downloads the resumes.
 - `resumes/` has the four resumes the buttons download. When a resume changes, replace its PDF and keep the same file name.
@@ -32,7 +33,6 @@ It needs no build step. Put the folder on any web host.
 - `bands.js`: the hospital wristbands around the rocket (`#reasons`, "8 things hospitals ask for"). The words come from `.asks` in `index.html`. A `.tagband` link with `data-ask` in another section opens the matching one.
 - `#sign` on Home: a visitor types a hospital's name, it lights up on the 3D roof (`sign` in worlds.js) and the texts with `data-for` use it. Nothing is sent or stored.
 - `img/proof-*.webp`: the round window beside the wristbands, pictures of the site's own scenes.
-- `honors.js`: Home's first screen, the glass cards that fly around the rocket. Words and links come from `.honors` in index.html. The sky there is `dusk` in scene.js.
 - `#grand-nationals`: Bands of America results from marching.musicforall.org (Clarksville 2017, Grand Nationals 2018) and okmarching.com (Grand Nationals 2017); Kentucky state finals 2015 to 2018 from kyband.com.
 - `balloon.js`: the number balloons over the Macy's parade, one for each stop of `#route`. Facts: Associated Press, May 8, 2014 (10 bands from more than 175 applicants, 3.5 million spectators, 50 million viewers) and WLKY (210 band members, $100,000 raised by the community). `#bands-of-america`: official results of the 2015 Dayton Regional on marching.musicforall.org (1st in Class AA, 3rd in finals, three class awards) and kyband.com (2nd, Class 5A state finals 2015).
 - Certificates: the order in `index.html` and `FILES` and `PAPER` in `extras.js` must match. `img/certs2.webp` is the 2048 x 2048 sheet.
