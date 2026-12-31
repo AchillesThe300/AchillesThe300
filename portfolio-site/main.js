@@ -75,7 +75,7 @@ function update(k) {
 }
 // the glass button in the picture: one big moment for the world you are in
 const wow = $('#wow'); let wowAt = null;
-function offer(stop, card) { const words = stop?.dataset.wow || ''; if (stop !== wowAt) { wowAt = stop; wow.classList.toggle('on', !!words); if (words) { wow.textContent = words; wow.hidden = false; } } if (words) { wow.style.bottom = upright.matches ? innerHeight - card + 14 + 'px' : ''; if (upright.matches) hint.style.bottom = innerHeight - card + 76 + 'px'; } }
+function offer(stop, card) { const words = stop?.dataset.wow || ''; if (stop !== wowAt) { wowAt = stop; wow.classList.toggle('on', !!words); if (words) wow.classList.toggle('show', !!stop.closest('#music')); if (words) { wow.textContent = words; wow.hidden = false; } } if (words) { wow.style.bottom = upright.matches ? innerHeight - card + 14 + 'px' : ''; if (upright.matches) hint.style.bottom = innerHeight - card + 76 + 'px'; } }
 function burst() { const shot = wowAt?.dataset.shot, name = { hackathon: 'mars', newyork: 'parade', florida: 'parade' }[shot] || shot; if (!wowAt?.dataset.wow) return; view?.strike(name, shot === 'florida' ? 101 : 100); sound.play('push'); if (shot === 'florida' && sound.on) [500, 900, 1300, 1700].forEach(t => setTimeout(() => sound.play('push'), t)); }
 wow.addEventListener('click', burst);
 function ahead() { if (view && !navigator.connection?.saveData) view.soon(stops.map(q => q.dataset.shot)); }                   // the rooms of this page, before you reach them
