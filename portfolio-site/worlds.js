@@ -6,6 +6,7 @@ import { createBooks } from './books.js';
 import { createCity } from './city.js';
 import { createShift } from './shift.js';
 import { createLaunch } from './launch.js';
+import { createControl } from './control.js';
 import { createWow } from './wow.js';
 import { createBalloons } from './balloon.js';
 import { createVisor } from './visor.js';
@@ -26,6 +27,7 @@ const PLACE = {
   parade:{ file: 'street', step: .5, zoom: .92, tip: 7, tallZoom: 1.2, tallTip: 2 },
   river: { file: 'books', step: .9, zoom: .96, tip: 9, tallZoom: 1.3, tallTip: 9 },
   orion: { file: 'orion', step: .16, zoom: .76, tip: 3.2, tallZoom: 1.12, tallTip: 4 },
+  control: { file: 'control', step: .5, zoom: 1.0, tip: 0, tallZoom: 1.1, tallTip: -2.4 },
   front: { file: 'front', step: .5, zoom: 1.34, tip: -9.6, tallZoom: 1.5, tallTip: -9 },
   phone: { file: 'hospital', step: .16, zoom: .92, tip: 4, tallZoom: 1.14, tallTip: 7, steam: [[.70, -.44, -.92, .16, .28]] },
 };
@@ -165,6 +167,8 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
     wok: w => [...wow(w, 'wok'), drift(Array.from({ length: small ? 60 : 120 }, () => { const a = rnd() * 6.283, d = span(.4, 2.1), x = d * Math.sin(a), z = -8.2 + d * Math.cos(a), k = span(1.2, 2.2); return [[x, -.7, z], [x * k, span(3.5, 7.5), -8.2 + (z + 8.2) * k], [2.2, span(.55, 1.05), .16], span(.05, .12), span(.09, .22), rnd(), span(.10, .30)]; }))],
     // the hospital across the street: calls come in by themselves
     front: w => { w.play = createStreet({ live, mesh, copies, quad, small, still, shared, rooms: ROOM, calls, tall: tallWorld, draw }); return [...w.play.parts, roof(1.16, w.play.lit), lights([[-6.44, -3.10, -14.16, 1.6, .10, .08, 1.7, 1, 0], [-6.44, -3.10, -14.88, .16, .42, 1.8, 1.7, 1, 1], [-8.62, -2.77, -8.92, 1.6, .10, .08, 2.6, 1, 0], [-8.62, -2.77, -9.92, .16, .42, 1.8, 2.6, 1, 1], [-6.7, 7.35, -15.02, 1.7, .10, .06, 1.6, 2, 0], [9.6, 5.9, -15.1, 1.7, .12, .06, .9, 1, .5], [-1.35, .62, -16.6, .14, .36, 1.7, 2.6, 1, 0], [1.35, .62, -16.6, .14, .36, 1.7, 2.6, 1, 1]])]; },
+    // six groups of skills on the screens of mission control
+    control: w => { w.play = createControl({ live, mesh, copies, quad, small, still, shared, draw }); w.play.calm(kept.control ?? 0); return w.play.parts; },
     // my three jobs in the hospital
     phone: w => { w.play = createShift({ live, mesh, copies, quad, small, still, shared, rnd }); w.play.strike(kept.phone ?? -1); return w.play.parts; },
     // data runs along the wires into the chip, and out again
@@ -185,15 +189,15 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
     w.group.visible = false; scene.add(w.group);
     const file = p.file || name, picture = f => fetch(`worlds/${f}.webp`).then(r => { if (!r.ok) throw r; return r.blob(); }).then(b => window.createImageBitmap ? createImageBitmap(b) : new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(b); }));
     const wrap = pic => { const t = new T.Texture(pic); t.flipY = false; t.anisotropy = 8; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; renderer.initTexture(t); pic.close?.(); return t; };      // it is on the graphics card now, so the copy in memory can go
-    const pic = picture(file);
-    Promise.all([pic, fetch(`worlds/${file}.json`).then(r => r.json())]).then(([pic, j]) => {
+    const full = picture(file); let first = true;      // a small copy of the picture comes first, so you stand in the right place at once, and the full one takes its place
+    Promise.all([picture(`${file}-tiny`).catch(() => { first = false; return full; }), fetch(`worlds/${file}.json`).then(r => r.json())]).then(([pic, j]) => {
       if (w.gone) { pic.close?.(); return; }
-      w.map = w.uniforms.map.value = wrap(pic);
+      w.map = w.uniforms.map.value = wrap(pic); if (first) full.then(pic => { if (w.gone) { pic.close?.(); return; } const old = w.map; w.map = w.uniforms.map.value = wrap(pic); old.dispose(); draw(); }).catch(() => {});
       const n = j.near?.[small ? 'phone' : 'big']; if (n) picture(`${file}-near${small ? '-phone' : ''}`).then(pic => { if (w.gone) { pic.close?.(); return; } w.near = w.uniforms.near.value = wrap(pic); w.uniforms.box.value.set(...n); w.uniforms.sharp.value = still ? 1 : .001; draw(); }).catch(() => {});      // the middle of the picture again, much sharper
       const raw = Uint8Array.from(atob(j.far), c => c.charCodeAt(0)), q = new Uint16Array(raw.buffer), pos = new Float32Array(j.w * j.h * 3), uv = new Float32Array(j.w * j.h * 2), idx = new Uint32Array((j.w - 1) * (j.h - 1) * 6);
       let k = 0; for (let y = 0; y < j.h; y++) for (let x = 0; x < j.w; x++) { const i = y * j.w + x, u = x / (j.w - 1), v = y / (j.h - 1), r = 1 / Math.max(q[i] / 65535 * j.most, 1 / 70), d = way(u, v, r); pos.set(d, i * 3); uv[i * 2] = u; uv[i * 2 + 1] = v; if (x < j.w - 1 && y < j.h - 1) { idx.set([i, i + j.w, i + 1, i + 1, i + j.w, i + j.w + 1], k); k += 6; } }
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(new T.BufferAttribute(idx, 1));
-      w.group.add(mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, uniforms: { ...shared, ...w.uniforms, warm: { value: { front: .12, phone: .10, pho: .14, wok: .05, gpu: .34, mars: .24, google: .06, parade: .08, river: .06, orion: .06 }[name] } },
+      w.group.add(mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, uniforms: { ...shared, ...w.uniforms, warm: { value: { front: .12, phone: .10, pho: .14, wok: .05, gpu: .34, mars: .24, google: .06, parade: .08, river: .06, orion: .06, control: .12 }[name] } },
         vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
         fragmentShader: `${OPENING} varying vec2 u; uniform sampler2D map, near; uniform vec4 box; uniform float warm, sharp; void main(){ float r, w = opening(r); if (w < .002) discard; vec3 c = texture2D(map, u).rgb;
           vec2 q = (u - box.xy) / (box.zw - box.xy), k = smoothstep(vec2(0.), vec2(.05), q) * smoothstep(vec2(0.), vec2(.05), 1. - q); if (sharp * k.x * k.y > 0.) c = mix(c, texture2D(near, q).rgb, sharp * k.x * k.y);
@@ -219,7 +223,7 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
     want(names) { asked = names; for (const n of names) { if (made[n]) made[n].used = ++order; else build(n); } const all = Object.values(made).sort((a, b) => b.used - a.used); for (const w of all.slice(Math.max(most, names.length))) if (!w.group.visible) drop(w); },
     has: n => !!made[n]?.ready,
     // fetch the pictures of a page before you get there, one after the other, so that a world is ready when you fly in
-    async soon(names) { for (const n of names) { if (made[n] || ahead.has(n)) continue; ahead.add(n); const f = PLACE[n].file || n; for (const q of [`${f}.json`, `${f}.webp`, ...(f === n ? [] : [`${f}-near${small ? '-phone' : ''}.webp`])]) await fetch(`worlds/${q}`, { priority: 'low' }).then(r => r.blob()).catch(() => {}); } },
+    async soon(names) { await Promise.all(names.filter(n => !made[n] && !ahead.has(n)).flatMap(n => { const f = PLACE[n].file || n; return [`${f}-tiny.webp`, `${f}.json`]; }).map(q => fetch(`worlds/${q}`).then(r => r.blob()).catch(() => {}))); for (const n of names) { if (made[n] || ahead.has(n)) continue; ahead.add(n); const f = PLACE[n].file || n; for (const q of [`${f}.webp`, ...(f === n ? [] : [`${f}-near${small ? '-phone' : ''}.webp`])]) await fetch(`worlds/${q}`, { priority: 'low' }).then(r => r.blob()).catch(() => {}); } },
     // which hospital room is under the pointer, or -1
     room(x, y) { const w = made.phone; if (!w?.group.visible || shared.show.value < .9) return -1; P.set(x * 2 - 1, 1 - y * 2, .5).unproject(camera).sub(camera.position); if (P.z > -.01) return -1; const t = (-13.2 - camera.position.z) / P.z, a = camera.position.x + P.x * t, b = camera.position.y + P.y * t; return ROOM.findIndex(([c, d]) => Math.abs(a - c) < 1.62 && Math.abs(b - d) < 1.36); },
     // the things you can click in a world (the band, the books): which one is under the pointer, which one gets the light, and which one goes

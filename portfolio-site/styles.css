@@ -314,7 +314,7 @@ body:has(#wow.on) #hint { bottom: 100px; }
   #tour { padding-bottom: 22px; } #tour .say { font-size: clamp(31px, 9vw, 54px); margin-bottom: 20px; } #tour .keys button { flex: 1; justify-content: center; }
   .js:not(.flat) .which { margin-top: 12px; min-height: 0; } .which b { font-size: 21px; } .which span { font-size: 16px; } .js:not(.flat) .wall { max-width: none; gap: 8px; margin-top: 16px; } .text .turner .round { flex: 0 0 52px; }
 }
-@media (max-height: 700px) and (min-width: 820px) { .text #orbit { margin-top: 14px; } #tour { padding-bottom: 24px; } #wow { bottom: 22px; min-height: 50px; } }
+@media (max-height: 700px) and (min-width: 820px) { .text #groups { margin-top: 14px; } #tour { padding-bottom: 24px; } #wow { bottom: 22px; min-height: 50px; } }
 @media (prefers-reduced-motion: reduce) { #tour .say.in { animation: none; } }
 
 /* ---------- what hospitals ask for, and the small wristbands that lead there ---------- */
@@ -472,3 +472,15 @@ body:has(#wow.on) #hint { bottom: 100px; }
 :root:not(#k) .wall a { transition: translate .15s; } :root:not(#k) .wall img { box-shadow: 1px 1px 0 #e8541a, 2px 2px 0 #b83a0b; } :root:not(#k) .wall a:is(:active, .down) { translate: 2px 2px; } :root:not(#k) .wall a:is(:active, .down) img { box-shadow: none; }
 :root:not(#k) :is(#game .board, .turn, .proof, .keys) button:not(.inline) { border: 0; border-radius: 12px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 4px 0 rgb(4 6 22 / .75); } :root:not(#k) :is(#game .board, .turn, .keys) button:is(:active, .down) { translate: 0 3px; box-shadow: 0 1px 0 rgb(4 6 22 / .75); }
 :root:not(#k) header nav a { border-radius: 9px; transition: translate .15s, background-color .2s, color .2s; } :root:not(#k) header nav a:is(:active, .down) { color: #ff9a63; } :root:not(#k) header .name:is(:active, .down) { color: #ff9a63; }
+
+/* A big window (a Mac with the browser full size): the words grow with it. Music keeps its own look. */
+@media (min-width: 1500px) and (min-height: 820px) and (min-aspect-ratio: 19/20) {
+  .stop:where(:not(#music *)) .text { width: min(43vw, 820px); font-size: 24px; } .stop:where(:not(#music *)) .text.wide { width: min(100%, 62vw); font-size: 23px; } #my-resumes .text.wide { width: 100%; }
+  :root:not(#k) .stop:where(:not(#music *)) .text .when { font-size: 21px; } :root:not(#k) .stop:where(:not(#music *)) .text .small:not(h2) { font-size: 19px; }
+  .stop:where(:not(#music *)) .text h2 { font-size: clamp(64px, 4.2vw, 84px); } .stop.big:where(:not(#music *)) .text h2 { font-size: clamp(72px, 4.6vw, 92px); } .stop[data-shot=hackathon] .text h2 { font-size: 70px; max-width: 10.6em; }
+  .stop:where(:not(#music *)) .text .rows { max-width: 640px; } .stop:where(:not(#music *)) .text .rows p { font-size: 22.5px; } :root:not(#k) .stop:where(:not(#music *)) .text .rows button { font-size: 22px; }
+  :root:not(#k) .stop:where(:not(#music *)) .text .acts > * { font-size: 22px; } :root:not(#k) .stop:where(:not(#music *)) .text .acts > .tagband { font-size: 18px; } .stop:where(:not(#music *)) .text .acts .soft { font-size: 19px; }
+  .from-jobs { font-size: 18px !important; } #which span { font-size: 21px; } #which em { font-size: 20px; } #ask .which span, .text #ask span { font-size: 22px; } #days small { font-size: 16px; } #invite-form label, #invite-form legend { font-size: 19px; } #sign label { font-size: 19px; }
+  #sheets img { aspect-ratio: 680 / 640; } #sheets span { font-size: 18px; } #my-resumes .text { padding-top: 30px; } #card span, #card-row .credit { font-size: 18px; } #keys b { font-size: 20px; }
+}
+@media (min-width: 820px) and (min-aspect-ratio: 19/20) { .stop.world[data-shot=skills] .text::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(90deg, rgb(3 6 16 / .86), rgb(3 6 16 / .74) 56%, rgb(3 6 16 / .22) 74%, transparent 84%); } }
