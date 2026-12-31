@@ -210,13 +210,15 @@ if (!still) { let there = false; new IntersectionObserver(([e]) => there = e.isI
 // ---------- New York: march the real route, one number balloon at every stop ----------
 const route = $('#route'), steps = $$('#route li'), wayDone = $('#route .done'), me = $('#route .me'), STOPS = [0, .42, .68, 1], TURN = [-35, -31, -39, -35]; let stepNow = 0, walking = 0, walked = 0;
 function walkTo(k) { walked = k; const l = wayDone.getTotalLength(), p = wayDone.getPointAtLength(k * l); me.setAttribute('cx', p.x); me.setAttribute('cy', p.y); wayDone.style.strokeDashoffset = 1 - k; }
+let lifted = null; function balloon(who, n) { if (n) { lifted = who; view?.strike('parade', n); } else if (lifted === who) { lifted = null; view?.strike('parade', 199); } }   // the number balloon belongs to the section on screen
 function march(i) {
   stepNow = (i + steps.length) % steps.length; steps.forEach((li, k) => li.classList.toggle('on', k === stepNow)); $('#march').textContent = stepNow === steps.length - 1 ? 'March Again' : 'Keep Marching';
-  view?.strike('parade', 200 + stepNow); cancelAnimationFrame(walking); const from = walked, to = STOPS[stepNow], t0 = performance.now(); if (still) { walkTo(to); return; }
+  balloon(route, 200 + stepNow); cancelAnimationFrame(walking); const from = walked, to = STOPS[stepNow], t0 = performance.now(); if (still) { walkTo(to); return; }
   const go = t => { const k = Math.min(1, (t - t0) / 1500); walkTo(from + (to - from) * k * k * (3 - 2 * k)); if (k < 1) walking = requestAnimationFrame(go); }; walking = requestAnimationFrame(go);
 }
 $('#march').addEventListener('click', () => { march(stepNow + 1); view?.face(TURN[stepNow]); [4, 3, 4, 5].forEach((p, k) => setTimeout(() => strike(p), k * 260)); if (stepNow === steps.length - 1) setTimeout(burst, 700); });
-new IntersectionObserver(([e]) => { if (e.isIntersecting) march(stepNow); else view?.strike('parade', 199); }, { threshold: .4 }).observe(route); walkTo(0);
+new IntersectionObserver(([e]) => { if (e.isIntersecting) march(stepNow); else balloon(route); }, { threshold: .4 }).observe(route); walkTo(0);
+const medals = $('#medals'); new IntersectionObserver(([e]) => balloon(medals, e.isIntersecting ? 204 : 0), { threshold: .4 }).observe(medals);
 
 // ---------- Florida: three instruments, three times the highest rating ----------
 $$('#judges button').forEach(b => { let n = 0; b.addEventListener('click', () => { const who = BAND.map((p, i) => i).filter(i => BAND[i].plays === b.dataset.plays && BAND[i].x > 0); $$('#judges button').forEach(q => q.classList.toggle('on', q === b)); (b.dataset.plays === 'snare' ? [0, 160, 320, 480] : [0, 300, 600]).forEach(t => setTimeout(() => strike(who[n++ % who.length], .3), t)); }); });
@@ -234,17 +236,18 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) stopB
 const every = (ms, go) => { go(); const t = setInterval(go, ms); return () => clearInterval(t); };
 const jump = to => { leap = true; if (location.hash !== to) history.replaceState(null, '', to); show(to); leap = false; };
 const tour = createTour($('#tour'), { still, go: jump, onEnd: () => { measure(); update(); }, steps: [
-  { to: '#experience', time: 6, say: 'I run a hospital switchboard. Every call finds the right room.' },
-  { to: '#operator', time: 5.5, say: 'In an emergency, I alert the correct code team.', act: () => { pickShift(2); } },
-  { to: '#basic-life-support', time: 5, say: 'I’m certified in Basic Life Support. This heart beats at CPR pace.', act: () => every(545, () => { view?.push(); view?.tone(1); }) },
-  { to: '#education', time: 5, say: 'I study business administration at Harvard Extension School.' },
-  { to: '#certificates', time: 5, say: 'I earned 13 certificates, from CPR to NASA.', act: () => every(1500, () => hold(front + 1, false)) },
-  { to: '#hands-on', time: 5, say: 'I learn with my hands, like here with NASA’s Artemis suit.', act: () => { pickSeen(0); } },
-  { to: '#wall-life', time: 6, say: 'I built a town on Mars for NASA’s Hackathon, all by myself.', act: burst },
-  { to: '#developer-groups', time: 5, say: 'I founded a Google developer community at Harvard.', act: () => { let i = 1; return every(2600, () => pickCrew(i++)); } },
-  { to: '#new-york', time: 5.5, say: 'I marched in the Macy’s Thanksgiving Day Parade, for millions of people.', act: () => { burst(); if (sound.on) playBand(); } },
-  { to: '#florida', time: 5.5, say: 'And in the Walt Disney World Parade.', act: () => { burst(); return stopBand; } },
-  { to: '#reasons', time: 6.5, say: 'Hospitals ask operators for 8 things. I have proof for each.', act: () => every(1400, () => ask(askAt + 1, false)) },
+  { to: '#experience', time: 5.5, say: 'I run a hospital switchboard.', facts: [['50+ calls a day', 'for patients, families and staff'], ['CommonSpirit Health', 'Communication Operator'], ['August 2026', 'to present']] },
+  { to: '#operator', time: 5, say: 'I respond when seconds count.', facts: [['Security and medical', 'alarms I monitor'], ['Emergency codes', 'alerting the correct team'], ['Every shift', 'calls, alarms and codes together']], act: () => { pickShift(2); } },
+  { to: '#basic-life-support', time: 5, say: 'I’m certified in Basic Life Support.', facts: [['CPR and AED', 'American Heart Association'], ['Two evaluations', 'knowledge and hands-on skills'], ['June 2027', 'renewal date']], act: () => every(545, () => { view?.push(); view?.tone(1); }) },
+  { to: '#education', time: 5, say: 'I study business administration at Harvard Extension School.', facts: [['Honor roll', 'Bachelor of Liberal Arts, 2030'], ['Harvard Law School Online', 'Zero-L, July 2025'], ['Summa Cum Laude', 'high school Honors Diploma']] },
+  { to: '#certificates', time: 5, say: 'I hold 13 professional certificates.', facts: [['4 from Google', 'IT, cybersecurity and data'], ['2 from NASA', 'open science and Space Apps'], ['3 from Harvard', 'law, Title IX and well-being']], act: () => every(1500, () => hold(front + 1, false)) },
+  { to: '#hands-on', time: 4.5, say: 'I learn new technology hands-on.', facts: [['IMTS 2026', 'Chicago technology show'], ['Virtual welding', 'Lincoln Electric trainer'], ['Racing simulator', 'HEIDENHAIN booth']], act: () => { pickSeen(0); } },
+  { to: '#wall-life', time: 5.5, say: 'I built a Mars simulation for NASA’s Hackathon.', facts: [['Solo project', 'designed and built alone'], ['18 datasets', 'from five space agencies'], ['Galactic Problem Solver', 'NASA certificate, 2026']], act: burst },
+  { to: '#developer-groups', time: 5, say: 'I founded a Google developer community at Harvard.', facts: [['15+ students', 'trained in 90-minute workshops'], ['90% of apps', 'built there are live online'], ['Case mentor', 'The Harvard Crimson, 2026']], act: () => { let i = 1; return every(2600, () => pickCrew(i++)); } },
+  { to: '#new-york', time: 5, say: 'I performed in the Macy’s Thanksgiving Day Parade.', facts: [['1 of 10 bands', 'chosen from 175+ applicants'], ['3.5 million', 'spectators on the route'], ['50 million', 'viewers on national TV']], act: () => { burst(); if (sound.on) playBand(); } },
+  { to: '#bands-of-america', time: 5, say: 'My band won its class at Bands of America.', facts: [['1st in Class AA', 'Dayton Regional, 2015'], ['3rd overall', 'of all bands that day'], ['3 class awards', 'music, visual and general effect']] },
+  { to: '#florida', time: 4.5, say: 'And in the Walt Disney World Parade.', facts: [['Florida, 2016', 'selected by audition'], ['Three instruments', 'saxophone, clarinet and drums'], ['Distinguished', 'Kentucky’s highest rating']], act: () => { burst(); return stopBand; } },
+  { to: '#reasons', time: 5, say: 'I meet 8 qualifications hospitals ask for.', facts: [['Call routing', 'and alarm monitoring'], ['Emergency response', 'and privacy'], ['Communication', 'and teamwork']], act: () => every(1200, () => ask(askAt + 1, false)) },
   { to: '#contact', time: 1.2, say: '' },
 ] });
 $('#watch').addEventListener('click', () => tour.start());

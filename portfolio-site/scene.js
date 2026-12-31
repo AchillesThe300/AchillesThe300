@@ -59,6 +59,8 @@ export const SHOTS = {
   music:    { at: bay('parade', 84), az: -15, el: 8, w: 2.6, h: 2.6, roll: 84, night: 1, alt: 40, flame: .7 },
   newyork:  { at: bay('parade', 84), az: -15, el: 8, w: 2.6, h: 2.6, roll: 84, night: 1, alt: 40, flame: .7 },
   florida:  { at: bay('parade', 84), az: -15, el: 8, w: 2.6, h: 2.6, roll: 84, night: 1, alt: 40, flame: .7 },
+  ratings:  { at: bay('parade', 84), az: -15, el: 8, w: 2.6, h: 2.6, roll: 84, night: 1, alt: 40, flame: .7 },
+  boa:      { at: bay('parade', 84), az: -15, el: 8, w: 2.6, h: 2.6, roll: 84, night: 1, alt: 40, flame: .7 },
 
   fleet:    { at: [-1.25, 0, 0], side: 'f', az: -16, el: 10, w: 15.5, h: 3, roll: 8, night: 1, alt: 62, earth: [4, -106, -150, 100], tags: 1 },
   fleetTall: { at: [-1.25, 0, 0], side: 'f', az: -30, el: 9, w: 21, h: 4, roll: 40, night: 1, alt: 62, earth: LOW, tags: 1 },
@@ -81,7 +83,7 @@ for (const k in SHOTS) { const q = SHOTS[k] = { ...base, ...SHOTS[k] }; if (q.ai
 // Stops that go through the glass: which world, and the way you look at the start and the end of the stop (degrees to the right). Two more numbers: the same on a phone.
 export const INSIDE = {
   desk: ['phone', -6, -2], hackathon: ['mars', -7, 1, 4, 9], phone: ['phone', -3, -7], board: ['phone', 21, 15, 17, 13], switch: ['phone', 1, -2],
-  mars: ['mars', 1, -7, 9, 4], pho: ['pho', -8, 8], wok: ['wok', -12, 11], gpu: ['gpu', 8, -10], google: ['google', -9, 8], river: ['river', 15, 21, 17, 19], hands: ['orion', 3, 6, 3, -2], music: ['parade', -3, 4, -3, 3], newyork: ['parade', -30, -40, -34, -42], florida: ['parade', 27, 36, 30, 38],
+  mars: ['mars', 1, -7, 9, 4], pho: ['pho', -8, 8], wok: ['wok', -12, 11], gpu: ['gpu', 8, -10], google: ['google', -9, 8], river: ['river', 15, 21, 17, 19], hands: ['orion', 3, 6, 3, -2], music: ['parade', -3, 4, -3, 3], newyork: ['parade', -30, -40, -34, -42], florida: ['parade', 27, 36, 30, 38], ratings: ['parade', 6, 12, 4, 10], boa: ['parade', -18, -26, -28, -36],
 };
 const NAMES = ['google', 'gpu', 'wok', 'pho', 'mars', 'phone'];
 
