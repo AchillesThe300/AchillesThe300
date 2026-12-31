@@ -3,6 +3,7 @@ import { createScene } from './scene.js';
 import { createSound } from './sound.js';
 import { createGame, createDesk } from './game.js';
 import { createWall } from './windows.js';
+import { BAND } from './parade.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -110,6 +111,20 @@ function pickSkill(i, mine = true) {
 skills.forEach((li, i) => li.firstElementChild.addEventListener('click', () => pickSkill(i)));
 if (!still) { let there = false; new IntersectionObserver(([e]) => there = e.isIntersecting, { threshold: .6 }).observe($('#orbit')); setInterval(() => { if (there && !chosen && !document.hidden) pickSkill(skill + 1, false); }, 5200); }
 
+// Music: a click on a player plays one note. The button lets the whole band play the start of an old song that belongs to everybody.
+const SONG = [[0, 1], [2, 1], [3, 1], [4, 5], [0, 1], [2, 1], [3, 1], [4, 5], [0, 1], [2, 1], [3, 1], [4, 2], [2, 2], [0, 2], [2, 2], [1, 5], [2, 1], [2, 1], [1, 1], [0, 3], [0, 1], [2, 2], [4, 2], [4, 1], [3, 4], [2, 1], [3, 1], [4, 2], [2, 2], [0, 2], [1, 2], [0, 4]];     // which note (0 is C), and how many beats
+const bandButton = $('#band'), BEAT = .27; let song = [];
+function strike(i, long) { const p = BAND[i]; if (!p) return; sound.note(p.plays, p.note, long); view?.strike(i); }
+function stopBand() { song.forEach(clearTimeout); song = []; bandButton.textContent = 'Play the whole band'; }
+function playBand() {
+  stopBand(); bandButton.textContent = 'Stop the band'; let t = .05; const at = (when, go) => song.push(setTimeout(go, when * 1000)), voice = n => BAND.findIndex(p => p.note === n && !/bass|snare/.test(p.plays));
+  for (const [n, beats] of SONG) { const long = beats * BEAT; at(t, () => strike(voice(n), long * .86)); t += long; }
+  for (let b = 3, side = 0; b * BEAT < t - .3; b++) { if ((b - 3) % 2 === 0) at(.05 + b * BEAT, () => strike(4)); else { const who = side++ % 2 ? 5 : 3; at(.05 + b * BEAT, () => strike(who)); } }
+  at(t + .6, stopBand);
+}
+bandButton.addEventListener('click', () => song.length ? stopBand() : playBand());
+new IntersectionObserver(([e]) => { if (!e.isIntersecting) stopBand(); }).observe($('#music'));
+
 // the logo plate leans a little towards the mouse
 const plate = $('.marks'), panes = $('.panes'); createWall($('#bays'), { still });
 if (!still && matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => {
@@ -145,7 +160,7 @@ speaker.addEventListener('click', () => { const on = sound.toggle(); speaker.set
 createGame($('#game'), { settle: () => { measure(); const at = landing($('#try-my-job')); if (Math.abs(at - scrollY) > 8) scrollTo({ top: at, behavior: still ? 'instant' : 'smooth' }); update(); }, call: i => view?.call(i), play: name => sound.play(name), resume: $('.hero .resumes .go') });
 desk = createDesk(deskBox, { still, call: i => view?.call(i) });
 setInterval(() => { if (sound.on && view) sound.set({ inside: view.inside, world: view.world, height: view.height, power: view.power }); }, 200);
-document.addEventListener('visibilitychange', () => sound.pause(document.hidden));
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopBand(); sound.pause(document.hidden); });
 
 // ---------- start ----------
 function first() { try { const seen = sessionStorage.getItem('launched'); sessionStorage.setItem('launched', '1'); return !seen; } catch { return true; } }   // the long opening plays once, a reload gets the short one
@@ -158,12 +173,12 @@ try {
   document.documentElement.classList.add('ready'); update(); ahead(); view.start({ intro: page.id === 'home' && scrollY < 40, full: first() });
   const SPOT = { pho: '#pho-saigon', wok: '#golden-wok', mars: '#wall-life', gpu: '#gpu-cloud', google: '#google-developer-groups', phone: '#experience' };
   const free = e => !e.target.closest('a, button, .text, header, dialog');
-  const over = e => { if (!free(e)) return {}; const cert = view.certAt(e.clientX, e.clientY); const sat = view.skillAt(e.clientX, e.clientY); if (sat >= 0) return { sat }; const room = desk.on ? view.roomAt(e.clientX, e.clientY) : -1; return cert >= 0 ? { cert } : room >= 0 ? { room } : { bay: view.bayAt(e.clientX, e.clientY) }; };
+  const over = e => { if (!free(e)) return {}; const cert = view.certAt(e.clientX, e.clientY); const sat = view.skillAt(e.clientX, e.clientY); if (sat >= 0) return { sat }; const player = view.playerAt(e.clientX, e.clientY); if (player >= 0) return { player }; const room = desk.on ? view.roomAt(e.clientX, e.clientY) : -1; return cert >= 0 ? { cert } : room >= 0 ? { room } : { bay: view.bayAt(e.clientX, e.clientY) }; };
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return; if (view.dragging) { document.body.style.cursor = 'grabbing'; return; }
-    const o = over(e), tag = e.target.closest('#tags a'); document.body.style.cursor = o.bay || o.cert >= 0 || o.room >= 0 || o.sat >= 0 ? 'pointer' : ''; view.hover(o.bay || tag?.dataset.bay || null); $$('#tags a').forEach(a => a.classList.toggle('hot', a.dataset.bay === o.bay));
+    const o = over(e), tag = e.target.closest('#tags a'); document.body.style.cursor = o.bay || o.cert >= 0 || o.room >= 0 || o.sat >= 0 || o.player >= 0 ? 'pointer' : ''; view.hover(o.bay || tag?.dataset.bay || null); view.point(o.player ?? -1); $$('#tags a').forEach(a => a.classList.toggle('hot', a.dataset.bay === o.bay));
   }, { passive: true });
-  addEventListener('click', e => { if (view.dragged) return; const o = over(e); if (getSelection().toString()) return; if (o.cert >= 0) showPaper(o.cert); else if (o.sat >= 0) { pickSkill(o.sat); sound.play('yes'); } else if (o.room >= 0) { desk.pick(o.room); sound.play('yes'); } else if (o.bay) into(o.bay); });
+  addEventListener('click', e => { if (view.dragged) return; const o = over(e); if (getSelection().toString()) return; if (o.cert >= 0) showPaper(o.cert); else if (o.player >= 0) strike(o.player, .55); else if (o.sat >= 0) { pickSkill(o.sat); sound.play('yes'); } else if (o.room >= 0) { desk.pick(o.room); sound.play('yes'); } else if (o.bay) into(o.bay); });
   // a click on a glass world flies into it, and the page jumps to its section behind the picture
   const into = bay => { const go = () => { document.body.classList.remove('diving'); leap = true; history.pushState(null, '', SPOT[bay]); show(SPOT[bay]); leap = false; }; if (view.dive(bay, go)) { document.body.classList.add('diving'); view.hover(null); sound.play?.('yes'); } else location.hash = SPOT[bay]; };
   $('#tags').addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); into(a.dataset.bay); });

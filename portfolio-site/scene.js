@@ -15,6 +15,7 @@ const BAY = { google: -4.87, gpu: -3.13, wok: -1.39, pho: .35, mars: 2.09, phone
 const HEART = [3, 11, 0];
 const rad = d => d * Math.PI / 180, mix = (a, b, t) => a + (b - a) * t;
 const ease = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+BAY.parade = BAY.pho;                                          // the parade has no room of its own on the rocket: you fly in through this window
 const bay = (name, roll) => [BAY[name] * Math.cos(rad(roll)), BAY[name] * Math.sin(rad(roll)), .3];
 
 // at: what the camera looks at. az, el: from which side and how high. w, h: how much must fit in view.
@@ -52,7 +53,9 @@ export const SHOTS = {
   orbit:    { at: [-17, -7.4, 0], side: 'c', az: -24, el: -6, w: 60, h: 34, roll: 10, night: 1, alt: 70, earth: [16, -128, -150, 100], flame: .8, sats: 1 },
   orbitTall: { at: [1, -6, 0], az: -24, el: -6, w: 40, h: 34, roll: 22, night: 1, alt: 70, earth: [6, -123, -150, 100], flame: .8, sats: 1 },
   engines:  { at: [-2.55, -7, 0], az: -36, el: -24, w: 6.4, h: 7, roll: 68, night: 1, alt: 70, earth: [-40, -118, -150, 100], flame: .6 },
-  music:    { at: [.4, .2, 0], az: 24, el: -7, w: 10.5, h: 13, roll: 58, night: 1, alt: 74, earth: [40, -112, -150, 100] },
+  music:    { at: bay('parade', 84), az: -15, el: 8, w: 2.6, h: 2.6, roll: 84, night: 1, alt: 40, flame: .7 },
+  newyork:  { at: bay('parade', 84), az: -15, el: 8, w: 2.6, h: 2.6, roll: 84, night: 1, alt: 40, flame: .7 },
+  florida:  { at: bay('parade', 84), az: -15, el: 8, w: 2.6, h: 2.6, roll: 84, night: 1, alt: 40, flame: .7 },
 
   fleet:    { at: [-1.25, 0, 0], side: 'f', az: -16, el: 10, w: 15.5, h: 3, roll: 8, night: 1, alt: 62, earth: [4, -106, -150, 100], tags: 1 },
   fleetTall: { at: [-1.25, 0, 0], side: 'f', az: -30, el: 9, w: 21, h: 4, roll: 40, night: 1, alt: 62, earth: LOW, tags: 1 },
@@ -75,7 +78,7 @@ for (const k in SHOTS) { const q = SHOTS[k] = { ...base, ...SHOTS[k] }; if (q.ai
 // Stops that go through the glass: which world, and the way you look at the start and the end of the stop (degrees to the right). Two more numbers: the same on a phone.
 export const INSIDE = {
   desk: ['phone', -6, -2], hackathon: ['mars', -7, 1, 4, 9], phone: ['phone', -3, -7], board: ['phone', 21, 15, 17, 13], switch: ['phone', 1, -2],
-  mars: ['mars', 1, -7, 9, 4], pho: ['pho', -8, 8], wok: ['wok', -12, 11], gpu: ['gpu', 8, -10], google: ['google', -9, 8],
+  mars: ['mars', 1, -7, 9, 4], pho: ['pho', -8, 8], wok: ['wok', -12, 11], gpu: ['gpu', 8, -10], google: ['google', -9, 8], music: ['parade', -3, 4, -3, 3], newyork: ['parade', -30, -40, -34, -42], florida: ['parade', 27, 36, 30, 38],
 };
 const NAMES = ['google', 'gpu', 'wok', 'pho', 'mars', 'phone'];
 
@@ -450,6 +453,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
       const near = goal[IN] > .001 ? (B && B[IN] > A[IN] ? b : a) : null, at = t >= 1 ? b : near; goalWorld = at && INSIDE[at] ? INSIDE[at][0] : null; goalShot = goalWorld ? at : null; worlds.want([...new Set([wa, wb].filter(Boolean))]);
       pull = speed; if (!now || still) now = goal.slice(); if (still) draw();
     },
+    playerAt: (x, y) => ready && now && v.in > .9 && world === 'parade' ? worlds.player(x / W, y / H) : -1, point: i => worlds.point(i), strike: i => worlds.strike(i),
     call: i => worlds.call(i), roomAt: (x, y) => ready && now && v.in > .9 ? worlds.room(x / W, y / H) : -1, get inside() { return v.in || 0; }, get world() { return world; }, get height() { return v.night || 0; }, get power() { return v.flame || 0; },
     start({ intro = false, full = false } = {}) { if (still) { draw(); return; } if (intro) { launch = 0; opening = full ? 1 : 0; } last = performance.now(); requestAnimationFrame(frame); },
     get dragged() { return moved > 6; }, get dragging() { return held && moved > 6; },
