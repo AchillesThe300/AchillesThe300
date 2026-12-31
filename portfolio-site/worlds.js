@@ -10,9 +10,9 @@ const way = (u, v, r = 1) => { const a = rad((u - .5) * WIDE), b = rad((.5 - v) 
 // file: the picture's name (a new picture gets a new name, so nobody sees an old one). zoom: below 1 brings everything closer. step: how far you can lean, in meters. tip: how far the view tips up or down. tallZoom, tallTip: the same on a phone. Things below are placed from where you stand: right, up, forward (-z).
 const PLACE = {
   mars:  { file: 'mars2', step: .55, zoom: .76, tip: 1.5, tallZoom: 1.16, tallTip: 1 },
-  pho:   { step: .50, tip: -4, steam: [[2.27, -.16, -4.69, 1.5, .9], [-.75, -.84, -2.90, .55, .42], [-.44, -.84, -3.13, .55, .42]] },
+  pho:   { file: 'bowl', step: .75, zoom: 1.0, tip: -5, tallZoom: 1.55, tallTip: -17, steam: [[.9, -2.1, -6.4, 4.4, 1.7], [2.6, -2.1, -8.2, 4.2, 1.7], [-1.9, -2.1, -6.6, 3.6, 1.4]] },
   wok:   { step: .22, tip: -5, steam: [[-1.45, .02, -2.93, 1.1, .75], [0, .02, -2.93, 1.1, .75], [1.45, .02, -2.93, 1.1, .75]], fire: [[-1.45, -.70, -2.93], [0, -.70, -2.93], [1.45, -.70, -2.93]] },
-  gpu:   { step: .45, tip: -4 },
+  gpu:   { file: 'chip', step: 1.1, zoom: .98, tip: 5, tallZoom: 1.45, tallTip: -4 },
   google:{ step: .34, tip: -7 },
   phone: { file: 'hospital', step: .16, zoom: .92, tip: 4, tallZoom: 1.14, tallTip: 7, steam: [[.70, -.44, -.92, .16, .28]] },
 };
@@ -44,17 +44,23 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
         vec3 c = at.xyz + vec3(sin(more.z + t * 3.) * .10 * more.y, t * more.x, cos(more.z * 2.) * .08 * more.y); vec4 q = viewMatrix * vec4(c, 1.); q.xy += mat2(cos(k), -sin(k), sin(k), cos(k)) * position.xy * more.y * (.28 + .95 * t); a = smoothstep(0., .18, t) * pow(1. - t, 1.4); gl_Position = projectionMatrix * q; }`,
       `uniform sampler2D map; varying vec2 u; varying float a; void main(){ float r, w = opening(r); vec4 t = texture2D(map, u); gl_FragColor = vec4(vec3(1.,.93,.84) * t.a * (.35 + .65 * t.r) * a * .16 * w, 1.); }`, { map: puffs }), 4);
   }
-  function rain() {
-    const n = small ? 260 : 520, at = []; for (let i = 0; i < n; i++) { const d = 1.1 + 15 * rnd() ** 1.5, x = (rnd() * 2 - 1) * (1.4 + d * 1.1); at.push(x, rnd() * 8, -d, .8 + rnd() * .5); }
-    return mesh(copies(quad, n, { at: [at, 4] }), live(
-      `attribute vec4 at; uniform float time; varying float a, e; void main(){ float y = 6. - mod(at.y + time * 8.4 * at.w, 8.); vec4 q = viewMatrix * vec4(at.x + y * .05, y, at.z, 1.); q.x += position.x * (.0035 - q.z * .0011); q.y += position.y * .42; e = position.x * 2.; a = (.5 - abs(position.y)) * 2. * smoothstep(.6, 2., -q.z); gl_Position = projectionMatrix * q; }`,
-      `varying float a, e; void main(){ float r, w = opening(r); gl_FragColor = vec4(vec3(.72,.82,1.) * a * (1. - e * e) * .20 * w, 1.); }`), 5);
+  // glowing things that travel: [from, to, color, size, trips a second, where it starts, sway]. Sky lanterns, sparks, ideas.
+  function drift(list) {
+    const at = [], to = [], tint = [], how = []; for (const [a, b, c, big, speed, when, sway] of list) { at.push(...a); to.push(...b); tint.push(...c); how.push(big, speed, when, sway); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(at, 3)); g.setAttribute('to', new T.Float32BufferAttribute(to, 3)); g.setAttribute('tint', new T.Float32BufferAttribute(tint, 3)); g.setAttribute('how', new T.Float32BufferAttribute(how, 4));
+    const o = new T.Points(g, live(
+      `attribute vec3 to, tint; attribute vec4 how; uniform float time, size; varying vec3 c; void main(){ float t = fract(how.z + time * how.y), k = how.z * 60. + time * .7; vec3 p = mix(position, to, t) + how.w * vec3(sin(k + t * 5.), sin(k * .7) * .3, cos(k * .8 + t * 4.)); vec4 q = viewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * q; gl_PointSize = clamp(how.x * size / -q.z, 2., 160.); c = tint * smoothstep(0., .12, t) * smoothstep(1., .72, t) * (.82 + .18 * sin(time * 5. + how.z * 90.)); }`,
+      `varying vec3 c; void main(){ float r, w = opening(r); vec2 p = (gl_PointCoord - .5) * 2.; float d = length(p); gl_FragColor = vec4(c * (pow(max(0., 1. - d), 2.2) * .8 + smoothstep(.30, .14, d) * .9) * w, 1.); }`)); o.frustumCulled = false; o.renderOrder = 4; return o;
   }
-  function rings() {                                          // drops landing on the wet road
-    const n = small ? 70 : 130, at = []; for (let i = 0; i < n; i++) { const d = 1.6 + 11 * rnd(); at.push((rnd() * 2 - 1) * Math.min(3.3, .8 + d * .6), -1.585, -d, rnd()); }
-    return mesh(copies(quad, n, { at: [at, 4] }), live(
-      `attribute vec4 at; uniform float time; varying vec2 p; varying float t; void main(){ float k = time * (1.1 + at.w * .5) + at.w * 9.; t = fract(k); float j = floor(k); p = position.xy * 2.; vec3 c = at.xyz + vec3(sin(j * 12.9 + at.w * 50.) * .4, 0., cos(j * 7.7 + at.w * 30.) * .4) + vec3(position.x, 0., position.y) * (.03 + .20 * t); gl_Position = projectionMatrix * viewMatrix * vec4(c, 1.); }`,
-      `varying vec2 p; varying float t; void main(){ float r, w = opening(r), d = length(p); gl_FragColor = vec4(vec3(.75,.82,1.) * smoothstep(.62, .84, d) * smoothstep(1., .88, d) * (1. - t) * .30 * w, 1.); }`), 4);
+  // roads of light: [points, color, width, trips a second, where it starts]. Every road lies flat, and bright pieces of data run along it.
+  function roads(list) {
+    const pos = [], along = [], tint = [], how = [], idx = [];
+    for (const [path, c, wide, speed, when] of list) { let far = 0; path.forEach((p, i) => { const a = path[Math.max(0, i - 1)], b = path[Math.min(path.length - 1, i + 1)], dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz) || 1; if (i) far += Math.hypot(p[0] - path[i - 1][0], p[2] - path[i - 1][2]);
+      for (const s of [-1, 1]) { pos.push(p[0] - dz / l * wide * s, p[1], p[2] + dx / l * wide * s); along.push(far, s); tint.push(...c); how.push(speed, when); } const n = pos.length / 3; if (i) idx.push(n - 4, n - 3, n - 2, n - 3, n - 1, n - 2); }); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('along', new T.Float32BufferAttribute(along, 2)); g.setAttribute('tint', new T.Float32BufferAttribute(tint, 3)); g.setAttribute('how', new T.Float32BufferAttribute(how, 2)); g.setIndex(idx);
+    return mesh(g, live(
+      `attribute vec2 along, how; attribute vec3 tint; varying vec2 u, k; varying vec3 c; void main(){ u = along; k = how; c = tint; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }`,
+      `varying vec2 u, k; varying vec3 c; uniform float time; void main(){ float r, w = opening(r), d = fract((u.x - time * k.x) / 26. + k.y) * 26., run = exp(-max(0., 26. - d) * .42) + .6 * exp(-abs(d - 12.) * .9), e = exp(-u.y * u.y * 5.) + .8 * exp(-u.y * u.y * 40.); gl_FragColor = vec4(c * run * e * w, 1.); }`), 4);
   }
   function dust() {
     const n = small ? 170 : 340, at = []; for (let i = 0; i < n; i++) at.push(rnd() * 22, rnd() * 5, -(1.2 + 13 * rnd()), rnd());
@@ -122,6 +128,14 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
     m.position.set(r * Math.sin(a) - .005, .785 - 1.32 + .20 + h / 2 + h * (.5 - 650 / 760), -(r * Math.cos(a) * .86) - .02 + .034); m.rotation.y = -a; return m;
   }
 
+  const span = (a, b) => a + (b - a) * rnd(), MORE = {
+    // lanterns leave the bowl for the night sky, and the boats' lamps breathe
+    pho: () => [lights([[-2.19, -1.50, -5.12, 1.5, .62, .18, .55, 2, 0], [2.83, -1.54, -5.06, 1.5, .62, .18, .55, 2, .4], [-2.72, -1.66, -9.7, 1.5, .62, .18, .5, 2, .7], [2.92, -1.66, -10.1, 1.5, .62, .18, .5, 2, .2], [3.87, -1.70, -6.34, 1.5, .62, .18, .5, 2, .55]]),
+      drift(Array.from({ length: small ? 16 : 26 }, (_, i) => { const x = span(-5.5, 5.5), z = -span(7, 14); return [[x, -1.4, z], [x * 1.25 + span(-1, 1), span(4.5, 7.5), z - 2], [[1.7, .72, .22], [1.7, .42, .16], [1.5, .95, .45]][i % 3], span(.30, .52), span(.018, .034), rnd(), .22]; }))],
+    // data runs along the wires into the chip, and out again
+    gpu: () => { const out = [], y = -8.52, C = [[.45, 1.5, .55], [.25, 1.4, .9], [.9, 1.6, .5]]; for (let q = -14; q <= 14; q++) { const a = q * .62, b = q * 1.18, z = 9.5 + Math.abs(q) * .72, p = [[a, y, -3], [a, y, -z], [b, y, -(z + Math.abs(b - a))], [b, y, -24.5]]; out.push([q % 2 ? p : p.reverse(), C[(q + 14) % 3], q % 3 ? .12 : .2, span(7, 15), rnd()]); } return [roads(out)]; },
+  };
+
   // ---------- one world ----------
   function build(name) {
     const p = PLACE[name], w = made[name] = { name, used: ++order, fade: 0, group: new T.Group(), uniforms: { map: { value: null }, near: { value: null }, box: { value: new T.Vector4(0, 0, 1, 1) }, sharp: { value: 0 } } };
@@ -143,7 +157,7 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
           float p = max(c.r, max(c.g, c.b)); c *= 1. + warm * smoothstep(.80, 1., p);
           c *= mix(.55, 1., smoothstep(0., -.10, r)) * smoothstep(0., .012, u.x) * smoothstep(1., .988, u.x); gl_FragColor = vec4(c, w); }` }), 0));
       if (p.steam) w.group.add(steam(p.steam)); if (p.fire) w.group.add(fire(p.fire));
-      if (name === 'pho') w.group.add(rings(), rain()); if (name === 'mars') { const wheel = []; for (let i = 0; i < 64; i++) { const a = i * Math.PI / 32, x = 9.4 * Math.cos(a), t = .42; wheel.push([27 + x * Math.cos(t) + .9 * Math.sin(t), 11.4 + 9.4 * Math.sin(a) - 1.61, -(49 + x * Math.sin(t) - .9 * Math.cos(t)), 1.7, .74, .26, .95, 3, i * 4 / 64]); } w.group.add(dust(), lights(wheel)); }
+      if (MORE[name]) w.group.add(...MORE[name]()); if (name === 'mars') { const wheel = []; for (let i = 0; i < 64; i++) { const a = i * Math.PI / 32, x = 9.4 * Math.cos(a), t = .42; wheel.push([27 + x * Math.cos(t) + .9 * Math.sin(t), 11.4 + 9.4 * Math.sin(a) - 1.61, -(49 + x * Math.sin(t) - .9 * Math.cos(t)), 1.7, .74, .26, .95, 3, i * 4 / 64]); } w.group.add(dust(), lights(wheel)); }
       if (name === 'phone') { const city = []; for (let i = 0; i < 26; i++) { const q = -1.5 + rnd() * 3; if (Math.abs(q) > .62) city.push([60 * Math.sin(q), -3 + rnd() * 7, -60 * Math.cos(q), 1., .66, .32, .8, 2, rnd()]); }
         w.group.add(calls(), heartbeat(), roof(guest || 'Your Hospital'), lights([[-6.44, -3.10, -14.16, 1.6, .10, .08, 1.7, 1, 0], [-6.44, -3.10, -14.88, .16, .42, 1.8, 1.7, 1, 1], [-13.4, -2.77, -8.62, 1.6, .10, .08, 2.4, 1, 0], [-13.4, -2.77, -9.62, .16, .42, 1.8, 2.4, 1, 1], [-1.35, .62, -16.6, .14, .36, 1.7, 2.6, 1, 0], [1.35, .62, -16.6, .14, .36, 1.7, 2.6, 1, 1], [-6.7, 7.35, -15.02, 1.7, .10, .06, 1.6, 2, 0], [9.6, 5.9, -15.1, 1.7, .12, .06, .9, 1, .5], [.137, -.375, -.99, 1.5, .55, .15, .11, 2, 0], ...city])); }
       if (j.spots.length) w.group.add(lights(j.spots.map(([u, v, r, a, b, c]) => [...way(u, v, r * .985), a / 255 * 1.1, b / 255 * 1.1, c / 255 * 1.1, .045, 0, rnd()])));
