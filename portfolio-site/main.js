@@ -119,6 +119,8 @@ const pickSkill = rows($('#orbit'), (li, i) => view?.skill(i), 5200), skills = p
 // Schools: the open row turns you to that school's book, lights it up and sends small books into the air
 const pickSchool = rows($('#schools'), li => { const i = +li.dataset.book; view?.strike('river', i); view?.face(facing[i]); }), schools = pickSchool.all;
 
+// Founder: every row makes the fifteen small rockets fly another way
+rows($('#crew'), (li, i) => view?.crew(i), 6000);
 // Hands-on: the open row plays in the visor. A click on the visor, or the button, opens the photos and videos big.
 const pickSeen = rows($('#seen'), (li, i) => view?.strike('orion', i), 9500), seen = pickSeen.all, album = $('#album'); let leaf = 0;
 function showLeaf(i) {

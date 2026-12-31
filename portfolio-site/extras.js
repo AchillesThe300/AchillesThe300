@@ -64,13 +64,28 @@ export function createCrew(material, rnd) {
     fragmentShader: `varying float t; void main(){ float a = pow(1. - t, 1.4) * .8; vec3 c = mix(vec3(1.7,1.15,.62), vec3(1.05,.34,.06), smoothstep(0., .55, t)); gl_FragColor = vec4(c * a, a * .85); }` });
   const body = material(0xf4f6f8, .38, .05), trim = material(0x16202c, .45, .3), glass = material(0x0c1826, .12, .2);
   const meshes = [[white, body], ...dark.map(g => [g, trim]), [eye, glass], [hot, fire]].map(([g, m]) => { const k = new T.InstancedMesh(g, m, n); k.castShadow = m !== fire; k.frustumCulled = false; if (m === fire) k.renderOrder = 3; group.add(k); return k; });
-  for (let i = 0; i < n; i++) seats.push({ x: 2.7 - i * .56, r: 1.75 + i * .135 + rnd() * .3, a: .5 + i * 2.39996, s: .92 + rnd() * .3, p: rnd() * 6.28 });
-  return { group, update(clock, show) {
-    group.visible = show > .01; if (!group.visible) return;
+  // Four ways to fly, one for each row of the list: a ring around the big rocket, a clock, nine of ten in the air, and a V behind one leader.
+  // right, up and near are the directions of the screen, along points to where the big rocket flies.
+  for (let i = 0; i < n; i++) seats.push({ p: rnd() * 6.28, s: .92 + rnd() * .3, speed: 1.9 + rnd() * 1.5, at: new T.Vector3(-14 - i * .4, 0, 0), q: new T.Quaternion(), size: 1 });
+  const right = new T.Vector3(), up = new T.Vector3(), near = new T.Vector3(), along = new T.Vector3(1, 0, 0), side = new T.Vector3(), goal = new T.Vector3(), head = new T.Vector3(), move = new T.Vector3(), turn2 = new T.Quaternion(), inv = new T.Quaternion(), X = new T.Vector3(1, 0, 0), HAND = [12, 13, 14];
+  const flat = (x, y, z) => goal.set(0, 0, 0).addScaledVector(right, x).addScaledVector(up, y).addScaledVector(near, z);
+  const WAYS = [
+    (i, t) => { const a = i / n * 6.2832 + t * .42, c = Math.cos(a), s = Math.sin(a); flat(-.2, .1, .4).addScaledVector(side, c * 4.1).addScaledVector(along, s * 1.75).addScaledVector(near, s * 3.1); head.set(0, 0, 0).addScaledVector(side, -s * 4.1).addScaledVector(along, c * 1.75).addScaledVector(near, c * 3.1).normalize(); return .92; },
+    (i, t) => { if (i < 12) { const a = i / 12 * 6.2832; flat(Math.sin(a) * 3.9, Math.cos(a) * 3.9, 2.4); head.copy(right).multiplyScalar(Math.sin(a)).addScaledVector(up, Math.cos(a)); return i % 3 ? .74 : 1.2; }
+      const a = t * .7, k = HAND.indexOf(i); flat(Math.sin(a) * (.35 + k * 1.05), Math.cos(a) * (.35 + k * 1.05), 2.7); head.copy(right).multiplyScalar(Math.sin(a)).addScaledVector(up, Math.cos(a)); return 1.05; },
+    (i, t) => { if (i > 9) { const a = (i - 10) * 1.2566 + t * .4; goal.set(-4.6 - .5 * (i % 2), Math.cos(a) * 1.5, Math.sin(a) * 1.5); head.copy(X); return .55; }
+      const x = -4.2 + (i % 5) * 2.1, on = i !== 7; flat(x, (i < 5 ? 2.6 : -1.7) + (on ? .22 * Math.sin(t * 1.3 + i) : -1.5), 2.3); head.copy(up); return on ? 1.35 : 1; },
+    (i, t) => { const k = Math.ceil(i / 2), s = i % 2 ? 1 : -1; goal.copy(along).multiplyScalar(3.9 - k * .98).addScaledVector(side, s * k * .60).addScaledVector(near, 2.2); goal.addScaledVector(side, .05 * Math.sin(t * 1.4 + i)); head.copy(along); return i ? .9 : 1.7; },
+  ];
+  let way = 0, before = 0, first = true;
+  return { group, fly(k) { way = k; }, update(clock, show, camera, ship) {
+    group.visible = show > .01; const dt = Math.min(.1, Math.max(0, clock - before)); before = clock; if (!group.visible) { first = true; return; }
+    ship.getWorldQuaternion(inv).invert(); right.set(1, 0, 0).applyQuaternion(camera.quaternion).applyQuaternion(inv); up.set(0, 1, 0).applyQuaternion(camera.quaternion).applyQuaternion(inv); near.set(0, 0, 1).applyQuaternion(camera.quaternion).applyQuaternion(inv); side.crossVectors(near, X).normalize();
     seats.forEach((c, i) => {
-      const k = ease(i * .03, i * .03 + .55, show), w = clock * .8 + c.p, a = c.a + Math.sin(clock * .13 + c.p) * .10;
-      q.position.set(c.x - (1 - k) * 9 + Math.sin(w * .7) * .16, Math.cos(a) * c.r + Math.sin(w) * .05, Math.sin(a) * c.r + Math.cos(w * .9) * .05); q.rotation.set(c.p, Math.sin(w) * .035, Math.cos(w * .8) * .04); q.scale.setScalar(Math.max(.001, k * c.s)); q.updateMatrix(); meshes.forEach(m => m.setMatrixAt(i, q.matrix));
-    }); meshes.forEach(m => m.instanceMatrix.needsUpdate = true);
+      let size = WAYS[way](i, clock || 2); goal.y += Math.sin(clock * .8 + c.p) * .05; const snap = !clock || (first && show > .99), k = snap ? 1 : 1 - Math.exp(-dt * c.speed);
+      move.copy(goal).sub(c.at); const far = move.length(); c.at.addScaledVector(move, k); if (far > .6 && !snap) head.normalize().lerp(move.divideScalar(far), Math.min(.85, (far - .6) * .5)); turn2.setFromUnitVectors(X, head.normalize()); c.q.slerp(turn2, snap ? 1 : 1 - Math.exp(-dt * 5)); c.size += (size - c.size) * k;
+      q.position.copy(c.at); q.position.x -= (1 - ease(i * .03, i * .03 + .55, show)) * 9; q.quaternion.copy(c.q); q.scale.setScalar(Math.max(.001, ease(i * .03, i * .03 + .55, show) * c.s * c.size * 1.25)); q.updateMatrix(); meshes.forEach(m => m.setMatrixAt(i, q.matrix));
+    }); first = false; meshes.forEach(m => m.instanceMatrix.needsUpdate = true);
   } };
 }
 

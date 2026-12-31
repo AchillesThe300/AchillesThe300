@@ -284,3 +284,6 @@ dt { font-weight: 600; } dd { color: var(--soft); }
 #band { min-width: 212px; }
 @media (max-width: 819px) { #basic-life-support h2 { font-size: 30px; } #basic-life-support .text > p { margin-top: 8px; font-size: 16px; } #cpr { margin-top: 12px; padding-top: 12px; } #cpr p { font-size: 16px; } .pace { margin: 14px 0 10px; } #cpr .rate b { font-size: 21px; } #cpr .acts { margin-top: 12px; } }
 @media (min-width: 820px) { #hands-on .text > p { max-width: 25em; } }
+.text #crew li { border-color: var(--line); } .text #crew button { color: rgb(11 20 32 / .70); } .text #crew button:hover, .text #crew .on button, .text #crew a { color: #0b1420; }
+@media (max-width: 819px) { .text #crew button { background: rgb(11 20 32 / .08); } .text #crew .on button { background: #0b1420; color: #fff; } }
+@media (min-width: 820px) and (max-width: 1080px) { header { grid-template-columns: auto 1fr auto; } header nav { justify-self: center; gap: 15px; } header nav a { font-size: 15px; } header a[download] { white-space: nowrap; padding-inline: 13px; font-size: 15px; } #hands-on .text > p, #seen { max-width: 38vw; } }

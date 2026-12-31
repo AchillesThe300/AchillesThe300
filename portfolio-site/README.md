@@ -23,3 +23,9 @@ It needs no build step. Put the folder on any web host.
 - 3D in the browser: three.js (MIT, `vendor/three/LICENSE`).
 - Typeface: Host Grotesk (SIL Open Font License, `fonts/OFL.txt`).
 - Rocket, cargo, clouds, hull paint and the six worlds: made for this site.
+
+## Newer parts
+- `books.js`: Education, the flying books and the four schools you can pick (`blender/world_river.py`).
+- `visor.js`: Experience, the photos and videos in the space suit's visor (`blender/world_suit.py`). `SEEN` lists what plays; `part` is the piece of a photo the visor shows. Other people's name badges are blurred in the pictures.
+- `pulse.js` and `cpr.js`: Basic Life Support, the heart of blood cells and the pace (100 to 120 pushes a minute, 30 in a round).
+- `extras.js`, `createCrew`: the four formations of the fifteen small rockets.
