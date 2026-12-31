@@ -7,9 +7,9 @@ const ease = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); ret
 const WIDE = 240, HIGH = 120;                                 // how much of the world the picture covers, in degrees
 const way = (u, v, r = 1) => { const a = rad((u - .5) * WIDE), b = rad((.5 - v) * HIGH); return [Math.sin(a) * Math.cos(b) * r, Math.sin(b) * r, -Math.cos(a) * Math.cos(b) * r]; };
 
-// step: how far you can lean, in meters. down: how far the view tips down. Things below are placed from where you stand: right, up, forward (-z).
+// file: the picture's name (a new picture gets a new name, so nobody sees an old one). zoom: below 1 brings everything closer. step: how far you can lean, in meters. tip: how far the view tips up or down. tallZoom, tallTip: the same on a phone. Things below are placed from where you stand: right, up, forward (-z).
 const PLACE = {
-  mars:  { step: .55, tip: -5 },
+  mars:  { file: 'mars2', step: .55, zoom: .76, tip: 1.5, tallZoom: 1.16, tallTip: 1 },
   pho:   { step: .50, tip: -4, steam: [[2.27, -.16, -4.69, 1.5, .9], [-.75, -.84, -2.90, .55, .42], [-.44, -.84, -3.13, .55, .42]] },
   wok:   { step: .22, tip: -5, steam: [[-1.45, .02, -2.93, 1.1, .75], [0, .02, -2.93, 1.1, .75], [1.45, .02, -2.93, 1.1, .75]], fire: [[-1.45, -.70, -2.93], [0, -.70, -2.93], [1.45, -.70, -2.93]] },
   gpu:   { step: .45, tip: -4 },
@@ -75,14 +75,14 @@ export function createWorlds(renderer, { small, still, puffs, draw }) {
       `varying vec2 p; varying float a; void main(){ float r, w = opening(r); gl_FragColor = vec4(vec3(1.6,.62,.14) * max(0., 1. - length(p)) * a * w, 1.); }`), 5));
     return group;
   }
-  // small lights. kind 0 flickers like a busy server, 1 flashes in turn like an ambulance, 2 breathes slowly
+  // small lights. kind 0 flickers like a busy server, 1 flashes in turn like an ambulance, 2 breathes slowly, 3 runs along the row
   function lights(list) {
     const at = [], tint = [], how = []; for (const [x, y, z, r, g, b, big, kind, when] of list) { at.push(x, y, z); tint.push(r, g, b); how.push(big, kind, when); }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(at, 3)); g.setAttribute('tint', new T.Float32BufferAttribute(tint, 3)); g.setAttribute('how', new T.Float32BufferAttribute(how, 3));
     const o = new T.Points(g, live(
       `attribute vec3 tint, how; uniform float time, size; varying vec3 c; float h(float n){ return fract(sin(n) * 43758.5); }
         void main(){ vec4 q = viewMatrix * vec4(position, 1.); q.xyz *= .985; gl_Position = projectionMatrix * q; gl_PointSize = clamp(how.x * size / -q.z, 2., 160.);
-          float on = how.y < .5 ? step(.45, h(floor(time * (3. + 5. * how.z)) + how.z * 91.)) : how.y < 1.5 ? pow(max(0., sin(time * 7.5 + how.z * 3.1416)), 3.) : .45 + .55 * sin(time * 1.4 + how.z * 6.283); c = tint * on; }`,
+          float on = how.y < .5 ? step(.45, h(floor(time * (3. + 5. * how.z)) + how.z * 91.)) : how.y < 1.5 ? pow(max(0., sin(time * 7.5 + how.z * 3.1416)), 3.) : how.y < 2.5 ? .45 + .55 * sin(time * 1.4 + how.z * 6.283) : .22 + .95 * pow(.5 + .5 * sin(time * 2.6 - how.z * 6.283), 3.); c = tint * on; }`,
       `varying vec3 c; void main(){ float r, w = opening(r), d = length(gl_PointCoord - .5) * 2.; gl_FragColor = vec4(c * (pow(max(0., 1. - d), 2.2) * .9 + smoothstep(.30, .12, d) * .9) * w, 1.); }`), {}); o.frustumCulled = false; o.renderOrder = 4; return o;
   }
   // fifty calls a day: a light runs from the phone to the part of the hospital that needs it
@@ -108,29 +108,35 @@ export function createWorlds(renderer, { small, still, puffs, draw }) {
 
   // ---------- one world ----------
   function build(name) {
-    const p = PLACE[name], w = made[name] = { name, used: ++order, fade: 0, group: new T.Group(), uniforms: { map: { value: null } } };
+    const p = PLACE[name], w = made[name] = { name, used: ++order, fade: 0, group: new T.Group(), uniforms: { map: { value: null }, near: { value: null }, box: { value: new T.Vector4(0, 0, 1, 1) }, sharp: { value: 0 } } };
     w.group.visible = false; scene.add(w.group);
-    const pic = fetch(`worlds/${name}.webp`).then(r => { if (!r.ok) throw r; return r.blob(); }).then(b => window.createImageBitmap ? createImageBitmap(b) : new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(b); }));
-    Promise.all([pic, fetch(`worlds/${name}.json`).then(r => r.json())]).then(([pic, j]) => {
+    const file = p.file || name, picture = f => fetch(`worlds/${f}.webp`).then(r => { if (!r.ok) throw r; return r.blob(); }).then(b => window.createImageBitmap ? createImageBitmap(b) : new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(b); }));
+    const wrap = pic => { const t = new T.Texture(pic); t.flipY = false; t.anisotropy = 8; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; renderer.initTexture(t); pic.close?.(); return t; };      // it is on the graphics card now, so the copy in memory can go
+    const pic = picture(file);
+    Promise.all([pic, fetch(`worlds/${file}.json`).then(r => r.json())]).then(([pic, j]) => {
       if (w.gone) { pic.close?.(); return; }
-      const t = w.map = new T.Texture(pic); t.flipY = false; t.anisotropy = 4; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; w.uniforms.map.value = t; renderer.initTexture(t); pic.close?.();   // it is on the graphics card now, so the copy in memory can go
+      w.map = w.uniforms.map.value = wrap(pic);
+      const n = j.near?.[small ? 'phone' : 'big']; if (n) picture(`${file}-near${small ? '-phone' : ''}`).then(pic => { if (w.gone) { pic.close?.(); return; } w.near = w.uniforms.near.value = wrap(pic); w.uniforms.box.value.set(...n); w.uniforms.sharp.value = still ? 1 : .001; draw(); }).catch(() => {});      // the middle of the picture again, much sharper
       const raw = Uint8Array.from(atob(j.far), c => c.charCodeAt(0)), q = new Uint16Array(raw.buffer), pos = new Float32Array(j.w * j.h * 3), uv = new Float32Array(j.w * j.h * 2), idx = new Uint32Array((j.w - 1) * (j.h - 1) * 6);
       let k = 0; for (let y = 0; y < j.h; y++) for (let x = 0; x < j.w; x++) { const i = y * j.w + x, u = x / (j.w - 1), v = y / (j.h - 1), r = 1 / Math.max(q[i] / 65535 * j.most, 1 / 70), d = way(u, v, r); pos.set(d, i * 3); uv[i * 2] = u; uv[i * 2 + 1] = v; if (x < j.w - 1 && y < j.h - 1) { idx.set([i, i + j.w, i + 1, i + 1, i + j.w, i + j.w + 1], k); k += 6; } }
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(new T.BufferAttribute(idx, 1));
       w.group.add(mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, uniforms: { ...shared, ...w.uniforms, warm: { value: { phone: .10, pho: .14, wok: .20, gpu: .34, mars: .24, google: .16 }[name] } },
         vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-        fragmentShader: `${OPENING} varying vec2 u; uniform sampler2D map; uniform float warm; void main(){ float r, w = opening(r); if (w < .002) discard; vec3 c = texture2D(map, u).rgb; float p = max(c.r, max(c.g, c.b)); c *= 1. + warm * smoothstep(.80, 1., p);
+        fragmentShader: `${OPENING} varying vec2 u; uniform sampler2D map, near; uniform vec4 box; uniform float warm, sharp; void main(){ float r, w = opening(r); if (w < .002) discard; vec3 c = texture2D(map, u).rgb;
+          vec2 q = (u - box.xy) / (box.zw - box.xy), k = smoothstep(vec2(0.), vec2(.05), q) * smoothstep(vec2(0.), vec2(.05), 1. - q); if (sharp * k.x * k.y > 0.) c = mix(c, texture2D(near, q).rgb, sharp * k.x * k.y);
+          float p = max(c.r, max(c.g, c.b)); c *= 1. + warm * smoothstep(.80, 1., p);
           c *= mix(.55, 1., smoothstep(0., -.10, r)) * smoothstep(0., .012, u.x) * smoothstep(1., .988, u.x); gl_FragColor = vec4(c, w); }` }), 0));
       if (p.steam) w.group.add(steam(p.steam)); if (p.fire) w.group.add(fire(p.fire));
-      if (name === 'pho') w.group.add(rings(), rain()); if (name === 'mars') w.group.add(dust());
+      if (name === 'pho') w.group.add(rings(), rain()); if (name === 'mars') { const wheel = []; for (let i = 0; i < 64; i++) { const a = i * Math.PI / 32, x = 9.4 * Math.cos(a), t = .42; wheel.push([27 + x * Math.cos(t) + .9 * Math.sin(t), 11.4 + 9.4 * Math.sin(a) - 1.61, -(49 + x * Math.sin(t) - .9 * Math.cos(t)), 1.7, .74, .26, .95, 3, i * 4 / 64]); } w.group.add(dust(), lights(wheel)); }
       if (name === 'phone') { const a = [Math.cos(.12), Math.sin(.12)], bar = (x, y, z) => [x, z - 1.32, -(y + .02)], G = -3.6; w.group.add(calls(), heartbeat(), lights([[...bar(-5.5 + a[0] - .55 * -a[1], 32 + a[1] - .55 * a[0], G + 2.95), 1.4, .12, .10, 2.2, 1, 0], [...bar(-5.5 + a[0] + .55 * -a[1], 32 + a[1] + .55 * a[0], G + 2.95), .2, .42, 1.6, 2.2, 1, 1], [.137, -.375, -.99, 1.5, .55, .15, .11, 2, 0]])); }
       if (j.spots.length) w.group.add(lights(j.spots.map(([u, v, r, a, b, c]) => [...way(u, v, r * .985), a / 255 * 1.1, b / 255 * 1.1, c / 255 * 1.1, .045, 0, rnd()])));
       w.ready = true; if (still) { w.fade = 1; draw(); }
     }).catch(e => { console.warn('A world could not load', name, e); w.failed = true; });
     return w;
   }
+  const ahead = new Set();
   let asked = []; renderer.domElement.addEventListener('webglcontextrestored', () => { for (const n in made) drop(made[n]); asked.forEach(build); });
-  function drop(w) { w.gone = true; scene.remove(w.group); w.group.traverse(o => { if (o.material) o.material.dispose(); if (o.geometry && o.geometry !== quad) o.geometry.dispose(); }); w.map?.dispose(); delete made[w.name]; }
+  function drop(w) { w.gone = true; scene.remove(w.group); w.group.traverse(o => { if (o.material) o.material.dispose(); if (o.geometry && o.geometry !== quad) o.geometry.dispose(); }); w.map?.dispose(); w.near?.dispose(); delete made[w.name]; }
 
   // ---------- which one shows, and from where ----------
   const inv = new T.Matrix4(), P = new T.Vector3(), C = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
@@ -138,21 +144,23 @@ export function createWorlds(renderer, { small, still, puffs, draw }) {
     camera, scene, places: PLACE,
     want(names) { asked = names; for (const n of names) { if (made[n]) made[n].used = ++order; else build(n); } const all = Object.values(made).sort((a, b) => b.used - a.used); for (const w of all.slice(Math.max(most, names.length))) if (!w.group.visible) drop(w); },
     has: n => !!made[n]?.ready,
+    // fetch the pictures of a page before you get there, one after the other, so that a world is ready when you fly in
+    async soon(names) { for (const n of names) { if (made[n] || ahead.has(n)) continue; ahead.add(n); const f = PLACE[n].file || n; for (const q of [`${f}.json`, `${f}.webp`, ...(f === n ? [] : [`${f}-near${small ? '-phone' : ''}.webp`])]) await fetch(`worlds/${q}`, { priority: 'low' }).then(r => r.blob()).catch(() => {}); } },
     call(i) { shared.pick.value = i; shared.sent.value = still ? 2 : shared.time.value; draw(); },      // light one line from the phone, or none with -1
     // main: the outside camera. ship: the rocket's place. inside: 0 outside the glass, 1 inside. eye: where to stand and look.
     // Answers how much of the screen the world covers: 0 nothing, 1 a part, 2 all of it.
     aim({ name, x, main, ship, inside, W, H, w, h, time, dt, yaw, pitch, lean, cx, cy, floor, tall }) {
       for (const n in made) made[n].group.visible = false;
       const it = made[name]; if (!it?.ready || inside < .01) { if (it) it.fade = still ? 1 : 0; return 0; }
-      it.fade = Math.min(1, it.fade + (still ? 1 : dt * 2.4)); it.group.visible = true;
+      it.fade = Math.min(1, it.fade + (still ? 1 : dt * 2.4)); it.group.visible = true; const crisp = it.uniforms.sharp; if (crisp.value > 0 && crisp.value < 1) crisp.value = Math.min(1, crisp.value + dt * 1.5);
       shared.time.value = still ? 4 : time; shared.view.value.set(w, h); shared.bay.value = x; shared.show.value = ease(.02, .42, inside) * it.fade;
       inv.copy(ship).invert(); shared.toShip.value.copy(inv).multiply(main.matrixWorld).multiply(main.projectionMatrixInverse); shared.eyeAt.value.copy(main.position).applyMatrix4(inv);
       // the world's own wide camera: seen from outside, the view is squeezed into the window; inside, it opens up
       P.set(x, 0, 1).applyMatrix4(ship); const away = P.distanceTo(main.position); P.project(main);
-      const k = ease(.25, 1, inside), full = Math.tan(rad(tall ? 39 : 31)), seen = 1.5 / (.49866 * away), goal = 1.5 / (tall ? 1.2 : 1.2 * H / W), spread = Math.min(3.2, full * Math.max(1, (goal / seen) ** .62));
+      const k = ease(.25, 1, inside), full = Math.tan(rad(tall ? 39 : 31)), seen = 1.5 / (.49866 * away), goal = 1.5 / (tall ? 1.2 : 1.2 * H / W), spread = Math.min(3.2, full * Math.max(1, (goal / seen) ** .62)) * mix(1, (tall && PLACE[name].tallZoom) || PLACE[name].zoom || 1, k);
       const ox = mix(P.x * .5 + .5, cx, k), oy = mix(.5 - P.y * .5, cy, k); camera.fov = Math.atan(spread) * 2 * 180 / Math.PI; camera.aspect = W / H; camera.setViewOffset(W, H, -(ox - .5) * W, -(oy - .5) * H, W, H);
       const s = PLACE[name].step, deg = 180 / Math.PI, side = 118 - Math.atan(2 * spread * W / H * Math.max(ox, 1 - ox)) * deg;      // never look past the edge of the picture
-      yaw = Math.max(-side, Math.min(side, yaw)); pitch = Math.max(Math.atan(2 * spread * Math.max(0, floor - oy)) * deg - 59, Math.min(59 - Math.atan(2 * spread * oy) * deg, pitch + PLACE[name].tip)); camera.rotation.set(rad(pitch), rad(-yaw), 0, 'YXZ'); camera.position.set(lean[0] * s + Math.sin(rad(yaw)) * s * .35, lean[1] * s * .5, -lean[2] * s); camera.updateMatrixWorld(); shared.size.value = h / (2 * spread);
+      yaw = Math.max(-side, Math.min(side, yaw)); pitch = Math.max(Math.atan(2 * spread * Math.max(0, floor - oy)) * deg - 59, Math.min(59 - Math.atan(2 * spread * oy) * deg, pitch + ((tall && PLACE[name].tallTip) || PLACE[name].tip))); camera.rotation.set(rad(pitch), rad(-yaw), 0, 'YXZ'); camera.position.set(lean[0] * s + Math.sin(rad(yaw)) * s * .35, lean[1] * s * .5, -lean[2] * s); camera.updateMatrixWorld(); shared.size.value = h / (2 * spread);
       if (shared.show.value < .999) return 1;
       const e = shared.eyeAt.value; for (const [a, b] of C) { P.set(a, b, 1).applyMatrix4(shared.toShip.value).sub(e); const A = P.y * P.y + P.z * P.z, B = e.y * P.y + e.z * P.z, D = B * B - A * (e.y * e.y + e.z * e.z - 1); if (D < 0) return 1; const t = (-B - Math.sqrt(D)) / A, X = Math.abs(e.x + P.x * t - x), Y = Math.abs(e.y + P.y * t); if (Math.max(X, Y) > .73 || (X > .55 && Y > .55 && Math.hypot(X - .55, Y - .55) > .18)) return 1; }
       return 2;

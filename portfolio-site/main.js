@@ -32,7 +32,7 @@ function show(hash, first) {
   }
   measure();
   const at = spot !== page && stops.includes(spot) ? landing(spot) : 0;
-  scrollTo({ top: at, behavior: changed || still ? 'instant' : 'smooth' }); update(changed && !first ? 2.3 : 3.2);
+  scrollTo({ top: at, behavior: changed || still ? 'instant' : 'smooth' }); update(changed && !first ? 2.3 : 3.2);  if (changed && !first) setTimeout(ahead, 1200);
 }
 
 // ---------- scroll position to camera shot ----------
@@ -44,13 +44,15 @@ function update(k) {
   let t = y <= from || to <= from ? 0 : Math.min(1, (y - from) / (to - from)); t = Math.min(1, Math.max(0, (t - .12) / .76)); t = t * t * (3 - 2 * t);
   for (const q of stops) q.style.opacity = q === a && a !== b && t > 0 && q.id !== 'certificates' ? Math.max(0, 1 - t * 3.2).toFixed(3) : '';   // the words clear the view during a flight
   for (const q of [a, b]) {                        // words fade out before they slide under the menu
-    const w = q.querySelector('.text'), cut = 74 - w.getBoundingClientRect().top; w.style.maskImage = w.style.webkitMaskImage = cut > 0 ? `linear-gradient(transparent ${cut}px, #000 ${cut + 46}px)` : '';
+    const w = q.querySelector('.text'), shaded = q.matches('.world, .bare') && w.id !== 'game';                  // where the picture is only shaded, each piece fades by itself, so the shade stays whole
+    for (const c of shaded ? w.children : [w]) { const cut = 74 - c.getBoundingClientRect().top; c.style.maskImage = c.style.webkitMaskImage = cut > 0 ? `linear-gradient(transparent ${cut}px, #000 ${cut + 46}px)` : ''; }
   }
   const go = spans[i][1] > spans[i][0] ? Math.min(1, Math.max(0, (y - spans[i][0]) / (spans[i][1] - spans[i][0]))) : 0;   // how far along a tall stop
   const card = (t < .5 ? a : b).querySelector('.text').getBoundingClientRect().top; hint.style.bottom = upright.matches && card < innerHeight * .84 ? innerHeight - card + 16 + 'px' : '';   // the hint rides on top of the words
   view?.fly(a.dataset.shot, b.dataset.shot, t, speed, go, t > .3 && t < .5 ? 1 : Math.min(1, card / innerHeight));
   if (!sky) setTone((t < .5 ? a : b).dataset.tone);
 }
+function ahead() { if (view && !navigator.connection?.saveData) view.soon(stops.map(q => q.dataset.shot)); }                   // the rooms of this page, before you reach them
 function setTone(tone) { if (!document.body.classList.contains(tone)) { document.body.classList.remove('day', 'night'); document.body.classList.add(tone); } }
 // once the 3D runs, the menu and the words follow the real color of the sky (0 is day, 1 is space)
 let sky = false, dusk = -1;
@@ -133,7 +135,7 @@ document.fonts?.ready.then(() => { measure(); update(); });
 try {
   view = createScene($('#sky'), { still, onSky, pin: $('#pin'), hint, flash: $('#flash'), tags: Object.fromEntries($$('#tags a').map(a => [a.dataset.bay, a])), onProgress: p => $('#load').style.setProperty('--done', p) });
   update(); await view.load();
-  document.documentElement.classList.add('ready'); update(); view.start({ intro: page.id === 'home' && scrollY < 40, full: first() });
+  document.documentElement.classList.add('ready'); update(); ahead(); view.start({ intro: page.id === 'home' && scrollY < 40, full: first() });
   const SPOT = { pho: '#pho-saigon', wok: '#golden-wok', mars: '#wall-life', gpu: '#gpu-cloud', google: '#google-developer-groups', phone: '#experience' };
   const free = e => !e.target.closest('a, button, .text, header, dialog');
   const over = e => { if (!free(e)) return {}; const cert = view.certAt(e.clientX, e.clientY); return cert >= 0 ? { cert } : { bay: view.bayAt(e.clientX, e.clientY) }; };
