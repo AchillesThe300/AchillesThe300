@@ -29,3 +29,6 @@ It needs no build step. Put the folder on any web host.
 - `visor.js`: Experience, the photos and videos in the space suit's visor (`blender/world_suit.py`). `SEEN` lists what plays; `part` is the piece of a photo the visor shows. Other people's name badges are blurred in the pictures.
 - `pulse.js` and `cpr.js`: Basic Life Support, the heart of blood cells and the pace (100 to 120 pushes a minute, 30 in a round).
 - `extras.js`, `createCrew`: the four formations of the fifteen small rockets.
+- `shift.js`: "What I do on every shift" (`#shift` rows): calls, alarms, code team in the hospital world.
+- `city.js`: GPU Cloud (`#chip` rows): containers, fan and power, shield with agents.
+- `launch.js`: Google Program: the "Launch an App" button.

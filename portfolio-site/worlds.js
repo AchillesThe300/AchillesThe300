@@ -3,6 +3,9 @@
 import * as T from './vendor/three/three.module.min.js';
 import { createParade } from './parade.js';
 import { createBooks } from './books.js';
+import { createCity } from './city.js';
+import { createShift } from './shift.js';
+import { createLaunch } from './launch.js';
 import { createVisor } from './visor.js';
 
 const rad = d => d * Math.PI / 180, mix = (a, b, t) => a + (b - a) * t;
@@ -152,15 +155,17 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
       drift(Array.from({ length: small ? 16 : 26 }, (_, i) => { const x = span(-5.5, 5.5), z = -span(7, 14); return [[x, -1.4, z], [x * 1.25 + span(-1, 1), span(4.5, 7.5), z - 2], [[1.7, .72, .22], [1.7, .42, .16], [1.5, .95, .45]][i % 3], span(.30, .52), span(.018, .034), rnd(), .22]; }))],
     // sparks fly up around the dragon
     wok: () => [drift(Array.from({ length: small ? 60 : 120 }, () => { const a = rnd() * 6.283, d = span(.4, 2.1), x = d * Math.sin(a), z = -8.2 + d * Math.cos(a), k = span(1.2, 2.2); return [[x, -.7, z], [x * k, span(3.5, 7.5), -8.2 + (z + 8.2) * k], [2.2, span(.55, 1.05), .16], span(.05, .12), span(.09, .22), rnd(), span(.10, .30)]; }))],
+    // my three jobs in the hospital
+    phone: w => { w.play = createShift({ live, mesh, copies, quad, small, still, shared, rnd }); w.play.strike(kept.phone ?? -1); return w.play.parts; },
     // data runs along the wires into the chip, and out again
-    gpu: () => { const out = [], y = -8.52, C = [[.45, 1.5, .55], [.25, 1.4, .9], [.9, 1.6, .5]]; for (let q = -14; q <= 14; q++) { const a = q * .62, b = q * 1.18, z = 9.5 + Math.abs(q) * .72, p = [[a, y, -3], [a, y, -z], [b, y, -(z + Math.abs(b - a))], [b, y, -24.5]]; out.push([q % 2 ? p : p.reverse(), C[(q + 14) % 3], q % 3 ? .12 : .2, span(7, 15), rnd()]); } return [roads(out)]; },
+    gpu: w => { const out = [], y = -8.52, C = [[.45, 1.5, .55], [.25, 1.4, .9], [.9, 1.6, .5]]; for (let q = -14; q <= 14; q++) { const a = q * .62, b = q * 1.18, z = 9.5 + Math.abs(q) * .72, p = [[a, y, -3], [a, y, -z], [b, y, -(z + Math.abs(b - a))], [b, y, -24.5]]; out.push([q % 2 ? p : p.reverse(), C[(q + 14) % 3], q % 3 ? .12 : .2, span(7, 15), rnd()]); } w.play = createCity({ live, mesh, copies, quad, small, still, shared, rnd }); w.play.calm(kept.gpu ?? 0); return [roads(out), ...w.play.parts]; },
     // confetti, fireworks, and a band that plays when you click it
     parade: w => (w.play = createParade({ live, mesh, copies, quad, lights, small, still, shared, rnd })).parts,
     // a flock of books, and the light on the school you picked
     orion: w => { w.play = createVisor({ live, mesh, lights, small, still, shared, rnd, draw }); w.play.calm(kept.orion ?? 0); return w.play.parts; },
     river: w => { w.play = createBooks({ live, mesh, copies, lights, small, still, shared, rnd }); if (kept.river >= 0) w.play.calm(kept.river); return w.play.parts; },
     // every app climbs into the night on its own trail, and drops sparks
-    google: () => [launches(TRAILS), drift(TRAILS.flatMap(p => Array.from({ length: small ? 3 : 6 }, () => { const [x, y, z] = p[3]; return [[x, y, z], [x + span(-.5, .5), y - span(1.4, 3.2), z + span(-.4, .4)], [2., span(.6, 1.1), .25], span(.05, .11), span(.35, .7), rnd(), .05]; })))],
+    google: w => [...(w.play = createLaunch({ live, mesh, copies, quad, small, still, shared, rnd })).parts, launches(TRAILS), drift(TRAILS.flatMap(p => Array.from({ length: small ? 3 : 6 }, () => { const [x, y, z] = p[3]; return [[x, y, z], [x + span(-.5, .5), y - span(1.4, 3.2), z + span(-.4, .4)], [2., span(.6, 1.1), .25], span(.05, .11), span(.35, .7), rnd(), .05]; })))],
   };
 
   // ---------- one world ----------

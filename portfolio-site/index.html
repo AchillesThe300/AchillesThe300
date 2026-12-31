@@ -107,10 +107,10 @@
     <div class="text">
       <h2>What I do on every shift</h2>
       <p class="when">Communication Operator<br>CommonSpirit Health, Lexington</p>
-      <ul class="facts">
-        <li>I route 50+ calls a day through the hospital switchboard, fast and to the right person.</li>
-        <li>I watch the security and medical alarms and start the emergency protocols quickly.</li>
-        <li>I alert the correct code team when there is an emergency.</li>
+      <ul class="rows" id="shift">
+        <li class="on"><button type="button" aria-expanded="true">50+ Calls a Day</button><div><p>I route them through the hospital switchboard, fast and to the right person.</p></div></li>
+        <li><button type="button" aria-expanded="false">Alarms</button><div><p>I watch the security and medical alarms and start the emergency protocols quickly.</p></div></li>
+        <li><button type="button" aria-expanded="false">Code Team</button><div><p>When there is an emergency, I alert the correct code team.</p></div></li>
       </ul>
     </div>
   </section>
@@ -259,8 +259,13 @@
     <div class="text">
       <h2>GPU Cloud and AI agents</h2>
       <p class="when">NVIDIA 6G Developer Program, July 2026 to present</p>
-      <p>I put AI to work on NVIDIA hardware. My GPU workloads run from NVIDIA NGC containers on cloud machines with L4 GPUs, and I work with NemoClaw, an <span class="nb">open-source</span> stack that adds privacy and security controls to AI agents.</p>
-      <p class="acts"><a class="plain" href="#contact">Contact me</a></p>
+      <p>I put AI to work on NVIDIA hardware. Pick a part and see what it does for the city.</p>
+      <ul class="rows" id="chip">
+        <li class="on"><button type="button" aria-expanded="true">NGC Containers</button><div><p>My GPU workloads run from NVIDIA NGC containers.</p></div></li>
+        <li><button type="button" aria-expanded="false">L4 GPUs</button><div><p>The work runs on cloud machines with NVIDIA L4 GPUs.</p></div></li>
+        <li><button type="button" aria-expanded="false">NemoClaw</button><div><p>I work with this <span class="nb">open-source</span> stack, which adds privacy and security controls to AI agents.</p></div></li>
+      </ul>
+      <p class="acts"><a class="plain" href="resumes/David-Juni-NVIDIA-Resume.pdf" download>NVIDIA resume</a></p>
     </div>
   </section>
   <section class="stop world" id="google-developer-groups" data-shot="google" data-tone="night">
@@ -268,8 +273,8 @@
       <h2>Google Developer Groups on Campus</h2>
       <p class="when">Founder, Harvard University, August 2026 to May 2027</p>
       <p>I founded this community so students can learn by building with real tools. My 90-minute workshops have introduced 15+ students to Flutter, Firebase and Google Cloud, and 90% of the apps built in them are live online.</p>
-      <p>Here it is launch night. Students press launch, and their apps take off over campus.</p>
-      <p class="acts"><a class="plain" href="#developer-groups">See my role</a></p>
+      <p id="sky-count" aria-live="polite">Here it is launch night on campus. Send one more app into the sky.</p>
+      <p class="acts"><button type="button" class="plain" id="launch">Launch an App</button><a class="link" href="#developer-groups">See my role</a></p>
     </div>
   </section>
 </article>

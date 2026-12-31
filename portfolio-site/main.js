@@ -121,6 +121,15 @@ const pickSchool = rows($('#schools'), li => { const i = +li.dataset.book; view?
 
 // Founder: every row makes the fifteen small rockets fly another way
 rows($('#crew'), (li, i) => view?.crew(i), 6000);
+// My shift: the open row is what the hospital does. Calls go to one room after another, the alarms turn red, or the code team runs.
+const shift = $('#shift'), LOOK = [10, 47, 6], TALL = [2, 53, -9]; let duty = 0, onShift = false, room = 0;
+const work = () => { if (!onShift || !view) return; view.strike('phone', duty); if (duty === 0) { view.call(room); room = (room + 3) % 10; } else if (duty === 1) view.call(6); else view.call(2); };
+const pickShift = rows(shift, (li, i, mine) => { duty = i; work(); view?.face((upright.matches ? TALL : LOOK)[i]); }, 6500);
+new IntersectionObserver(([e]) => { if (e.isIntersecting === onShift) return; onShift = e.isIntersecting; if (onShift) { work(); if (duty) view?.face((upright.matches ? TALL : LOOK)[duty]); } else { view?.strike('phone', -1); view?.call(-1); } }, { threshold: .5 }).observe(shift);
+if (!still) setInterval(() => { if (onShift && duty === 0 && !document.hidden) work(); }, 1700);
+// GPU Cloud: the open row is what the chip city does. Google Program: one more app takes off.
+rows($('#chip'), (li, i) => view?.strike('gpu', i), 7500);
+let flown = 0; $('#launch').addEventListener('click', () => { flown++; view?.strike('google', 0); sound.play('yes'); $('#sky-count').textContent = flown === 1 ? 'Your app is in the sky. Launch another one.' : `You launched ${flown} apps.`; });
 // Hands-on: the open row plays in the visor. A click on the visor, or the button, opens the photos and videos big.
 const pickSeen = rows($('#seen'), (li, i) => view?.strike('orion', i), 9500), seen = pickSeen.all, album = $('#album'); let leaf = 0;
 function showLeaf(i) {
