@@ -99,6 +99,15 @@ h3 + .when + p { margin-top: 10px !important; }
 .facts { margin-top: 24px; }
 .facts li { padding: 14px 0; border-top: 1px solid var(--line); }
 .text .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 32px; max-width: none; }
+/* the call game */
+.js:not(.flat) #game { background: rgb(9 17 31 / .96); }
+#game .say { font-size: clamp(20px, 1.7vw, 25px); line-height: 1.35; font-weight: 600; } #game.busy .say { min-height: 4.05em; } #game .note { margin-top: 10px; color: var(--soft); min-height: 1.4em; } #game .note:empty { display: none; }
+#game .board { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; } #game .board[hidden], #game .acts[hidden] { display: none; }
+#game .board button { justify-content: center; text-align: center; padding: 8px 10px; min-height: 56px; line-height: 1.2; background: rgb(255 255 255 / .07); border-color: rgb(255 255 255 / .45); }
+#game .board button:hover { background: #fff; color: #0b1626; } #game .board .no { opacity: .4; text-decoration: line-through; pointer-events: none; animation: shake .35s; } #game .board .yes, #game .board .yes:hover { background: #35d48a; border-color: #35d48a; color: #04180d; }
+#game.urgent .say { color: #ffb199; }
+@keyframes shake { 25% { transform: translateX(-7px); } 60% { transform: translateX(6px); } 85% { transform: translateX(-3px); } }
+
 .go, .plain, button { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 12px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s; }
 .go { background: var(--signal); color: #fff; }
 .go:hover { background: #b22f00; }

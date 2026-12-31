@@ -9,6 +9,7 @@ Four pages in one site: Home, Experience, Projects and Contact. A 3D rocket flie
 - `scene.js` is the 3D view. `SHOTS` at the top lists every camera stop.
 - `worlds.js` and `worlds/` are the places behind the windows: the hospital call room, Mars, the Saigon street, the wok kitchen and the GPU data center. Each is a picture drawn all around one point (`.webp`) plus how far away everything in it is (`.json`). Rain, steam, fire and lights are live. `INSIDE` in `scene.js` says which stop goes into which world.
 - `sound.js` makes the quiet sound. It is off until the visitor turns it on. No files, no music.
+- `game.js` is "Try my job" on the Experience page: five made-up calls, six departments. The calls are listed at the top.
 - `extras.js` has the smoke, call lines, certificates, small rockets, graduation cap and the moving things in the windows. `glow.js` has the glow.
 - `rocket.json` is the 3D rocket.
 

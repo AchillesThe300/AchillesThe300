@@ -34,6 +34,7 @@ export const SHOTS = {
   arrive:   { at: [-14, -11, 0], az: -8, el: 10, w: 40, h: 40, roll: 32, night: 1, alt: 90, earth: NEAR, face: [35, -75] },
 
   board:    { at: bay('phone', 84), az: -15, el: 8, w: 2.6, h: 2.6, roll: 84, alt: 12, flame: .7, calls: 1 },
+  switch:   { at: bay('phone', 84), az: -15, el: 8, w: 2.6, h: 2.6, roll: 84, alt: 12, flame: .7, calls: 1 },
   phone:    { at: bay('phone', 84), az: -15, el: 8, w: 2.6, h: 2.6, roll: 84, alt: 12, flame: .7, calls: 1 },
   life:     { at: HEART, az: 8, el: 3, w: 3.9, h: 3.7, roll: 60, alt: 14, heart: 1 },
   nose:     { at: [-.1, .35, 0], az: 24, el: -5, w: 11.8, h: 14, roll: 60, alt: 15, crew: 1 },
@@ -61,7 +62,7 @@ for (const k in SHOTS) { const q = SHOTS[k] = { ...base, ...SHOTS[k] }; if (q.ai
 
 // Stops that go through the glass: which world, and the way you look at the start and the end of the stop (degrees to the right).
 export const INSIDE = {
-  desk: ['phone', -5, 5], hackathon: ['mars', -7, 5], phone: ['phone', 2, -4], board: ['phone', -30, -36],
+  desk: ['phone', -5, 5], hackathon: ['mars', -7, 5], phone: ['phone', 2, -4], board: ['phone', -30, -36], switch: ['phone', 1, -2],
   mars: ['mars', 7, -6], pho: ['pho', -8, 8], wok: ['wok', -12, 11], gpu: ['gpu', 8, -10],
 };
 const NAMES = ['gpu', 'wok', 'pho', 'mars', 'phone'];
@@ -403,7 +404,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
       const near = goal[IN] > .001 ? (B && B[IN] > A[IN] ? b : a) : null, at = t >= 1 ? b : near; goalWorld = at && INSIDE[at] ? INSIDE[at][0] : null; goalShot = goalWorld ? at : null; worlds.want([...new Set([wa, wb].filter(Boolean))]);
       pull = speed; if (!now || still) now = goal.slice(); if (still) draw();
     },
-    get inside() { return v.in || 0; }, get world() { return world; }, get height() { return v.night || 0; }, get power() { return v.flame || 0; },
+    call: i => worlds.call(i), get inside() { return v.in || 0; }, get world() { return world; }, get height() { return v.night || 0; }, get power() { return v.flame || 0; },
     start({ intro = false } = {}) { if (still) { draw(); return; } if (intro) launch = 0; last = performance.now(); requestAnimationFrame(frame); },
     get dragged() { return moved > 6; }, get dragging() { return held && moved > 6; },
     hover(n) { hot = n; }, focus(i) { certs.focus(i); if (still) draw(); },

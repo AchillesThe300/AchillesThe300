@@ -1,6 +1,7 @@
 // Pages, scrolling and small helpers. The 3D view is in scene.js.
 import { createScene } from './scene.js';
 import { createSound } from './sound.js';
+import { createGame } from './game.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -120,6 +121,7 @@ $$('[data-cert]').forEach(a => { const i = papers.findIndex(q => q.href === a.hr
 // ---------- sound: off until asked for ----------
 const sound = createSound(), speaker = $('#sound');
 speaker.addEventListener('click', () => { const on = sound.toggle(); speaker.setAttribute('aria-pressed', on); speaker.title = on ? 'Turn sound off' : 'Turn sound on'; });
+createGame($('#game'), { settle: () => { measure(); const at = landing($('#try-my-job')); if (Math.abs(at - scrollY) > 8) scrollTo({ top: at, behavior: still ? 'instant' : 'smooth' }); update(); }, call: i => view?.call(i), play: name => sound.play(name), resume: $('.hero .resumes .go') });
 setInterval(() => { if (sound.on && view) sound.set({ inside: view.inside, world: view.world, height: view.height, power: view.power }); }, 200);
 document.addEventListener('visibilitychange', () => sound.pause(document.hidden));
 

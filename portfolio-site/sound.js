@@ -29,6 +29,8 @@ export function createSound() {
   function ring() { const t = ctx.currentTime; for (const at of [0, .5]) for (const f of [660, 830]) { const o = ctx.createOscillator(), g = gain(0); o.frequency.value = f; g.gain.setValueAtTime(0, t + at); g.gain.linearRampToValueAtTime(.022, t + at + .02); g.gain.setValueAtTime(.022, t + at + .28); g.gain.exponentialRampToValueAtTime(.0004, t + at + .42); o.connect(g); g.connect(out); o.start(t + at); o.stop(t + at + .45); } }
   function crackle() { const t = ctx.currentTime; for (let i = 0; i < 4; i++) { const at = t + Math.random(), o = ctx.createOscillator(), g = gain(0); o.type = 'triangle'; o.frequency.value = 1500 + Math.random() * 2600; g.gain.setValueAtTime(.014 * Math.random(), at); g.gain.exponentialRampToValueAtTime(.0001, at + .03); o.connect(g); g.connect(out); o.start(at); o.stop(at + .05); } }
   function drop() { const t = ctx.currentTime + Math.random() * .6, o = ctx.createOscillator(), g = gain(0), f = 900 + Math.random() * 900; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.7, t + .06); g.gain.setValueAtTime(.012, t); g.gain.exponentialRampToValueAtTime(.0001, t + .11); o.connect(g); g.connect(out); o.start(t); o.stop(t + .13); }
+  // the call game: a call connects, or it was the wrong department
+  function blip(notes, v) { const t = ctx.currentTime; notes.forEach((f, i) => { const o = ctx.createOscillator(), g = gain(0), at = t + i * .11; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v, at + .015); g.gain.exponentialRampToValueAtTime(.0004, at + .32); o.connect(g); g.connect(out); o.start(at); o.stop(at + .36); }); }
   const to = (g, v) => g.gain.setTargetAtTime(v, ctx.currentTime, .45);
   function mix() {
     if (!ctx) return; const { inside, world, height, power } = now, away = 1 - Math.min(1, inside * 1.15);
@@ -38,6 +40,7 @@ export function createSound() {
   return {
     get on() { return on; },
     toggle() { on = !on; if (on && !ctx) make(); if (on) ctx.resume(); out.gain.cancelScheduledValues(0); out.gain.setTargetAtTime(on ? .8 : 0, ctx.currentTime, on ? .5 : .12); if (!on) setTimeout(() => { if (!on) ctx.suspend(); }, 700); mix(); return on; },
+    play(name) { if (!on || !ctx) return; if (name === 'ring') ring(); else blip(name === 'yes' ? [523, 784, 1047] : [220, 185], .05); },
     set(state) { now = state; if (on) mix(); },
     pause(hidden) { if (on) hidden ? ctx.suspend() : ctx.resume(); },
   };

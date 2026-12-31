@@ -27,7 +27,7 @@ const OPENING = `
 
 export function createWorlds(renderer, { small, still, puffs, draw }) {
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(70, 1, .05, 200);
-  const shared = { toShip: { value: new T.Matrix4() }, eyeAt: { value: new T.Vector3() }, bay: { value: 0 }, show: { value: 0 }, view: { value: new T.Vector2(1, 1) }, time: { value: 0 }, size: { value: 1 } };
+  const shared = { toShip: { value: new T.Matrix4() }, eyeAt: { value: new T.Vector3() }, bay: { value: 0 }, show: { value: 0 }, view: { value: new T.Vector2(1, 1) }, time: { value: 0 }, size: { value: 1 }, pick: { value: -1 }, sent: { value: 0 } };
   const made = {}, most = small ? 2 : 3; let order = 0;
   const live = (vertexShader, fragmentShader, uniforms = {}, more = {}) => new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, vertexShader, fragmentShader: OPENING + fragmentShader, uniforms: { ...shared, ...uniforms }, ...more });
   const quad = new T.PlaneGeometry(1, 1);
@@ -90,9 +90,11 @@ export function createWorlds(renderer, { small, still, puffs, draw }) {
     for (let i = 0; i <= steps; i++) { pos.push(i / steps, -1, 0, i / steps, 1, 0); if (i < steps) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); } const strip = new T.BufferGeometry(); strip.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); strip.setIndex(idx);
     to.forEach((p, i) => { f.push(...from); c.push(...p); s.push(i / to.length, .13 + rnd() * .07); });
     return mesh(copies(strip, to.length, { f: [f, 3], c: [c, 3], s: [s, 2] }), live(
-      `attribute vec3 f, c; attribute vec2 s; uniform vec2 view; varying float t, e; varying vec2 k; vec3 at(float t){ float q = 1. - t; vec3 b = vec3(f.x + c.x * .012, .10, -2.2), g = vec3(c.x * .45, max(1.8, c.y * .6), -22.); return f*q*q*q + b*3.*q*q*t + g*3.*q*t*t + c*t*t*t; }
-        void main(){ t = position.x * position.x * .4 + position.x * .6; e = position.y; k = s; vec4 p = projectionMatrix * viewMatrix * vec4(at(t), 1.), q = projectionMatrix * viewMatrix * vec4(at(t + .01), 1.); vec2 d = normalize((q.xy / q.w - p.xy / p.w) * view + 1e-5); p.xy += vec2(-d.y, d.x) * e * 2.6 / view * 2. * p.w; gl_Position = p; }`,
-      `varying float t, e; varying vec2 k; uniform float time; void main(){ float r, w = opening(r), head = fract(k.x + time * k.y) * 1.5, d = head - t, run = d > 0. ? exp(-d * 9.) : exp(d * 90.); gl_FragColor = vec4(vec3(1.5,.62,.20) * (1. - e * e) * (.07 + run) * smoothstep(0., .02, t) * (1. - smoothstep(.96, 1., t)) * w, 1.); }`), 5);
+      `attribute vec3 f, c; attribute vec2 s; uniform vec2 view; uniform float pick; varying float t, e; varying vec2 k; vec3 at(float t){ float q = 1. - t; vec3 b = vec3(f.x + c.x * .012, .10, -2.2), g = vec3(c.x * .45, max(1.8, c.y * .6), -22.); return f*q*q*q + b*3.*q*q*t + g*3.*q*t*t + c*t*t*t; }
+        void main(){ t = position.x * position.x * .4 + position.x * .6; e = position.y; k = s; vec4 p = projectionMatrix * viewMatrix * vec4(at(t), 1.), q = projectionMatrix * viewMatrix * vec4(at(t + .01), 1.); vec2 d = normalize((q.xy / q.w - p.xy / p.w) * view + 1e-5); p.xy += vec2(-d.y, d.x) * e * (2.6 + 4. * step(abs(s.x * 10. - pick), .5)) / view * 2. * p.w; gl_Position = p; }`,
+      `varying float t, e; varying vec2 k; uniform float time, pick, sent; void main(){ float r, w = opening(r), head = fract(k.x + time * k.y) * 1.5, d = head - t, run = d > 0. ? exp(-d * 9.) : exp(d * 90.);
+        float mine = step(abs(k.x * 10. - pick), .5), far = (time - sent) * 1.7 - t, lit = far > 0. ? .9 + 2.6 * exp(-far * 5.) : 0.; vec3 tint = mix(vec3(1.5,.62,.20), vec3(.45,1.7,.85), mine); run = mix(run * (pick < -.5 ? 1. : .12), lit, mine);
+        gl_FragColor = vec4(tint * (1. - e * e) * (.07 + run) * smoothstep(0., .02, t) * (1. - smoothstep(.96, 1., t)) * w, 1.); }`), 5);
   }
   // the heartbeat line on the alarm screen: a = where the screen stands around you, r = how far away
   function heartbeat() {
@@ -135,6 +137,7 @@ export function createWorlds(renderer, { small, still, puffs, draw }) {
     camera, scene, places: PLACE,
     want(names) { asked = names; for (const n of names) { if (made[n]) made[n].used = ++order; else build(n); } const all = Object.values(made).sort((a, b) => b.used - a.used); for (const w of all.slice(Math.max(most, names.length))) if (!w.group.visible) drop(w); },
     has: n => !!made[n]?.ready,
+    call(i) { shared.pick.value = i; shared.sent.value = still ? 2 : shared.time.value; draw(); },      // light one line from the phone, or none with -1
     // main: the outside camera. ship: the rocket's place. inside: 0 outside the glass, 1 inside. eye: where to stand and look.
     // Answers how much of the screen the world covers: 0 nothing, 1 a part, 2 all of it.
     aim({ name, x, main, ship, inside, W, H, w, h, time, dt, yaw, pitch, lean, cx, cy, floor, tall }) {
