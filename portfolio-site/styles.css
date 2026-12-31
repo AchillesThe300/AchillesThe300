@@ -441,3 +441,38 @@ body:has(#wow.on) #hint { bottom: 100px; }
 
 /* Home, the hospital across the street: the city stays sharp behind the words */
 @media (min-width: 820px) and (min-aspect-ratio: 19/20) { .stop.world[data-shot=desk] .text::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(90deg, rgb(3 6 16 / .80), rgb(3 6 16 / .70) 58%, rgb(3 6 16 / .30) 80%, transparent 96%); } }
+
+/* One set of buttons on every page, the same as on GPU Cloud: orange keys for the main thing to do, white plates with an orange edge for the next one, glass keys for links */
+:root { --edge: 1px 1px 0 #e8541a, 2px 2px 0 #d2470f, 3px 3px 0 #b83a0b, 4px 4px 0 #9c2f07; --side: inset 0 1px 0 rgb(255 255 255 / .38), 0 5px 0 #8f2a05, 0 16px 26px -10px rgb(0 0 0 / .55); }
+:root:not(#k) :is(.go, .play, .acts > .plain:first-child, #wow, #watch, .sign button) { border: 0; border-radius: 12px; background: var(--signal); color: #fff; text-shadow: none; box-shadow: var(--side); -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root:not(#k) :is(.acts > .plain:not(:first-child), .stop .round) { border: 0; border-radius: 12px; background: #fffdfb; color: #0b1626; text-shadow: none; box-shadow: var(--edge), 10px 18px 26px -12px rgb(0 0 0 / .55); }
+:root:not(#k) main .acts > .link { display: inline-flex; align-items: center; min-height: 48px; margin: 0; padding: 2px 17px 4px; border-radius: 12px; color: inherit; text-decoration: none; background: rgb(11 22 38 / .08); box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), 0 4px 0 rgb(11 22 38 / .22); }
+:root:not(#k) main .stop:is([data-tone=night], .world) .acts > .link { color: #fff; background: rgb(255 255 255 / .16); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 4px 0 rgb(4 6 22 / .75); }
+:root:not(#k) :is(.go, .play, .plain, .link, #wow, #watch, .sign button, .round) { transition: background-color .2s, transform .15s, box-shadow .15s, opacity .4s, visibility .4s; }
+@media (hover: hover) { :root:not(#k) :is(.go, .play, .acts > .plain:first-child, #wow, #watch, .sign button):hover { background: #f04a08; color: #fff; } :root:not(#k) :is(.acts > .plain:not(:first-child), .stop .round):hover { background: #ffe9dc; color: #0b1626; } :root:not(#k) main .stop .acts > .link:hover { background: var(--signal); color: #fff; } :root:not(#k) :is(.play, #watch):hover { transform: none; } }
+:root:not(#k) .sign button { box-shadow: inset 0 1px 0 rgb(255 255 255 / .38), 0 3px 0 #8f2a05; } .text .acts { gap: 14px 14px; }
+:root:not(#k) .stop .peek { overflow: visible; box-shadow: var(--edge), 5px 5px 0 #862704, 14px 24px 40px -10px rgb(0 0 0 / .65); } .peek video { border-radius: 12px; } .peek:hover video { transform: none; }
+/* the same orange on tickets, ratings, choices, the call card, the resumes and the menu */
+:root:not(#k) nav a::after { height: 3px; border-radius: 2px; background: #ff6a2b; }
+:root:not(#k) .tickets i { background: var(--signal); } .tickets li { filter: drop-shadow(1px 1px 0 #e8541a) drop-shadow(1px 1px 0 #cb430f) drop-shadow(2px 2px 0 #9c2f07); }
+:root:not(#k) .judges button { background: #fffdfb; box-shadow: var(--edge); } :root:not(#k) .judges button.on { background: var(--signal); color: #fff; box-shadow: var(--side); } .judges button.on b { color: #fff; }
+:root:not(#k) .picks span, :root:not(#k) #keys button { background: rgb(255 255 255 / .15); box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 4px 0 rgb(4 6 22 / .75); } :root:not(#k) .picks input:checked + span, :root:not(#k) #keys [aria-pressed=true] { background: var(--signal); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / .38), 0 4px 0 #8f2a05; } #keys { row-gap: 11px; }
+:root:not(#k) #desk { background: #fffdfb; color: #0b1626; text-shadow: none; box-shadow: var(--edge), 5px 5px 0 #862704, 14px 24px 36px -10px rgb(0 0 0 / .7); } :root:not(#k) #desk .sent { color: #c23300; } :root:not(#k) #desk.done .sent { color: #0d7a49; } #desk .sent::before { box-shadow: none; }
+:root:not(#k) #sheets img { box-shadow: var(--edge), 5px 5px 0 #862704, 14px 24px 36px -12px rgb(0 0 0 / .7); }
+:root:not(#k) #wall-life .acts { gap: 12px 10px; } :root:not(#k) #wall-life .acts .link { padding-inline: 13px; } #wall-life .play { padding-inline: 16px 20px; gap: 10px; }
+/* Everything you can click goes down like a real key and springs back (main.js adds .down and the spring). `translate` leaves each part's own `transform` alone. */
+:root:not(#k) :is(a, button, .picks label, .picks span, .tickets li) { -webkit-tap-highlight-color: transparent; }
+:root:not(#k) :is(a, button, .picks label):is(:active, .down) { translate: 0 2px; }
+:root:not(#k) :is(.go, .play, .acts > .plain:first-child, #wow, #watch):is(:active, .down) { translate: 0 4px; background: #b93000; color: #fff; box-shadow: inset 0 2px 5px rgb(60 10 0 / .55), 0 1px 0 #8f2a05; }
+:root:not(#k) .sign button:is(:active, .down) { translate: 0 3px; background: #b93000; box-shadow: inset 0 2px 5px rgb(60 10 0 / .55); }
+:root:not(#k) :is(main .stop .acts > .link, .js .text .rows button, #keys button):is(:active, .down) { translate: 0 3px; background: var(--signal); color: #fff; box-shadow: inset 0 2px 5px rgb(0 0 0 / .35), 0 1px 0 #8f2a05; }
+:root:not(#k) .picks label:is(:active, .down) { translate: 0 3px; } :root:not(#k) .picks label:is(:active, .down) span { background: var(--signal); color: #fff; box-shadow: inset 0 2px 5px rgb(0 0 0 / .35), 0 1px 0 #8f2a05; }
+:root:not(#k) :is(.acts > .plain:not(:first-child), .stop .round, .marks a, .judges button, .stop .peek):is(:active, .down) { translate: 3px 3px; box-shadow: 1px 1px 0 #9c2f07, 3px 5px 10px -4px rgb(0 0 0 / .6); }
+:root:not(#k) #sheets a:is(:active, .down) { translate: 4px 4px; } :root:not(#k) #sheets a:is(:active, .down) img { box-shadow: 1px 1px 0 #9c2f07; }
+.tickets li { transition: translate .15s, filter .15s; } .tickets li:has(a:active, .down) { translate: 3px 3px; filter: drop-shadow(1px 1px 0 #9c2f07); } :root:not(#k) .tickets a:is(:active, .down) { translate: none; }
+:root:not(#k) .tagband { box-shadow: var(--edge), 0 12px 20px -10px rgb(0 0 0 / .6); background: #fffdfb; border-radius: 9px; } :root:not(#k) .tagband:is(:active, .down) { translate: 3px 3px; box-shadow: 1px 1px 0 #9c2f07; }
+:root:not(#k) :is(.porthole, #tags a, #card):is(:active, .down) { translate: 0 4px; } #tags a.down b { color: #ff9a63; }
+:root:not(#k) .wall a { transition: translate .15s; } :root:not(#k) .wall img { box-shadow: 1px 1px 0 #e8541a, 2px 2px 0 #b83a0b; } :root:not(#k) .wall a:is(:active, .down) { translate: 2px 2px; } :root:not(#k) .wall a:is(:active, .down) img { box-shadow: none; }
+:root:not(#k) .years button { box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 5px 0 #7d5200; } :root:not(#k) .years button:is(:active, .down) { translate: 0 4px; box-shadow: 0 1px 0 #7d5200; }
+:root:not(#k) :is(#game .board, .turn, .proof, .keys) button:not(.inline) { border: 0; border-radius: 12px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 4px 0 rgb(4 6 22 / .75); } :root:not(#k) :is(#game .board, .turn, .keys) button:is(:active, .down) { translate: 0 3px; box-shadow: 0 1px 0 rgb(4 6 22 / .75); }
+:root:not(#k) header nav a { border-radius: 9px; transition: translate .15s, background-color .2s, color .2s; } :root:not(#k) header nav a:is(:active, .down) { color: #ff9a63; } :root:not(#k) header .name:is(:active, .down) { color: #ff9a63; }

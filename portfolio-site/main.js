@@ -228,6 +228,13 @@ $$('#judges button').forEach(b => { let n = 0; b.addEventListener('click', () =>
 
 // ---------- sound: off until asked for ----------
 const sound = createSound(), speaker = $('#sound');
+// The button effect: whatever you can click goes down under the finger, stays down long enough to be seen, and springs back
+{ const spring = b => { if (!still) b.animate([{ translate: '0 4px', filter: 'brightness(1.3)' }, { translate: '0 -4px', filter: 'brightness(1.14)', offset: .5 }, { translate: '0 0', filter: 'none' }], { duration: 300, easing: 'ease-out' }); };
+  addEventListener('pointerdown', e => { const b = e.button === 0 && e.target.closest?.('a, button, .picks label'); if (!b || b.disabled) return;
+    const from = performance.now(); b.classList.add('down'); sound.play('key');
+    const up = e => { removeEventListener('pointerup', up); removeEventListener('pointercancel', up); setTimeout(() => { b.classList.remove('down'); if (e.type === 'pointerup') spring(b); }, Math.max(0, 130 - performance.now() + from)); };
+    addEventListener('pointerup', up); addEventListener('pointercancel', up); }, { passive: true });
+  addEventListener('click', e => { if (!e.detail && e.isTrusted) { const b = e.target.closest?.('a, button'); if (b) spring(b); } }); }
 speaker.addEventListener('click', () => { const on = sound.toggle(); speaker.setAttribute('aria-pressed', on); speaker.title = on ? 'Turn sound off' : 'Turn sound on'; });
 createGame($('#game'), { settle: () => { measure(); const at = landing($('#try-my-job')); if (Math.abs(at - scrollY) > 8) scrollTo({ top: at, behavior: still ? 'instant' : 'smooth' }); update(); }, call: i => view?.call(i), play: name => sound.play(name), resume: $('.hero .resumes .go') });
 const cpr = createCpr($('#cpr'), { push: () => view?.push(), tone: k => view?.tone(k), play: name => sound.play(name || 'push') });
