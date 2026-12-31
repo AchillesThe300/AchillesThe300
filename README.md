@@ -2,6 +2,8 @@
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/banner-v2-phone.svg" /><img src="./assets/stage/banner-v2.svg" alt="David &quot;Toan&quot; Juni: Business Administration, Data and Cloud" width="100%" /></picture>
 
+<a href="https://davidjuni-portfolio.vercel.app"><img src="./assets/stage/btn-portfolio.svg" alt="View My Portfolio" height="56" /></a>
+
 <a href="./Juni%2C%20David%20%5BSpotify%5D.pdf"><img src="./assets/stage/btn-spotify.svg" alt="Spotify Resume" height="44" /></a>
 <a href="./Juni%2C%20David%20%5BGoogle%5D.pdf"><img src="./assets/stage/btn-google.svg" alt="Google Resume" height="44" /></a>
 <a href="./Juni%2C%20David%20%5BNVIDIA%5D.pdf"><img src="./assets/stage/btn-nvidia.svg" alt="NVIDIA Resume" height="44" /></a>
