@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A page for each employer | David Juni</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="links.css">
+<script type="module" src="links.js"></script>
+</head>
+<body class="maker">
+<main>
+  <h1>One link for each employer</h1>
+  <p class="intro">Type a hospital’s name. The website then greets them by name and puts their name in lights on the hospital’s roof.</p>
+  <form>
+    <label>Hospital or employer<input name="who" maxlength="40" autocomplete="off" placeholder="Mass General" required></label>
+    <label>Person you write to, if you know<input name="person" maxlength="40" autocomplete="off" placeholder="Ms. Rivera"></label>
+    <label>Job title<input name="job" maxlength="60" autocomplete="off" value="Communication Operator"></label>
+  </form>
+  <section id="out" hidden aria-live="polite">
+    <div class="row"><output id="link"></output><button type="button" class="go" data-copy="link">Copy link</button><a class="plain" id="open" target="_blank" rel="noopener">Open it</a></div>
+    <div class="cards">
+      <article><h2>Email</h2><p class="hint">Send it the same day you apply, with your resume attached.</p><pre id="email"></pre><div class="row"><button type="button" class="go" data-copy="email">Copy email</button><a class="plain" id="mail">Open in Mail</a></div></article>
+      <article><h2>LinkedIn note</h2><p class="hint">Send it to the recruiter or the hospital’s call center manager. It fits LinkedIn’s 200 characters.</p><pre id="note"></pre><div class="row"><button type="button" class="go" data-copy="note">Copy note</button></div></article>
+      <article><h2>Phone call</h2><p class="hint">Call three days later. You answer phones for a living, so let them hear it.</p><pre id="call"></pre><div class="row"><button type="button" class="go" data-copy="call">Copy words</button></div></article>
+    </div>
+  </section>
+</main>
+</body>
+</html>

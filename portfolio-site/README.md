@@ -3,15 +3,18 @@
 Four pages in one site: Home, Experience, Projects and Contact. A 3D rocket flies from the clouds to space as you scroll.
 
 - `index.html` has all the words and links.
+- Home's first screen: `SHOTS.hero` and `SHOTS.heroTall` in scene.js. `lean` tips the rocket's nose toward the viewer, `sunAz: 0` puts the sun behind it, and the 3D name keeps the width of the logo plates (`.marks` in styles.css).
 - `styles.css` has the look. `--signal` is the orange, saved for the resume button and the hospital window.
 - `main.js` switches pages, follows the scroll, opens the certificates and downloads the resumes.
+- `certificates/` has the 13 certificate PDFs the site opens.
 - `resumes/` has the four resumes the buttons download. When a resume changes, replace its PDF and keep the same file name.
 - `scene.js` is the 3D view. `SHOTS` at the top lists every camera stop.
-- `worlds.js` and `worlds/` are the places behind the windows: the hospital call room, Mars, the Saigon street, the wok kitchen and the GPU data center. Each is a picture drawn all around one point (`.webp`) plus how far away everything in it is (`.json`). Rain, steam, fire and lights are live. `INSIDE` in `scene.js` says which stop goes into which world.
+- `worlds.js` and `worlds/` are the places behind the windows: the hospital call room, Mars, the Saigon street, the wok kitchen, the GPU data center and the Google Developer Groups workshop. Each is a picture drawn all around one point (`.webp`) plus how far away everything in it is (`.json`). Rain, steam, fire and lights are live. `INSIDE` in `scene.js` says which stop goes into which world.
 - `sound.js` makes the quiet sound. It is off until the visitor turns it on. No files, no music.
 - `game.js` is "Try my job" on the Experience page: five made-up calls, six departments. The calls are listed at the top.
 - `extras.js` has the smoke, call lines, certificates, small rockets, graduation cap and the moving things in the windows. `glow.js` has the glow.
-- `rocket.json` is the 3D rocket.
+- `rocket.json` is the 3D rocket. `img/hull6.webp` and `img/bay6-*.webp` are its paint and light: they only fit this rocket, so give them new names when the rocket changes.
+- `clips/pane-*.mp4` are the moving windows on Home. `tools/pan.py` makes them from a world, `tools/record_site.js` from a website.
 
 It needs no build step. Put the folder on any web host.
 
@@ -21,4 +24,29 @@ It needs no build step. Put the folder on any web host.
 - The NASA, NVIDIA, Google and Harvard logos (`img/logo-*.svg`) belong to their owners. David confirmed permission for NASA, NVIDIA and Google, and asked for the Harvard one.
 - 3D in the browser: three.js (MIT, `vendor/three/LICENSE`).
 - Typeface: Host Grotesk (SIL Open Font License, `fonts/OFL.txt`).
-- Rocket, cargo, clouds, hull paint and the five worlds: made for this site.
+- Rocket, cargo, clouds, hull paint and the six worlds: made for this site.
+
+## Newer parts
+- `books.js`: Education, the flying books and the four schools you can pick (`blender/world_river.py`).
+- `street.js`: Home, the hospital across the wet street (`blender/world_front.py`, the same building as `world_hospital.py` without the desk). The power comes on room by room, the phone rings, the bubble says who is calling (`DESK` in `game.js`, made-up calls) and a light runs to the room. A click on a room calls it, and a new name on the roof switches the power on again.
+- `control.js`: Professional Skills, mission control (`blender/world_control.py`). Six small screens, one per group of skills; the picked one plays on the giant screen as a canvas scene. `GROUPS` holds the words and numbers and must match the list in index.html.
+- Every place also has a `-tiny.webp` (768 wide) that shows first while the full picture loads. Make a new one when a place is drawn again.
+- `visor.js`: Experience, the photos and videos in the space suit's visor (`blender/world_suit.py`). `SEEN` lists what plays; `part` is the piece of a photo the visor shows. Other people's name badges are blurred in the pictures.
+- `pulse.js` and `cpr.js`: Basic Life Support, the heart of blood cells and the pace (100 to 120 pushes a minute, 30 in a round).
+- `extras.js`, `createCrew`: the four formations of the fifteen small rockets.
+- `bands.js`: the hospital wristbands around the rocket (`#reasons`, "8 things hospitals ask for"). The words come from `.asks` in `index.html`. A `.tagband` link with `data-ask` in another section opens the matching one.
+- `#sign` on Home: a visitor types a hospital's name, it lights up on the 3D roof (`sign` in worlds.js) and the texts with `data-for` use it. Nothing is sent or stored.
+- `img/proof-*.webp`: the round window beside the wristbands, pictures of the site's own scenes.
+- `#grand-nationals`: Bands of America results from marching.musicforall.org (Clarksville 2017, Grand Nationals 2018) and okmarching.com (Grand Nationals 2017); Kentucky state finals 2015 to 2018 from kyband.com.
+- `balloon.js`: the number balloons over the Macy's parade, one for each stop of `#route`. Facts: Associated Press, May 8, 2014 (10 bands from more than 175 applicants, 3.5 million spectators, 50 million viewers) and WLKY (210 band members, $100,000 raised by the community). `#bands-of-america`: official results of the 2015 Dayton Regional on marching.musicforall.org (1st in Class AA, 3rd in finals, three class awards) and kyband.com (2nd, Class 5A state finals 2015).
+- Certificates: the order in `index.html` and `FILES` and `PAPER` in `extras.js` must match. `img/certs2.webp` is the 2048 x 2048 sheet.
+- `tour.js`: the 60-second tour (`#watch` on Home, `#tour` box). Its steps are listed in `main.js`.
+- `wow.js`: the big moment of a world, started by the `#wow` button. A section gets one with `data-wow="words on the button"` (meteors, lanterns, dragon fire, confetti, fireworks).
+- `shift.js`: "What I do on every shift" (`#shift` rows): calls, alarms, code team in the hospital world.
+- `city.js`: GPU Cloud (`#chip` rows): containers, fan and power, shield with agents.
+- `launch.js`: Google Program: the "Launch an App" button.
+
+## Contact
+- `phone.js` is the orange phone in real 3D (`phone.json`, soft shadows in `img/phone-shade.webp`), made by `blender/phone_live.py` and packed with gltfpack (`-cc -kn -km -kv -vp 14 -vtf`). It has its own light and is drawn over the scene.
+- `contact.js` holds the nine answers (texts are the `say-1` to `say-9` templates in `index.html`), calling, and the interview letter. The letter opens the visitor's own email app. The website itself sends and stores nothing.
+- `img/resume-*.webp` are the first pages of the four PDFs. Make them again when a resume changes.

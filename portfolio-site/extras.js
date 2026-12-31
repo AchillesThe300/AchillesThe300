@@ -11,7 +11,7 @@ function copies(shape, count, attrs) {
 // ---------- exhaust smoke: puffs leave the engine, grow and thin out. There is none in space. ----------
 export function createSmoke(cu, count, rnd) {
   const seed = []; for (let i = 0; i < count; i++) seed.push((i + rnd() * .6) / count, rnd() * 6.283, Math.floor(rnd() * 6), rnd());
-  const u = { map: cu.map, night: cu.night, dawn: cu.dawn, time: cu.time, engine: cu.engine, back: { value: new T.Vector3(0, -1, 0) }, power: { value: 1 } };
+  const u = { map: cu.map, night: cu.night, dawn: cu.dawn, dark: cu.dark, time: cu.time, engine: cu.engine, back: { value: new T.Vector3(0, -1, 0) }, power: { value: 1 } };
   const m = new T.Mesh(copies(plane, count, { seed: [seed, 4] }), new T.ShaderMaterial({
     transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, uniforms: u,
     vertexShader: `attribute vec4 seed; uniform vec3 engine, back; uniform float time, power; varying vec2 u; varying float a, hot;
@@ -21,9 +21,9 @@ export function createSmoke(cu, count, rnd) {
         u = vec2(uv.x * .5 + mod(seed.z, 2.) * .5, 1. - (floor(seed.z / 2.) + 1. - uv.y) / 3.);
         vec4 p = viewMatrix * vec4(c, 1.); vec2 k = position.xy * vec2(.5, .34) * s; p.xy += mat2(cos(q), -sin(q), sin(q), cos(q)) * k;
         a = smoothstep(0., .07, age) * pow(1. - age, 1.5) * smoothstep(2.5, 8., -p.z) * min(1., power * 1.3); hot = exp(-way * .16); gl_Position = projectionMatrix * p; }`,
-    fragmentShader: `uniform sampler2D map; uniform float night, dawn; varying vec2 u; varying float a, hot;
+    fragmentShader: `uniform sampler2D map; uniform float night, dawn, dark; varying vec2 u; varying float a, hot;
       void main(){ vec4 t = texture2D(map, u); float k = t.a * a * .62 * (1. - smoothstep(.12, .5, night)); if (k < .004) discard; float l = pow(t.r, .9);
-        vec3 c = mix(mix(vec3(.60,.66,.74), vec3(.66,.64,.74), dawn), mix(vec3(1.), vec3(1.,.93,.85), dawn), l); c = mix(c, mix(vec3(.95,.38,.12), vec3(1.05,.82,.52), l), min(.9, hot * 1.5));
+        vec3 c = mix(mix(vec3(.60,.66,.74), vec3(.66,.64,.74), dawn), mix(vec3(1.), vec3(1.,.93,.85), dawn), l); c = mix(c, c * vec3(.10,.12,.21), dark); c = mix(c, mix(vec3(.95,.38,.12), vec3(1.05,.82,.52), l), min(.9, hot * (1.5 + dark * 1.6)));
         gl_FragColor = vec4(c * k, k); }` }));
   m.frustumCulled = false; m.renderOrder = 1.5; return { mesh: m, uniforms: u };
 }
@@ -64,13 +64,28 @@ export function createCrew(material, rnd) {
     fragmentShader: `varying float t; void main(){ float a = pow(1. - t, 1.4) * .8; vec3 c = mix(vec3(1.7,1.15,.62), vec3(1.05,.34,.06), smoothstep(0., .55, t)); gl_FragColor = vec4(c * a, a * .85); }` });
   const body = material(0xf4f6f8, .38, .05), trim = material(0x16202c, .45, .3), glass = material(0x0c1826, .12, .2);
   const meshes = [[white, body], ...dark.map(g => [g, trim]), [eye, glass], [hot, fire]].map(([g, m]) => { const k = new T.InstancedMesh(g, m, n); k.castShadow = m !== fire; k.frustumCulled = false; if (m === fire) k.renderOrder = 3; group.add(k); return k; });
-  for (let i = 0; i < n; i++) seats.push({ x: 2.7 - i * .56, r: 1.75 + i * .135 + rnd() * .3, a: .5 + i * 2.39996, s: .92 + rnd() * .3, p: rnd() * 6.28 });
-  return { group, update(clock, show) {
-    group.visible = show > .01; if (!group.visible) return;
+  // Four ways to fly, one for each row of the list: a ring around the big rocket, a clock, nine of ten in the air, and a V behind one leader.
+  // right, up and near are the directions of the screen, along points to where the big rocket flies.
+  for (let i = 0; i < n; i++) seats.push({ p: rnd() * 6.28, s: .92 + rnd() * .3, speed: 1.9 + rnd() * 1.5, at: new T.Vector3(-14 - i * .4, 0, 0), q: new T.Quaternion(), size: 1 });
+  const right = new T.Vector3(), up = new T.Vector3(), near = new T.Vector3(), along = new T.Vector3(1, 0, 0), side = new T.Vector3(), goal = new T.Vector3(), head = new T.Vector3(), move = new T.Vector3(), turn2 = new T.Quaternion(), inv = new T.Quaternion(), X = new T.Vector3(1, 0, 0), HAND = [12, 13, 14];
+  const flat = (x, y, z) => goal.set(0, 0, 0).addScaledVector(right, x).addScaledVector(up, y).addScaledVector(near, z);
+  const WAYS = [
+    (i, t) => { const a = i / n * 6.2832 + t * .42, c = Math.cos(a), s = Math.sin(a); flat(-.2, .1, .4).addScaledVector(side, c * 4.1).addScaledVector(along, s * 1.75).addScaledVector(near, s * 3.1); head.set(0, 0, 0).addScaledVector(side, -s * 4.1).addScaledVector(along, c * 1.75).addScaledVector(near, c * 3.1).normalize(); return .92; },
+    (i, t) => { if (i < 12) { const a = i / 12 * 6.2832; flat(Math.sin(a) * 3.9, Math.cos(a) * 3.9, 2.4); head.copy(right).multiplyScalar(Math.sin(a)).addScaledVector(up, Math.cos(a)); return i % 3 ? .74 : 1.2; }
+      const a = t * .7, k = HAND.indexOf(i); flat(Math.sin(a) * (.35 + k * 1.05), Math.cos(a) * (.35 + k * 1.05), 2.7); head.copy(right).multiplyScalar(Math.sin(a)).addScaledVector(up, Math.cos(a)); return 1.05; },
+    (i, t) => { if (i > 9) { const a = (i - 10) * 1.2566 + t * .4; goal.set(-4.6 - .5 * (i % 2), Math.cos(a) * 1.5, Math.sin(a) * 1.5); head.copy(X); return .55; }
+      const x = -4.2 + (i % 5) * 2.1, on = i !== 7; flat(x, (i < 5 ? 2.6 : -1.7) + (on ? .22 * Math.sin(t * 1.3 + i) : -1.5), 2.3); head.copy(up); return on ? 1.35 : 1; },
+    (i, t) => { const k = Math.ceil(i / 2), s = i % 2 ? 1 : -1; goal.copy(along).multiplyScalar(3.9 - k * .98).addScaledVector(side, s * k * .60).addScaledVector(near, 2.2); goal.addScaledVector(side, .05 * Math.sin(t * 1.4 + i)); head.copy(along); return i ? .9 : 1.7; },
+  ];
+  let way = 0, before = 0, first = true;
+  return { group, fly(k) { way = k; }, update(clock, show, camera, ship) {
+    group.visible = show > .01; const dt = Math.min(.1, Math.max(0, clock - before)); before = clock; if (!group.visible) { first = true; return; }
+    ship.getWorldQuaternion(inv).invert(); right.set(1, 0, 0).applyQuaternion(camera.quaternion).applyQuaternion(inv); up.set(0, 1, 0).applyQuaternion(camera.quaternion).applyQuaternion(inv); near.set(0, 0, 1).applyQuaternion(camera.quaternion).applyQuaternion(inv); side.crossVectors(near, X).normalize();
     seats.forEach((c, i) => {
-      const k = ease(i * .03, i * .03 + .55, show), w = clock * .8 + c.p, a = c.a + Math.sin(clock * .13 + c.p) * .10;
-      q.position.set(c.x - (1 - k) * 9 + Math.sin(w * .7) * .16, Math.cos(a) * c.r + Math.sin(w) * .05, Math.sin(a) * c.r + Math.cos(w * .9) * .05); q.rotation.set(c.p, Math.sin(w) * .035, Math.cos(w * .8) * .04); q.scale.setScalar(Math.max(.001, k * c.s)); q.updateMatrix(); meshes.forEach(m => m.setMatrixAt(i, q.matrix));
-    }); meshes.forEach(m => m.instanceMatrix.needsUpdate = true);
+      let size = WAYS[way](i, clock || 2); goal.y += Math.sin(clock * .8 + c.p) * .05; const snap = !clock || (first && show > .99), k = snap ? 1 : 1 - Math.exp(-dt * c.speed);
+      move.copy(goal).sub(c.at); const far = move.length(); c.at.addScaledVector(move, k); if (far > .6 && !snap) head.normalize().lerp(move.divideScalar(far), Math.min(.85, (far - .6) * .5)); turn2.setFromUnitVectors(X, head.normalize()); c.q.slerp(turn2, snap ? 1 : 1 - Math.exp(-dt * 5)); c.size += (size - c.size) * k;
+      q.position.copy(c.at); q.position.x -= (1 - ease(i * .03, i * .03 + .55, show)) * 9; q.quaternion.copy(c.q); q.scale.setScalar(Math.max(.001, ease(i * .03, i * .03 + .55, show) * c.s * c.size * 1.25)); q.updateMatrix(); meshes.forEach(m => m.setMatrixAt(i, q.matrix));
+    }); first = false; meshes.forEach(m => m.instanceMatrix.needsUpdate = true);
   } };
 }
 
@@ -90,26 +105,38 @@ export function createCap(material) {
 }
 
 // ---------- certificates: the real papers, in a spiral around the rocket ----------
-const PAPER = [[4, 4, 469, 504], [516, 4, 504, 389], [1028, 4, 504, 389], [1540, 4, 504, 389], [4, 516, 504, 389], [516, 516, 504, 356], [1028, 516, 504, 389], [1540, 516, 504, 389], [4, 1028, 504, 389], [516, 1028, 504, 316], [1028, 1028, 504, 301]];
+const PAPER = [[4, 4, 469, 504], [1540, 1028, 504, 389], [4, 1540, 504, 389], [516, 4, 504, 389], [1028, 4, 504, 389], [1540, 4, 504, 389], [4, 516, 504, 389], [516, 516, 504, 356], [1028, 516, 504, 389], [1540, 516, 504, 389], [4, 1028, 504, 389], [516, 1028, 504, 316], [1028, 1028, 504, 301]];
+// the same order as the list in index.html
+const FILES = ['aha-basic-life-support', 'nasa-space-apps-challenge-2026', 'nasa-open-science-essentials', 'google-it-support', 'google-cybersecurity', 'google-data-analytics', 'google-advanced-data-analytics', 'harvard-crimson-case-competition-2026', 'harvard-law-zero-l', 'harvard-title-ix-training', 'harvard-mental-well-being', 'servsafe-alcohol', 'food-service-employee'];
 export function createCertificates(material, texture) {
-  const group = new T.Group(), cards = [], n = PAPER.length; let turn = 0, wanted = -1, asked = false;
+  const group = new T.Group(), cards = [], n = PAPER.length, sharp = []; let turn = 0, held = 0, asked = false, swing = 0, px = 0, py = 0;
   const mat = material(0xffffff, .55, 0, { envMapIntensity: .8 }), rim = material(0xe9edf1, .5);
   PAPER.forEach(([x, y, w, h], i) => {
     const k = 2.15 / Math.sqrt(w * h) * 1.0, g = new T.BoxGeometry(w * k, h * k, .035), uv = g.attributes.uv;
-    for (let j = 16; j < 20; j++) uv.setXY(j, (x + uv.getX(j) * w) / 2048, 1 - (y + (1 - uv.getY(j)) * h) / 1536);
-    const m = new T.Mesh(g, [rim, rim, rim, rim, mat, rim]); m.castShadow = m.receiveShadow = true; m.userData.i = i; m.userData.near = 0; group.add(m); cards.push(m);
+    for (let j = 16; j < 20; j++) uv.setXY(j, (x + uv.getX(j) * w) / 2048, 1 - (y + (1 - uv.getY(j)) * h) / 2048);
+    const m = new T.Mesh(g, [rim, rim, rim, rim, mat, rim]); m.castShadow = m.receiveShadow = true; m.userData = { i, near: 0, w: w * k, h: h * k }; group.add(m); cards.push(m);
   });
+  // the certificate in front gets its own big picture, so every word on it can be read
+  function read(i) {
+    if (sharp[i]) return; sharp[i] = true; const c = cards[i];
+    texture(`img/cert-${FILES[i]}.webp`, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const m = material(0xdcdcdc, .8, 0, { envMapIntensity: .5 }); m.map = t; const g = new T.BoxGeometry(c.userData.w, c.userData.h, .035); c.geometry.dispose(); c.geometry = g; c.material = [rim, rim, rim, rim, m, rim]; });
+  }
+  const A = new T.Vector3(), Q = new T.Quaternion(), R = new T.Quaternion(), E = new T.Euler();
   return {
-    group, cards,
-    load() { if (asked) return; asked = true; texture('img/certs.webp', t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; mat.map = t; mat.needsUpdate = true; }); },
-    focus(i) { wanted = i; },
-    update(dt, show, side, tall) {
-      group.visible = show > .01; if (show > .001) this.load(); if (!group.visible) return;
-      const gap = rad(360 / 5.5), k = 1 - Math.exp(-dt * 4.5);
-      if (wanted >= 0) { let d = (side - wanted * gap - turn) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; turn += d * (dt ? k : 1); } else turn += dt * .16;
+    group, cards, get held() { return held; },
+    load() { if (asked) return; asked = true; texture('img/certs2.webp', t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; mat.map = t; mat.needsUpdate = true; }); },
+    focus(i) { if (i < 0 || i === held) return; swing = i > held ? 1 : -1; held = i; read(i); read((i + 1) % n); },
+    update(dt, show, side, tall, camera, mx = 0, my = 0) {
+      group.visible = show > .01; if (show > .001) { this.load(); read(held); } if (!group.visible) return;
+      const gap = rad(360 / 5.5), k = 1 - Math.exp(-dt * 3.4), P = camera.projectionMatrix.elements; turn += dt * .16; swing *= Math.exp(-dt * 2.6); px += (mx - px) * (dt ? k : 0); py += (my - py) * (dt ? k : 0);
       cards.forEach((c, i) => {
-        c.userData.near += ((wanted === i ? 1 : 0) - c.userData.near) * (dt ? k : 1); const f = c.userData.near, a = i * gap + turn, r = (tall ? 2.3 : 2.75) + f * 1.5, s = ease(i * .035, i * .035 + .55, show);
-        c.position.set(Math.sin(a) * r * s, ((n - 1) / 2 - i) * .82 * (1 - f * .35), Math.cos(a) * r * s); c.rotation.set(0, a, 0); c.scale.setScalar(Math.max(.001, s * (1 + f * .28)));
+        const u = c.userData; u.near += ((held === i ? 1 : 0) - u.near) * (dt ? k : 1); const f = u.near, a = i * gap + turn, r = tall ? 2.3 : 2.75, s = ease(i * .035, i * .035 + .55, show);
+        c.position.set(Math.sin(a) * r * s, ((n - 1) / 2 - i) * .69, Math.cos(a) * r * s); c.rotation.set(0, a, 0); c.scale.setScalar(Math.max(.001, s)); c.renderOrder = 0;
+        if (f < .002) return;
+        // in front: big, facing you, leaning a little with the mouse. It swings in from the side it came from.
+        const g = f * f * (3 - 2 * f) * ease(.35, 1, show), far = Math.max(u.h * P[5] / (tall ? .74 : 1.12), u.w * P[0] / (tall ? 1.72 : .92)), X = tall ? 0 : .37, Y = tall ? .40 : -.06;
+        A.set((X + P[8]) / P[0] * far, (Y + P[9]) / P[5] * far, -far).applyMatrix4(camera.matrixWorld); c.position.lerp(A, g); c.position.y += Math.sin(g * Math.PI) * .5;
+        E.set(-.06 + py * .16, -.16 + px * .3 + swing * 1.5 * (1 - g), .02); R.setFromEuler(E); Q.copy(camera.quaternion).multiply(R); c.quaternion.slerp(Q, g);
       });
     },
   };

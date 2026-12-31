@@ -1,0 +1,18 @@
+/* links.html, the page where David makes a link for each employer */
+.maker { background: #0a1020; color: #fff; color-scheme: dark; min-height: 100svh; }
+.maker main { max-width: 1180px; margin: 0 auto; padding: clamp(28px, 6vw, 72px) clamp(18px, 4vw, 48px) 80px; }
+.maker h1 { font-size: clamp(38px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -.035em; margin: 0 0 14px; }
+.maker .intro { max-width: 58ch; margin: 0 0 32px; color: #c9d4e8; }
+.maker form { display: grid; grid-template-columns: 1.3fr 1.1fr 1.1fr; gap: 16px; }
+.maker label { display: grid; gap: 8px; font-size: 16px; font-weight: 600; }
+.maker input { font: 500 20px/1.2 inherit; font-family: inherit; color: #0a1020; background: #fff; border: 0; border-radius: 14px; padding: 16px 18px; width: 100%; box-sizing: border-box; }
+.maker input::placeholder { color: #66728a; } .maker input:focus-visible { outline: 3px solid #ff7a3d; outline-offset: 3px; }
+.maker .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+#out { margin-top: 28px; } #link { flex: 1 1 320px; font-size: 19px; font-weight: 600; overflow-wrap: anywhere; color: #ffb38c; }
+.cards { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 18px; margin-top: 30px; align-items: start; }
+.cards article { background: #141d33; border-radius: 20px; padding: 24px; } .cards h2 { font-size: 26px; margin: 0 0 6px; letter-spacing: -.02em; } .cards .hint { position: static; margin: 0 0 14px; font-size: 16px; color: #aebbd3; }
+.cards pre { font: 400 17px/1.5 inherit; font-family: inherit; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 18px; }
+.maker .go, .maker .plain { cursor: pointer; }
+@media (max-width: 900px) { .maker form, .cards { grid-template-columns: 1fr; } }
+
+input { font-size: 17px !important; }

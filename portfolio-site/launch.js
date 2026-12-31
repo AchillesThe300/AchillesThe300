@@ -1,0 +1,22 @@
+// Google Program: "Launch an App" sends one more app from the campus into the sky, where it opens into fireworks in Google's four colors.
+import * as T from './vendor/three/three.module.min.js';
+
+export function createLaunch({ live, mesh, copies, quad, small, still, shared, rnd }) {
+  const span = (a, b) => a + (b - a) * rnd(), SLOTS = 6, born = Array(SLOTS).fill(-99), from = [], to = [], TINT = [[.26, .52, .96], [.92, .26, .21], [.98, .74, .02], [.20, .66, .33]]; let next = 0;
+  const pads = [[.2, -1.5, -7.2], [2.5, -1.5, -8], [-2.1, -1.5, -8], [1.3, -1.5, -7], [-1.1, -1.5, -7.2], [3.3, -1.5, -8.6]];
+  for (let i = 0; i < SLOTS; i++) { from.push(new T.Vector3(...pads[i])); to.push(new T.Vector3()); }
+  const own = { born: { value: born }, from: { value: from }, to: { value: to } }, set = `uniform float time, size; uniform float born[${SLOTS}]; uniform vec3 from[${SLOTS}], to[${SLOTS}]; vec3 way(int i, float t){ vec3 a = from[i], b = to[i], m = vec3(a.x, mix(a.y, b.y, .62), a.z); float s = 1. - t; return a*s*s + m*2.*s*t + b*t*t; } float ease(float t){ t = clamp(t, 0., 1.); return t * t * (1.9 - .9 * t); }`;
+  // the app: a rounded square with a white arrow
+  const at = [], tint = []; for (let i = 0; i < SLOTS; i++) { at.push(i); tint.push(...TINT[i % 4]); }
+  const app = mesh(copies(quad, SLOTS, { slot: [at, 1], tint: [tint, 3] }), live(`attribute float slot; attribute vec3 tint; ${set} varying vec2 u; varying vec3 c; varying float a; void main(){ int i = int(slot + .5); float s = time - born[i], t = ease(s / 2.1); u = position.xy * 2.; c = tint; a = step(0., s) * (1. - smoothstep(2.05, 2.2, s)); vec4 q = viewMatrix * vec4(way(i, t), 1.); float k = sin(s * 9.) * .07; q.xy += mat2(cos(k), sin(k), -sin(k), cos(k)) * position.xy * 1.15; gl_Position = a < .01 ? vec4(3., 3., 3., 1.) : projectionMatrix * q; }`,
+    `varying vec2 u; varying vec3 c; varying float a; void main(){ float r, w = opening(r); vec2 q = abs(u) - .56; float d = length(max(q, 0.)) - .40, shape = smoothstep(.03, -.03, d); vec2 p = u * 1.25; float arrow = min(1., smoothstep(.05, -.02, max(abs(p.x) - .11, abs(p.y + .1) - .46)) + smoothstep(.05, -.02, max(abs(p.x) + p.y - .62, -p.y + .12))); gl_FragColor = vec4(mix(c * (1.05 + .25 * u.y), vec3(1.), arrow), shape * a * w); }`, own, { blending: T.NormalBlending }), 7);
+  const pos = [], how = []; const trail = small ? 26 : 44, spark = small ? 70 : 150; for (let i = 0; i < SLOTS; i++) { for (let k = 0; k < trail; k++) { pos.push(span(-1, 1), span(-1, 1), span(-1, 1)); how.push(i, k / trail, 0, rnd()); } for (let k = 0; k < spark; k++) { const v = new T.Vector3(span(-1, 1), span(-1, 1), span(-1, 1)).normalize(); pos.push(v.x, v.y, v.z); how.push(i, span(.78, 1), 1, rnd()); } }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('how', new T.Float32BufferAttribute(how, 4));
+  const light = new T.Points(g, live(`attribute vec4 how; ${set} varying vec3 k; void main(){ int i = int(how.x + .5); float s = time - born[i]; vec3 p; float big, f; vec3 tint = how.w < .25 ? vec3(.40,.80,2.2) : how.w < .5 ? vec3(2.2,.50,.38) : how.w < .75 ? vec3(2.2,1.5,.25) : vec3(.40,1.7,.65);
+      if (how.z < .5) { float b = how.y * .55; p = way(i, ease((s - b) / 2.1)) + position * (.05 + b * .5) - vec3(0., .55 + b * .4, 0.); big = .85 * (1. - how.y * .7); f = step(b, s) * (1. - how.y) * (1. - smoothstep(2.1, 2.6, s)); k = mix(vec3(2.2,1.5,.7), vec3(1.6,.45,.12), how.y) * f; }
+      else { float b = max(0., s - 2.1); p = way(i, 1.) + position * how.y * 4.6 * (1. - exp(-b * 2.2)) - vec3(0., .55 * b * b, 0.); big = .34; f = step(2.1, s) * (1. - smoothstep(1.0, 2.6, b)) * (.7 + .3 * sin(time * 20. + how.w * 90.)); k = (tint + 1.6 * exp(-b * 7.)) * f; }
+      vec4 q = viewMatrix * vec4(p, 1.); gl_Position = f < .01 ? vec4(3., 3., 3., 1.) : projectionMatrix * q; gl_PointSize = clamp(big * size / -q.z, 2., 160.); }`,
+    `varying vec3 k; void main(){ float r, w = opening(r), d = length((gl_PointCoord - .5) * 2.); gl_FragColor = vec4(k * (pow(max(0., 1. - d), 2.2) * .8 + smoothstep(.34, .10, d) * .8) * w, 1.); }`, own)); light.frustumCulled = false; light.renderOrder = 6;
+  const strike = () => { const i = next++ % SLOTS, p = pads[i]; from[i].set(...p); to[i].set(p[0] * .8 + span(-.7, .7), span(3.9, 5.2), -span(10.5, 12)); born[i] = still ? shared.time.value - 2.7 : shared.time.value; };
+  return { parts: [light, app], strike, point() {}, hit: () => -1 };
+}

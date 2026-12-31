@@ -4,21 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>David Juni</title>
-<meta name="description" content="David Juni is a hospital communication operator and Harvard Extension School student in Cambridge, Massachusetts, open to healthcare jobs. See the resume, experience and projects.">
+<meta name="description" content="David Juni is a hospital communication operator and Harvard Extension School student in Cambridge, Massachusetts, open to healthcare jobs. See the experience, education, projects and a marching band you can play.">
 <link rel="preload" href="fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<link rel="canonical" href="https://davidjuni-portfolio.vercel.app/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://davidjuni-portfolio.vercel.app/"><meta property="og:title" content="David Juni, hospital communication operator"><meta property="og:description" content="David Juni is a hospital communication operator and Harvard Extension School student in Cambridge, Massachusetts, open to healthcare jobs. See the resume, experience and projects.">
-<meta property="og:image" content="https://davidjuni-portfolio.vercel.app/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://davidjuniportfolio.org/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://davidjuniportfolio.org/"><meta property="og:title" content="David Juni, hospital communication operator"><meta property="og:description" content="David Juni is a hospital communication operator and Harvard Extension School student in Cambridge, Massachusetts, open to healthcare jobs. See the experience, education, projects and a marching band you can play.">
+<meta property="og:image" content="https://davidjuniportfolio.org/img/share-2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="day">
 <a class="skip" href="#contact">Skip to resume and contact</a>
 <canvas id="sky" aria-hidden="true"></canvas>
-<p id="pin" aria-hidden="true"><i></i><span>Cambridge, Massachusetts</span></p>
+<div id="flash" aria-hidden="true"></div>
+<div id="pin"><i></i><span aria-hidden="true">Cambridge, Massachusetts</span></div>
 <div id="tags">
-  <a href="#gpu-cloud" data-bay="gpu">GPU cloud</a><a href="#golden-wok" data-bay="wok">Golden Wok</a><a href="#pho-saigon" data-bay="pho">Pho Saigon</a><a href="#wall-life" data-bay="mars">Wall-Life</a><a href="#experience" data-bay="phone">Hospital</a>
+  <a href="#wall-life" data-bay="mars"><b>Wall-Life</b><span>NASA Hackathon Game</span></a><a href="#pho-saigon" data-bay="pho"><b>Pho Saigon</b><span>3D restaurant website</span></a><a href="#golden-wok" data-bay="wok"><b>Golden Wok</b><span>Website with an AI assistant</span></a><a href="#gpu-cloud" data-bay="gpu"><b>GPU Cloud</b><span>AI on NVIDIA hardware</span></a><a href="#google-developer-groups" data-bay="google"><b>Google Program</b><span>90% of student apps are live</span></a>
 </div>
 <p id="hint" aria-hidden="true"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6M27 1l6 6-6 6M1 7h32"/></svg>Drag to look around</p>
+<button type="button" id="wow" hidden></button>
+<div id="tour" role="group" aria-label="60-second tour" hidden><div aria-live="polite"><p class="say"></p><dl class="facts"></dl></div><div class="bars" aria-hidden="true"></div><p class="keys"><button type="button" class="hold">Pause</button><button type="button" class="next">Next</button><button type="button" class="shut">Close</button></p></div>
 <p id="load" aria-hidden="true"><i></i></p>
 
 <header>
@@ -26,7 +29,9 @@
   <nav aria-label="Main">
     <a href="#home">Home</a>
     <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
     <a href="#projects">Projects</a>
+    <a href="#music">Music</a>
     <a href="#contact">Contact</a>
   </nav>
   <div class="tools">
@@ -38,51 +43,76 @@
 <main>
 
 <article class="page" id="home">
-  <section class="stop hero" data-shot="hero" data-tone="day">
+  <section class="stop hero" data-shot="hero" data-tone="night">
     <div class="text wide">
       <h1>David “Toan” Juni</h1>
-      <p class="lead">I’m a hospital communication operator and Harvard Extension School student in Cambridge, Massachusetts. I’m open to healthcare jobs.</p>
+      <p class="lead"><span data-for="{name}, I’m ready for your calls.">When the hospital phone rings, I answer.</span> I direct 50+ calls a day as a communication operator, and I study at Harvard Extension School in Cambridge, Massachusetts. Open to healthcare roles.</p>
       <ul class="marks">
         <li><a href="#wall-life"><img src="img/logo-nasa.svg" width="110" height="92" alt="NASA"><span>Space Apps Hackathon</span></a></li>
         <li><a href="#gpu-cloud"><img src="img/logo-nvidia.svg" width="164" height="30" alt="NVIDIA"><span>6G Developer Program</span></a></li>
         <li><a href="#developer-groups"><img src="img/logo-google.svg" width="272" height="92" alt="Google"><span>Developer Groups Founder</span></a></li>
         <li><a href="#education"><picture><source media="(min-width: 820px) and (min-aspect-ratio: 19/20)" srcset="img/logo-harvard.svg"><img src="img/logo-harvard-shield.svg" alt="Harvard University"></picture><span>Extension School Student</span></a></li>
       </ul>
+      <p class="watch"><button type="button" id="watch"><svg width="16" height="18" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1.6v16.8a1 1 0 0 0 1.5.9l13.6-8.4a1 1 0 0 0 0-1.8L3.5.7A1 1 0 0 0 2 1.6z" fill="currentColor"/></svg>Take the 60-Second Tour</button></p>
       <p class="acts resumes"><a class="go" href="resumes/David-Juni-Hospital-Resume.pdf" download>Hospital resume</a><a class="plain" href="resumes/David-Juni-Google-Resume.pdf" download>Google resume</a><a class="plain" href="resumes/David-Juni-NVIDIA-Resume.pdf" download>NVIDIA resume</a><a class="plain" href="resumes/David-Juni-Spotify-Resume.pdf" download>Spotify resume</a></p>
     </div>
-    <p class="cue">Scroll to fly</p>
   </section>
-  <section class="stop world" data-shot="desk" data-tone="night">
+  <section class="stop world big" data-shot="desk" data-tone="night">
     <div class="text">
-      <h2>Over 50 calls a day reach the right person</h2>
-      <p>I run the switchboard at CommonSpirit Health. I connect staff, patients and departments, watch the security and medical alarms, and alert the code team in an emergency.</p>
-      <p class="acts"><a class="plain" href="#try-my-job">Try my job</a><a class="plain" href="#experience">See my experience</a></p>
+      <h2 data-for="At {name}, every call will find the right room">Every call finds the right room</h2>
+      <p>I direct 50+ calls a day at CommonSpirit Health, monitor the security and medical alarms, and alert the code team in an emergency.</p>
+      <form class="sign" id="sign" autocomplete="off"><label for="sign-name">Put your hospital’s name on the roof</label><span><input id="sign-name" name="hospital" type="text" maxlength="32" placeholder="Hospital name" enterkeyhint="done"><button type="submit">Light it up</button></span></form>
+      <p class="acts"><a class="play" href="#try-my-job"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z" fill="currentColor"/></svg>Try the switchboard</a><a class="link" href="#experience">See my experience</a></p>
+      <p class="small">Example calls. Pick any room to send one there.</p>
     </div>
   </section>
-  <section class="stop world" data-shot="hackathon" data-tone="night">
+  <section class="stop" id="reasons" data-shot="reasons" data-tone="night">
     <div class="text">
-      <h2>I built a life on Mars for NASA’s hackathon</h2>
-      <p>Wall-Life is a 3D life simulation of a family on Mars. I made it alone for the NASA Space Apps Challenge, against teams of several people, with 18 datasets from NASA, ESA, JAXA, CSA and DLR.</p>
-      <p class="acts"><a class="plain" href="https://walllifegame.com/">Play Wall-Life</a><a class="link" href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project">See the NASA entry</a></p>
-    </div>
-  </section>
-  <section class="stop" data-shot="cargo" data-tone="night">
-    <div class="text">
-      <h2>I also build websites and apps</h2>
-      <ul class="cargo">
-        <li><a href="#wall-life"><b>Wall-Life</b> <i>NASA Hackathon Game</i><span>A family’s life on Mars in 3D. I built all of it alone, with real space data.</span></a></li>
-        <li><a href="#pho-saigon"><b>Pho Saigon</b> <i>Restaurant Website</i><span>Guests walk down a 3D Saigon street to the menu, in four languages.</span></a></li>
-        <li><a href="#golden-wok"><b>Golden Wok</b> <i>Restaurant Website</i><span>Customers order pickup or delivery online and ask an AI chat assistant.</span></a></li>
-        <li><a href="#gpu-cloud"><b>GPU cloud</b> <i>NVIDIA 6G Program</i><span>I run AI workloads on NVIDIA cloud GPUs.</span></a></li>
-        <li><a href="#developer-groups"><b>Google program</b> <i>Campus Founder</i><span>I started a Google Developer Groups chapter and taught 15+ students to build apps.</span></a></li>
+      <h2>8 qualifications hospitals ask for, with proof</h2>
+      <a class="porthole" id="ask-view" href="#new-york" tabindex="-1" aria-hidden="true"><img src="img/proof-parade.webp" width="480" height="480" alt="" loading="lazy"></a>
+      <p class="which" id="ask" aria-live="polite"><b>Calm Under Pressure</b><span>I performed live in the Macy’s Thanksgiving Day Parade for 3.5 million spectators and 50 million TV viewers.</span></p>
+      <p class="acts turner"><a class="go" id="ask-go" href="#new-york">See the parade</a><button type="button" class="plain round" id="ask-back" aria-label="Previous wristband"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.5 4-6 6 6 6"/></svg></button><button type="button" class="plain round" id="ask-next" aria-label="Next wristband"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><span id="ask-count">1 of 8</span></p>
+      <ul class="asks">
+        <li><b>Calm Under Pressure</b> <span>I performed live in the Macy’s Thanksgiving Day Parade for 3.5 million spectators and 50 million TV viewers.</span> <a href="#new-york">See the parade</a></li>
+        <li><b>Accurate Call Routing</b> <span>I direct 50+ calls a day at CommonSpirit Health, each one to the right person or department.</span> <a href="#try-my-job">Try the switchboard</a></li>
+        <li><b>Alarm Monitoring</b> <span>I monitor the security and medical alarms and start the emergency protocols without delay.</span> <a href="#operator">See my duties</a></li>
+        <li><b>Emergency Response</b> <span>I alert the correct code team, and I hold a current CPR and AED certification.</span> <a href="#basic-life-support">See my training</a></li>
+        <li><b>Technical Skills</b> <span>I work with Linux, SQL and Google Cloud, and I hold four Google Career Certificates.</span> <a href="#skills">See my skills</a></li>
+        <li><b>Privacy and Security</b> <span>I hold the Google Cybersecurity certificate and apply privacy controls to AI agents.</span> <a href="#gpu-cloud">See the work</a></li>
+        <li><b>Clear Communication</b> <span>I teach 90-minute workshops to 15+ students and mentor young adults in competition.</span> <a href="#developer-groups">See my leadership</a></li>
+        <li><b>Teamwork</b> <span>My 210-member band won its class at Bands of America. Every part had to be right, together.</span> <a href="#bands-of-america">See the awards</a></li>
       </ul>
+      <p class="from-jobs">Based on operator job postings from Boston-area hospitals.</p>
     </div>
   </section>
-  <section class="stop" data-shot="arrive" data-tone="night">
+  <section class="stop world big" data-shot="hackathon" data-wow="Start a Meteor Shower" data-tone="night">
     <div class="text">
-      <h2>Ready to join your hospital team</h2>
-      <p>I’m certified in Basic Life Support, study business administration at Harvard Extension School, and founded a Google Developer Groups chapter on campus.</p>
-      <p class="acts"><a class="go" href="resumes/David-Juni-Hospital-Resume.pdf" download>Hospital resume</a><a class="plain" href="#contact">Contact me</a></p>
+      <h2>I built a town on Mars for NASA’s Hackathon</h2>
+      <p>I designed and built Wall-Life alone for the 2026 NASA Space Apps Challenge: eight 3D worlds, made with 18 datasets from five space agencies.</p>
+      <a class="peek" href="https://walllifegame.com/"><video src="clips/site-mars.mp4" poster="img/site-mars.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Wall-Life being played: a town builds itself on Mars"></video></a>
+      <p class="acts"><a class="play" href="https://walllifegame.com/"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1.6v16.8a1 1 0 0 0 1.5.9l13.6-8.4a1 1 0 0 0 0-1.8L3.5.7A1 1 0 0 0 2 1.6z" fill="currentColor"/></svg>Play it free</a><a class="link" href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project">See the NASA entry</a></p>
+    </div>
+  </section>
+  <section class="stop works" data-shot="cargo" data-tone="night">
+    <div class="text wide">
+      <h2>Five projects, each in its own world</h2>
+      <div class="bays" id="bays">
+        <canvas aria-hidden="true"></canvas>
+        <ul>
+          <li data-world="mars" class="on"><a href="#wall-life"><img src="img/still-mars.webp" width="800" height="500" loading="lazy" alt=""><b>Wall-Life</b><em>Step inside</em><span class="tell"><i>NASA Hackathon Game</i> A 3D simulation of life on Mars, built solo with 18 datasets from five space agencies.</span></a></li>
+          <li data-world="pho"><a href="#pho-saigon"><img src="img/still-pho.webp" width="800" height="500" loading="lazy" alt=""><b>Pho Saigon</b><em>Step inside</em><span class="tell"><i>Restaurant Website</i> A 3D Saigon street that follows the local time of day, with ordering in four languages.</span></a></li>
+          <li data-world="wok"><a href="#golden-wok"><img src="img/still-wok.webp" width="800" height="500" loading="lazy" alt=""><b>Golden Wok</b><em>Step inside</em><span class="tell"><i>Restaurant Website</i> Online ordering, live opening hours and an AI chat assistant for customers.</span></a></li>
+          <li data-world="google"><a href="#google-developer-groups"><img src="img/still-google.webp" width="800" height="500" loading="lazy" alt=""><b>Google Program</b><em>Step inside</em><span class="tell"><i>Campus Founder</i> I founded a Google Developer Groups chapter. 90% of the apps built there are live.</span></a></li>
+          <li data-world="gpu"><a href="#gpu-cloud"><img src="img/still-gpu.webp" width="800" height="500" loading="lazy" alt=""><b>GPU Cloud</b><em>Step inside</em><span class="tell"><i>NVIDIA 6G Program</i> I run AI workloads on NVIDIA GPUs and add security controls to AI agents.</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="stop bare big" data-shot="arrive" data-tone="night">
+    <div class="text">
+      <h2 data-for="{name}, your next operator is one call away">Your next operator is one call away</h2>
+      <p>I bring current hospital experience: 50+ calls a day, security and medical alarms, and emergency codes. I’m certified in Basic Life Support and study business administration at Harvard Extension School.</p>
+      <p class="acts"><a class="go" href="resumes/David-Juni-Hospital-Resume.pdf" download>Hospital resume</a><a class="plain" href="tel:+15074978076">Call (507) 497-8076</a></p>
     </div>
   </section>
 </article>
@@ -90,107 +120,133 @@
 <article class="page" id="experience">
   <section class="stop world" data-shot="phone" data-tone="night">
     <div class="text">
-      <h1>Experience</h1>
-      <ul class="jump"><li><a href="#try-my-job">Try my job</a></li><li><a href="#certificates">11 certificates</a></li><li><a href="#developer-groups">Google Founder</a></li><li><a href="#education">Harvard</a></li><li><a href="#skills">Skills</a></li><li><a href="#music">Music</a></li></ul>
+      <h1 data-for="I can keep {name} connected">I keep a hospital connected</h1>
+      <p class="when">Communication Operator, CommonSpirit Health<br>August 2026 to present, 50+ calls a day</p>
+      <div id="desk"><p class="ringing">“Can I say good night to my daughter?”</p><p class="sent">Connected to Children’s floor</p></div>
+      <p class="acts"><a class="play" href="#try-my-job"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02z"/></svg>Take the next call</a><a class="link" href="#certificates">See my certificates</a></p>
+      <p class="small">Example calls. Pick any room to send one there.</p>
     </div>
   </section>
   <section class="stop world short" id="operator" data-shot="board" data-tone="night">
     <div class="text">
-      <h2>Communication Operator</h2>
-      <p class="when">CommonSpirit Health, Lexington<br>August 2026 to present</p>
-      <ul class="facts">
-        <li>Route more than 50 calls a day through the hospital switchboard with fast, accurate transfers.</li>
-        <li>Monitor security and medical alarms and quickly activate emergency protocols.</li>
-        <li>Alert the correct code teams to respond to emergencies.</li>
+      <h2>My responsibilities on every shift</h2>
+      <p class="when">Communication Operator<br>CommonSpirit Health, Lexington</p>
+      <ul class="rows three" id="shift">
+        <li class="on"><button type="button" aria-expanded="true">50+ Calls a Day</button><div><p>I answer patients, families, nurses and doctors, find out what each caller needs, and connect them to the right person or department.</p></div></li>
+        <li><button type="button" aria-expanded="false">Alarms</button><div><p>I monitor the hospital’s security and medical alarms and start the emergency protocols as soon as one sounds.</p></div></li>
+        <li><button type="button" aria-expanded="false">Code Team</button><div><p>In a medical emergency, I alert the correct code team right away, so care reaches the patient sooner.</p></div></li>
       </ul>
+      <p class="acts"><a class="tagband" href="#reasons" data-ask="2">Alarm Monitoring</a></p>
     </div>
   </section>
   <section class="stop world short" id="try-my-job" data-shot="switch" data-tone="night">
     <div class="text" id="game">
-      <h2>Try my job</h2>
-      <p class="say" aria-live="polite">Five calls are coming in. Can you send each one to the right department?</p>
-      <p class="note" aria-live="polite">The calls are made up.</p>
+      <h2>Try the switchboard</h2>
+      <p class="say" aria-live="polite">Five calls are waiting. Connect each caller to the right department, as I do on every shift.</p>
+      <p class="note" aria-live="polite">These calls are examples, not real patients.</p>
       <div class="board" hidden></div>
       <p class="acts"><button type="button" class="go">Answer the phone</button></p>
     </div>
   </section>
-  <section class="stop" id="certificates" data-shot="papers" data-tone="day">
-    <div class="text more">
-      <h2>My 11 certificates</h2>
-      <p>Pick one to see it up close.</p>
-      <ul class="papers wall">
-        <li><a data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/aha-basic-life-support.pdf"><img src="img/thumb-aha-basic-life-support.webp" width="420" height="325" alt=""><b>Basic Life Support (CPR and AED)</b> <span class="from">American Heart Association<i>, Renew by June 2027</i></span></a></li>
-        <li><a data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/google-it-support.pdf" data-verify="https://coursera.org/verify/professional-cert/UW8LXQNR2V50"><img src="img/thumb-google-it-support.webp" width="420" height="325" alt=""><b>Google IT Support</b> <span class="from">Google<i>, June 2026</i></span></a></li>
-        <li><a data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/google-cybersecurity.pdf" data-verify="https://coursera.org/verify/professional-cert/CL7K9UDR2KYM"><img src="img/thumb-google-cybersecurity.webp" width="420" height="325" alt=""><b>Google Cybersecurity</b> <span class="from">Google<i>, June 2026</i></span></a></li>
-        <li><a data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/google-data-analytics.pdf" data-verify="https://coursera.org/verify/professional-cert/CZQ62X3Y6R1W"><img src="img/thumb-google-data-analytics.webp" width="420" height="325" alt=""><b>Google Data Analytics</b> <span class="from">Google<i>, June 2026</i></span></a></li>
-        <li><a data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/google-advanced-data-analytics.pdf" data-verify="https://coursera.org/verify/professional-cert/2YSZ15JANGJJ"><img src="img/thumb-google-advanced-data-analytics.webp" width="420" height="325" alt=""><b>Google Advanced Data Analytics</b> <span class="from">Google<i>, June 2026</i></span></a></li>
-        <li><a data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/harvard-crimson-case-competition-2026.pdf"><img src="img/thumb-harvard-crimson-case-competition-2026.webp" width="420" height="325" alt=""><b>Harvard Crimson Case Competition</b> <span class="from">The Harvard Crimson<i>, 2026</i></span></a></li>
-        <li><a data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/harvard-law-zero-l.pdf"><img src="img/thumb-harvard-law-zero-l.webp" width="420" height="325" alt=""><b>Harvard Law <span class="nb">Zero-L</span></b> <span class="from">Harvard Law School Online<i>, July 2025</i></span></a></li>
-        <li><a data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/harvard-title-ix-training.pdf"><img src="img/thumb-harvard-title-ix-training.webp" width="420" height="325" alt=""><b>Harvard Title IX</b> <span class="from">Harvard University<i>, December 2025</i></span></a></li>
-        <li><a data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/harvard-mental-well-being.pdf"><img src="img/thumb-harvard-mental-well-being.webp" width="420" height="325" alt=""><b>Harvard Mental Well-Being</b> <span class="from">Harvard University<i>, December 2025</i></span></a></li>
-        <li><a data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/servsafe-alcohol.pdf"><img src="img/thumb-servsafe-alcohol.webp" width="420" height="325" alt=""><b>ServSafe Alcohol</b> <span class="from">National Restaurant Association<i>, Valid until January 2027</i></span></a></li>
-        <li><a data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/food-service-employee.pdf"><img src="img/thumb-food-service-employee.webp" width="420" height="325" alt=""><b>Food Service Employee</b> <span class="from">Lexington-Fayette County Health Department<i>, Valid until January 2027</i></span></a></li>
+  <section class="stop world" id="hands-on" data-shot="hands" data-tone="night">
+    <div class="text">
+      <h2>Hands-on with new technology</h2>
+      <p>What I tested at IMTS 2026, the manufacturing technology show in Chicago. <button type="button" class="inline" id="album-open">See them big</button></p>
+      <ul class="rows" id="seen">
+        <li class="on"><button type="button" aria-expanded="true">Virtual Welding</button><div><p>I welded in a virtual reality headset on Lincoln Electric’s trainer.</p><p class="proof">The screen above me shows the weld while I make it.</p></div></li>
+        <li><button type="button" aria-expanded="false">NASA Artemis III</button><div><p>Up close with the orange suit made for NASA’s Moon crews.</p><p class="proof">A close look at the equipment that protects astronauts.</p></div></li>
+        <li><button type="button" aria-expanded="false">Google AI</button><div><p>At Google’s wall for the next age of industry.</p><p class="proof">I founded a Google program with 15+ students. <a href="#google-developer-groups">See it</a></p></div></li>
+        <li><button type="button" aria-expanded="false">Racing Simulator</button><div><p>Three screens and a real racing wheel at the HEIDENHAIN booth.</p><p class="proof">A test of steady hands and quick reactions.</p></div></li>
+        <li><button type="button" aria-expanded="false">Rocket Fuel</button><div><p>Real samples of what goes into solid rocket fuel.</p><p class="proof">Aluminum powder, iron oxide and ammonium perchlorate.</p></div></li>
+        <li><button type="button" aria-expanded="false">Robots and 3D Printing</button><div><p>A small robot design, saved in line for the 3D printer.</p><p class="proof">I also visited the FANUC and Makino booths.</p></div></li>
       </ul>
     </div>
   </section>
-  <section class="stop" data-shot="life" data-tone="day">
+  <section class="stop dawn" id="certificates" data-shot="papers" data-tone="night">
+    <div class="text more">
+      <h2>13 professional certificates</h2>
+      <p class="which" id="which" aria-live="polite"><b>Basic Life Support (CPR and AED)</b><em>Trained to give CPR and use an AED, with a knowledge test and a hands-on skills test.</em><span>American Heart Association, Renew by June 2027</span></p>
+      <p class="acts turner"><button type="button" class="plain" id="cert-big">See it big</button><button type="button" class="plain round" id="cert-back" aria-label="Previous certificate"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.5 4-6 6 6 6"/></svg></button><button type="button" class="plain round" id="cert-next" aria-label="Next certificate"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><span id="cert-count">1 of 13</span></p>
+      <ul class="papers wall">
+        <li><a data-cert href="certificates/aha-basic-life-support.pdf" data-why="Trained to give CPR and use an AED, with a knowledge test and a hands-on skills test."><img src="img/thumb-aha-basic-life-support.webp" width="420" height="325" alt=""><b>Basic Life Support (CPR and AED)</b> <span class="from">American Heart Association<i>, Renew by June 2027</i></span></a></li>
+        <li><a data-cert href="certificates/nasa-space-apps-challenge-2026.pdf" data-why="For outstanding participation. I entered with Wall-Life, my town on Mars."><img src="img/thumb-nasa-space-apps-challenge-2026.webp" width="420" height="325" alt=""><b>NASA Galactic Problem Solver</b> <span class="from">NASA Space Apps Challenge<i>, November 2026</i></span></a></li>
+        <li><a data-cert href="certificates/nasa-open-science-essentials.pdf" data-why="I completed NASA’s course on sharing science openly."><img src="img/thumb-nasa-open-science-essentials.webp" width="420" height="325" alt=""><b>NASA Open Science Essentials</b> <span class="from">NASA Science Mission Directorate<i>, November 2026</i></span></a></li>
+        <li><a data-cert href="certificates/google-it-support.pdf" data-why="6 courses on networks, systems and security." data-verify="https://coursera.org/verify/professional-cert/UW8LXQNR2V50"><img src="img/thumb-google-it-support.webp" width="420" height="325" alt=""><b>Google IT Support</b> <span class="from">Google<i>, June 2026</i></span></a></li>
+        <li><a data-cert href="certificates/google-cybersecurity.pdf" data-why="9 courses on Linux, network security and finding threats." data-verify="https://coursera.org/verify/professional-cert/CL7K9UDR2KYM"><img src="img/thumb-google-cybersecurity.webp" width="420" height="325" alt=""><b>Google Cybersecurity</b> <span class="from">Google<i>, June 2026</i></span></a></li>
+        <li><a data-cert href="certificates/google-data-analytics.pdf" data-why="9 courses with SQL, Tableau and Python." data-verify="https://coursera.org/verify/professional-cert/CZQ62X3Y6R1W"><img src="img/thumb-google-data-analytics.webp" width="420" height="325" alt=""><b>Google Data Analytics</b> <span class="from">Google<i>, June 2026</i></span></a></li>
+        <li><a data-cert href="certificates/google-advanced-data-analytics.pdf" data-why="7 courses on statistics and machine learning." data-verify="https://coursera.org/verify/professional-cert/2YSZ15JANGJJ"><img src="img/thumb-google-advanced-data-analytics.webp" width="420" height="325" alt=""><b>Google Advanced Data Analytics</b> <span class="from">Google<i>, June 2026</i></span></a></li>
+        <li><a data-cert href="certificates/harvard-crimson-case-competition-2026.pdf" data-why="A global competition. I took part and mentored young adults."><img src="img/thumb-harvard-crimson-case-competition-2026.webp" width="420" height="325" alt=""><b>Harvard Crimson Case Competition</b> <span class="from">The Harvard Crimson<i>, 2026</i></span></a></li>
+        <li><a data-cert href="certificates/harvard-law-zero-l.pdf" data-why="The foundations of U.S. law."><img src="img/thumb-harvard-law-zero-l.webp" width="420" height="325" alt=""><b>Harvard Law <span class="nb">Zero-L</span></b> <span class="from">Harvard Law School Online<i>, July 2025</i></span></a></li>
+        <li><a data-cert href="certificates/harvard-title-ix-training.pdf" data-why="For a safe and fair place to work and study."><img src="img/thumb-harvard-title-ix-training.webp" width="420" height="325" alt=""><b>Harvard Title IX</b> <span class="from">Harvard University<i>, December 2025</i></span></a></li>
+        <li><a data-cert href="certificates/harvard-mental-well-being.pdf" data-why="For the well-being of the people around me."><img src="img/thumb-harvard-mental-well-being.webp" width="420" height="325" alt=""><b>Harvard Mental Well-Being</b> <span class="from">Harvard University<i>, December 2025</i></span></a></li>
+        <li><a data-cert href="certificates/servsafe-alcohol.pdf" data-why="For serving guests responsibly."><img src="img/thumb-servsafe-alcohol.webp" width="420" height="325" alt=""><b>ServSafe Alcohol</b> <span class="from">National Restaurant Association<i>, Valid until January 2027</i></span></a></li>
+        <li><a data-cert href="certificates/food-service-employee.pdf" data-why="For handling food safely."><img src="img/thumb-food-service-employee.webp" width="420" height="325" alt=""><b>Food Service Employee</b> <span class="from">Lexington-Fayette County Health Department<i>, Valid until January 2027</i></span></a></li>
+      </ul>
+    </div>
+  </section>
+  <section class="stop dawn" id="basic-life-support" data-shot="life" data-tone="night">
     <div class="text">
       <h2>Certified in Basic Life Support</h2>
       <p class="when">American Heart Association<br>Renew by June 2027</p>
-      <p>I completed the knowledge and <span class="nb">hands-on</span> skills evaluations for CPR and AED.</p>
-      <p class="acts"><a class="plain" data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/aha-basic-life-support.pdf">See the certificate</a></p>
+      <p>I’m trained to give CPR and use an AED. I completed both the knowledge and the <span class="nb">hands-on</span> skills evaluation. When I alert a code team, I understand the care that follows.</p>
+      <div id="cpr">
+        <p>CPR requires 100 to 120 compressions a minute. Try to hold that pace.</p>
+        <div class="pace" aria-hidden="true"><i></i></div>
+        <p class="rate" aria-live="polite"><b>Your turn</b> <span>Push to the beat.</span></p>
+        <p class="acts"><button type="button" class="go" id="push">Push</button><a class="link" data-cert href="certificates/aha-basic-life-support.pdf">See the certificate</a></p>
+      </div>
     </div>
   </section>
-  <section class="stop" id="developer-groups" data-shot="nose" data-tone="day">
+  <section class="stop dawn" id="developer-groups" data-shot="nose" data-tone="night">
     <div class="text">
       <h2>Google Developer Groups Founder</h2>
-      <p class="when">Founder, Google Developer Groups on Campus<br>Harvard University, August 2026 to May 2027</p>
-      <ul class="facts">
-        <li>I started a campus community where students learn by building with real tools.</li>
-        <li>My <span class="nb">hands-on</span> workshops have taught 15+ students Flutter, Firebase and Google Cloud, and 90% of their projects are live online.</li>
+      <p class="when">Harvard University, August 2026 to May 2027</p>
+      <ul class="rows two" id="crew">
+        <li class="on"><button type="button" aria-expanded="true">A Community I Founded</button><div><p>I started this chapter of Google Developer Groups on Campus so students can learn by building.</p><p class="proof">Fifteen rockets, one for each of the first students.</p></div></li>
+        <li><button type="button" aria-expanded="false">90-Minute Workshops</button><div><p>I plan and teach hands-on sessions in Flutter, Firebase and Google Cloud.</p><p class="proof">15+ students trained so far.</p></div></li>
+        <li><button type="button" aria-expanded="false">90% of the Apps Are Live</button><div><p>Nine out of ten apps built in my workshops are online.</p><p class="proof"><a href="#google-developer-groups">See launch night</a></p></div></li>
+        <li><button type="button" aria-expanded="false">Case Competition Mentor</button><div><p>I mentored young adults at The Harvard Crimson’s Global Case Competition.</p><p class="proof">December 2026. Recognized for analytical thinking and creative problem-solving.</p></div></li>
       </ul>
-      <h3>Participant and mentor, Global Case Competition</h3>
-      <p class="when">The Harvard Crimson, December 2026</p>
-      <p>I coached young adults on developing their ideas and solving problems.</p>
+      <p class="acts"><a class="tagband" href="#reasons" data-ask="6">Clear Communication</a></p>
     </div>
   </section>
-  <section class="stop" id="education" data-shot="school" data-tone="day">
+</article>
+
+<article class="page" id="education">
+  <section class="stop world" data-shot="river" data-tone="night">
     <div class="text">
-      <h2>Education</h2>
-      <h3>Harvard Extension School</h3>
-      <p class="when">Bachelor of Liberal Arts, Business Administration<br>January 2026 to May 2030 (expected), honor roll</p>
-      <h3>Harvard Law School Online</h3>
-      <p class="when">Zero-L, foundations of U.S. law, July 2025<br><a data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/harvard-law-zero-l.pdf">See the certificate</a></p>
-      <h3>University of Arizona Global Campus</h3>
-      <p class="when">Associate in Business Administration<br>January to December 2027 (expected)</p>
-      <h3>North Hardin High School</h3>
-      <p class="when">Honors Diploma, Summa Cum Laude, April 2019</p>
+      <h1>Harvard student, hospital operator</h1>
+      <p class="lead">I study business administration while I work in a hospital. Select a school to see the details.</p>
+      <ul class="rows two" id="schools">
+        <li class="on" data-book="2"><button type="button" aria-expanded="true">Harvard Extension School</button>
+          <div><p>Bachelor of Liberal Arts, Business Administration</p><p class="proof">January 2026 to May 2030 (expected), honor roll</p></div></li>
+        <li data-book="1"><button type="button" aria-expanded="false">Harvard Law School Online</button>
+          <div><p>Zero-L, the foundations of U.S. law, July 2025. <a data-cert href="certificates/harvard-law-zero-l.pdf">See the certificate</a></p><p class="proof">Business Law Section member of the American Bar Association since August 2022</p></div></li>
+        <li data-book="3"><button type="button" aria-expanded="false">University of Arizona Global Campus</button>
+          <div><p>Associate in Business Administration</p><p class="proof">January to December 2027 (expected)</p></div></li>
+        <li data-book="0"><button type="button" aria-expanded="false">North Hardin High School</button>
+          <div><p>Honors Diploma, Summa Cum Laude</p><p class="proof">April 2019</p></div></li>
+      </ul>
     </div>
   </section>
-  <section class="stop" id="skills" data-shot="engines" data-tone="night">
+  <section class="stop world big" id="skills" data-shot="skills" data-tone="night">
     <div class="text">
-      <h2>Skills</h2>
-      <dl>
-        <div><dt>Hospital</dt><dd>Switchboard, alarm monitoring, emergency code response</dd></div>
-        <div><dt>People</dt><dd>Workshop delivery, mentoring</dd></div>
-        <div><dt>IT and security</dt><dd>Networking, Linux, system administration, SIEM tools, intrusion detection</dd></div>
-        <div><dt>Data</dt><dd>SQL, Python, Tableau, spreadsheets, statistics, regression analysis, predictive modeling</dd></div>
-        <div><dt>AI and cloud</dt><dd>Google Cloud, Firebase, Cloudflare Workers, NVIDIA NGC, NemoClaw</dd></div>
-        <div><dt>Web and apps</dt><dd>JavaScript, HTML, CSS, Flutter, Git</dd></div>
-      </dl>
-    </div>
-  </section>
-  <section class="stop" id="music" data-shot="music" data-tone="night">
-    <div class="text">
-      <h2>Music and memberships</h2>
-      <h3>Saxophone in two famous parades</h3>
-      <p class="when">Macy’s Thanksgiving Day Parade in New York, 2015<br>Walt Disney World Parade in Florida, 2016</p>
-      <h3>All Distinguished ratings</h3>
-      <p class="when">Kentucky Music Educators Association, for saxophone, clarinet and drumline</p>
-      <h3>Business Law Section member</h3>
-      <p class="when">American Bar Association, August 2022 to present</p>
-      <h3>IMTS Smartforce Student Summit</h3>
-      <p class="when">Chicago. I tried advanced manufacturing tools and the VR welding and racing simulators.</p>
+      <h2>Professional skills</h2>
+      <p class="when">Mission control. Select a screen to see it in action.</p>
+      <ul class="rows" id="groups">
+        <li class="on"><button type="button" aria-expanded="true">Hospital</button>
+          <div><p><span>Switchboard</span>, <span>Alarm monitoring</span>, <span>Emergency code response</span></p><p class="proof">Used on every shift at CommonSpirit Health. <a href="#try-my-job">Try the switchboard</a></p></div></li>
+        <li><button type="button" aria-expanded="false">People</button>
+          <div><p><span>Workshop delivery</span>, <span>Mentoring</span></p><p class="proof">I teach 90-minute workshops and mentored young adults at the Global Case Competition. <a href="#google-developer-groups">See launch night</a></p></div></li>
+        <li><button type="button" aria-expanded="false">IT and security</button>
+          <div><p><span>Networking</span>, <span>Linux</span>, <span>System administration</span>, <span>SIEM tools</span>, <span>Intrusion detection</span></p><p class="proof">Supported by two Google Career Certificates. <a data-cert href="certificates/google-it-support.pdf">IT Support</a> <a data-cert href="certificates/google-cybersecurity.pdf">Cybersecurity</a></p></div></li>
+        <li><button type="button" aria-expanded="false">Data</button>
+          <div><p><span>SQL</span>, <span>Python</span>, <span>Tableau</span>, <span>Spreadsheets</span>, <span>Statistics</span>, <span>Regression analysis</span>, <span>Predictive modeling</span></p><p class="proof">Supported by two Google Career Certificates. <a data-cert href="certificates/google-data-analytics.pdf">Data Analytics</a> <a data-cert href="certificates/google-advanced-data-analytics.pdf">Advanced Data Analytics</a></p></div></li>
+        <li><button type="button" aria-expanded="false">AI and cloud</button>
+          <div><p><span>Google Cloud</span>, <span>Firebase</span>, <span>Cloudflare Workers</span>, <span>NVIDIA NGC</span>, <span>NemoClaw</span></p><p class="proof">I run AI workloads on NVIDIA GPUs and add security controls to AI agents. <a href="#gpu-cloud">See the GPU city</a></p></div></li>
+        <li><button type="button" aria-expanded="false">Web and apps</button>
+          <div><p><span>JavaScript</span>, <span>HTML</span>, <span>CSS</span>, <span>Flutter</span>, <span>Git</span></p><p class="proof">Used to build a Mars simulation and two restaurant websites. <a href="#projects">See my projects</a></p></div></li>
+      </ul>
     </div>
   </section>
 </article>
@@ -198,43 +254,139 @@
 <article class="page" id="projects">
   <section class="stop top" data-shot="fleet" data-tone="night">
     <div class="text wide">
-      <h1>Projects</h1>
-      <p class="lead">Each window carries one thing I built. Pick one, or scroll to visit them all.</p>
+      <h1>My projects</h1>
+      <p class="lead">I designed, built or lead each one.<br>Select a project to step inside.</p>
     </div>
   </section>
-  <section class="stop world" id="wall-life" data-shot="mars" data-tone="night">
+  <section class="stop world" id="wall-life" data-shot="mars" data-wow="Start a Meteor Shower" data-tone="night">
     <div class="text">
       <h2>Wall-Life</h2>
       <p class="when">NASA Space Apps Challenge, November 2026</p>
-      <p>A 3D life simulation of a family on Mars, made for the hackathon’s Space Mission Design Game challenge. I built all of it solo with 18 datasets from five space agencies.</p>
+      <p>A 3D simulation of settling Mars. Players land with one solar array and twelve days of air, then raise a family and build a town. I designed and built it alone, using 18 datasets from five space agencies. NASA recognition: <a data-cert href="certificates/nasa-space-apps-challenge-2026.pdf">Galactic Problem Solver</a>.</p>
       <a class="peek" href="https://walllifegame.com/"><video src="clips/site-mars.mp4" poster="img/site-mars.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Wall-Life being played: a town builds itself on Mars, a buggy race, two friends talking, fireworks and a flight through asteroids"></video></a>
-      <p class="acts"><a class="plain" href="https://walllifegame.com/">Play Wall-Life</a><a class="link" href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project">NASA entry</a><a class="link" href="https://github.com/AchillesThe300/NASA-Wall-Life">Source code</a><a class="link" href="https://walllifegame.com/about.html#data">18 datasets</a></p>
+      <p class="acts"><a class="play" href="https://walllifegame.com/"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1.6v16.8a1 1 0 0 0 1.5.9l13.6-8.4a1 1 0 0 0 0-1.8L3.5.7A1 1 0 0 0 2 1.6z" fill="currentColor"/></svg>Play it free</a><a class="link" href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project">NASA entry</a><a class="link" href="https://github.com/AchillesThe300/NASA-Wall-Life">Source code</a><a class="link" href="https://walllifegame.com/about.html#data">18 datasets</a></p>
     </div>
   </section>
-  <section class="stop world" id="pho-saigon" data-shot="pho" data-tone="night">
+  <section class="stop world" id="pho-saigon" data-shot="pho" data-wow="Release the Lanterns" data-tone="night">
     <div class="text">
       <h2>Pho Saigon</h2>
       <p class="when">Restaurant website, January 2027</p>
-      <p>Guests walk down a 3D Saigon street that turns to day, dusk or night with Lexington’s clock. The site speaks English, Vietnamese, Spanish and French.</p>
+      <p>A restaurant website set on a 3D Saigon street that follows the local time of day. Customers order pickup or delivery in English, Vietnamese, Spanish or French, so more families feel welcome.</p>
       <a class="peek" href="https://achillesthe300.github.io/Pho-Saigon-Website/"><video src="clips/site-pho.mp4" poster="img/site-pho.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="The Pho Saigon website: a 3D street by day, a bowl of pho being built, and the same street at night"></video></a>
       <p class="acts"><a class="plain" href="https://achillesthe300.github.io/Pho-Saigon-Website/">Open Pho Saigon</a><a class="link" href="https://github.com/AchillesThe300/Pho-Saigon-Website">See the code</a></p>
     </div>
   </section>
-  <section class="stop world" id="golden-wok" data-shot="wok" data-tone="night">
+  <section class="stop world" id="golden-wok" data-shot="wok" data-wow="Make It Breathe Fire" data-tone="night">
     <div class="text">
       <h2>Golden Wok</h2>
       <p class="when">Restaurant website, December 2026</p>
-      <p>Customers order pickup or delivery online, see live open hours and ask an AI chat assistant. The site speaks English, Chinese, Spanish and French.</p>
+      <p>Customers order and schedule pickup or delivery, check live opening hours and get answers from a built-in AI chat assistant, in English, Chinese, Spanish or French.</p>
       <a class="peek" href="https://achillesthe300.github.io/Golden-Wok-Website/"><video src="clips/site-wok.mp4" poster="img/site-wok.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="The Golden Wok website: lanterns and fireworks, a fortune cookie, and a wok tossing noodles over a fire"></video></a>
       <p class="acts"><a class="plain" href="https://achillesthe300.github.io/Golden-Wok-Website/">Open Golden Wok</a><a class="link" href="https://github.com/AchillesThe300/Golden-Wok-Website">See the code</a></p>
     </div>
   </section>
   <section class="stop world" id="gpu-cloud" data-shot="gpu" data-tone="night">
     <div class="text">
-      <h2>GPU cloud and AI agents</h2>
+      <h2>GPU Cloud and AI agents</h2>
       <p class="when">NVIDIA 6G Developer Program, July 2026 to present</p>
-      <p>I run GPU workloads from NVIDIA NGC containers on cloud machines with L4 GPUs, and work with NemoClaw, an <span class="nb">open-source</span> stack that adds privacy and security controls to AI agents.</p>
-      <p class="acts"><a class="plain" href="#contact">Contact me</a></p>
+      <p>I run AI workloads on NVIDIA hardware and apply privacy and security controls. Select a part to see what it does.</p>
+      <ul class="rows three" id="chip">
+        <li class="on"><button type="button" aria-expanded="true">NGC Containers</button><div><p>My GPU workloads run from NVIDIA NGC containers.</p></div></li>
+        <li><button type="button" aria-expanded="false">L4 GPUs</button><div><p>The work runs on cloud machines with NVIDIA L4 GPUs.</p></div></li>
+        <li><button type="button" aria-expanded="false">NemoClaw</button><div><p>I work with this <span class="nb">open-source</span> stack, which adds privacy and security controls to AI agents.</p></div></li>
+      </ul>
+      <p class="acts"><a class="plain" href="resumes/David-Juni-NVIDIA-Resume.pdf" download>NVIDIA resume</a><a class="tagband" href="#reasons" data-ask="5">Privacy and Security</a></p>
+    </div>
+  </section>
+  <section class="stop world" id="google-developer-groups" data-shot="google" data-tone="night">
+    <div class="text">
+      <h2>Google Developer Groups on Campus</h2>
+      <p class="when">Founder, Harvard University, August 2026 to May 2027</p>
+      <p>I founded this chapter so students can learn by building with professional tools. My 90-minute workshops have introduced 15+ students to Flutter, Firebase and Google Cloud, and 90% of the apps built in them are live online.</p>
+      <p id="sky-count" aria-live="polite">Each launch here stands for an app a student has put online.</p>
+      <p class="acts"><button type="button" class="plain" id="launch">Launch an App</button><a class="link" href="#developer-groups">See my role</a></p>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="music">
+  <section class="stop world" data-shot="music" data-tone="night">
+    <div class="text">
+      <h1>Trusted to perform live for millions</h1>
+      <p class="lead">State judges gave me their highest rating on saxophone, clarinet and drumline. In one season, my high school band won its class at Bands of America and marched for 50 million TV viewers at Macy’s.</p>
+      <ul class="tickets">
+        <li><a href="#new-york"><i>2015</i><span><b>Macy’s Thanksgiving Day Parade</b>1 of 10 bands, from 175+ applicants</span></a></li>
+        <li><a href="#bands-of-america"><i>1st</i><span><b>Bands of America</b>Class winner, then 3 national semifinals</span></a></li>
+        <li><a href="#florida"><i>2016</i><span><b>Walt Disney World Parade</b>Selected by audition</span></a></li>
+        <li><a href="#ratings"><i>Top</i><span><b>All Distinguished Ratings</b>Kentucky’s highest, on 3 instruments</span></a></li>
+      </ul>
+      <p class="acts"><button class="plain" type="button" id="band">Play the whole band</button><span class="soft">or click any player</span></p>
+    </div>
+  </section>
+  <section class="stop world short" id="new-york" data-shot="newyork" data-wow="Drop the Confetti" data-tone="night">
+    <div class="text">
+      <h2>Macy’s Thanksgiving Day Parade</h2>
+      <p class="when">November 26, 2015. Saxophone, North Hardin High School Marching Band.</p>
+      <div class="route" id="route">
+        <svg viewBox="0 0 120 196" width="120" height="196" aria-hidden="true"><path class="park" d="M38 10h58v78H38z"/><path class="way" d="M28 10v84h40v88"/><path class="done" d="M28 10v84h40v88" pathLength="1"/><circle class="me" r="9" cx="28" cy="10"/><text x="67" y="46">Central</text><text x="67" y="62">Park</text><text x="78" y="187">Macy’s</text></svg>
+        <ol>
+          <li class="on"><b>1 of 10</b><i>77th Street</i><span>Macy’s chose 10 marching bands from more than 175 applicants. It was the first time our school had applied.</span></li>
+          <li><b>210</b><i>Columbus Circle</i><span>We were 210 members, preparing since July. Our community donated $100,000 to send us to New York.</span></li>
+          <li><b>3.5 Million</b><i>Sixth Avenue</i><span>That many spectators line a route of more than two miles. A live performance allows no second try.</span></li>
+          <li><b>50 Million</b><i>Herald Square</i><span>We played “I’ll Be Home for Christmas” at Herald Square, for more than 50 million TV viewers.</span></li>
+        </ol>
+      </div>
+      <p class="acts"><button type="button" class="plain" id="march">Keep Marching</button><a class="tagband" href="#reasons" data-ask="0">Calm Under Pressure</a></p>
+    </div>
+  </section>
+  <section class="stop world short" id="bands-of-america" data-shot="boa" data-tone="night">
+    <div class="text">
+      <h2>First in class at Bands of America</h2>
+      <p class="when">Dayton Regional Championship, 2015</p>
+      <p><span class="roomy">Bands of America runs the national high school marching band championships. </span>In the same season as Macy’s, our band won Class AA, placed third overall and took every class award.</p>
+      <ul class="medals" id="medals">
+        <li><b>Outstanding</b>Music Performance</li><li><b>Outstanding</b>Visual Performance</li><li><b>Outstanding</b>General Effect</li>
+      </ul>
+      <p>One missed step shows in a band of 210. I hold my hospital work to the same standard.</p>
+      <p class="acts"><a class="plain" href="#grand-nationals">Next: Grand Nationals</a></p>
+    </div>
+  </section>
+  <section class="stop world short" id="grand-nationals" data-shot="nationals" data-tone="night">
+    <div class="text">
+      <h2>Three straight national semifinals</h2>
+      <p class="when">Bands of America Grand Nationals, Indianapolis</p>
+      <ul class="medals years" id="years">
+        <li><button type="button" aria-pressed="true"><b>2016</b>3rd in Class AA</button></li><li><button type="button" aria-pressed="false"><b>2017</b>2nd in Class AA</button></li><li><button type="button" aria-pressed="false"><b>2018</b>3rd in Class AA</button></li>
+      </ul>
+      <div class="said" id="said" aria-live="polite">
+        <p class="on">Our first of three national semifinals in a row, at Lucas Oil Stadium, home of the Indianapolis Colts.</p>
+        <p>Our best year. We also won Class AA at the Clarksville Regional and took every class award there.</p>
+        <p>My senior season. We ended it in the national semifinals once more.</p>
+      </div>
+      <p><b>2nd in Kentucky, 4 years in a row.</b> We placed second in the Class 5A state finals every year from 2015 to 2018. Employers get that consistency from me on every shift.</p>
+      <p class="acts"><a class="plain" href="#florida">Next: Walt Disney World</a></p>
+    </div>
+  </section>
+  <section class="stop world short" id="florida" data-shot="florida" data-wow="Light the Fireworks" data-tone="night">
+    <div class="text">
+      <h2>Walt Disney World Parade</h2>
+      <p class="when">Florida, 2016. Saxophone, North Hardin High School Marching Band.</p>
+      <p>Walt Disney World selects its guest bands by audition. Ours was accepted, and the year after New York we performed for its guests.</p>
+      <p>Guests there expect every detail to be right. So do patients and families. I arrive prepared, on time, and ready to make each person feel welcome.</p>
+      <p class="acts"><a class="plain" href="#ratings">See my ratings</a><a class="tagband" href="#reasons" data-ask="7">Teamwork</a></p>
+    </div>
+  </section>
+  <section class="stop world short" id="ratings" data-shot="ratings" data-tone="night">
+    <div class="text">
+      <h2>Kentucky’s highest rating, three times</h2>
+      <p class="when">Kentucky Music Educators Association (KMEA)</p>
+      <p>State judges score each performance on a four-step scale. Distinguished is the top step, and I earned it on all three of my instruments. Press one to hear it.</p>
+      <ul class="judges" id="judges">
+        <li><button type="button" data-plays="sax">Saxophone<b>Distinguished</b></button></li>
+        <li><button type="button" data-plays="clarinet">Clarinet<b>Distinguished</b></button></li>
+        <li><button type="button" data-plays="snare">Drumline<b>Distinguished</b></button></li>
+      </ul>
+      <p class="acts"><a class="plain" href="#contact">Contact me</a><a class="link" href="resumes/David-Juni-Hospital-Resume.pdf" download>Hospital resume</a></p>
     </div>
   </section>
 </article>
@@ -242,13 +394,56 @@
 <article class="page" id="contact">
   <section class="stop" data-shot="contact" data-tone="night">
     <div class="text">
-      <h1>Open to healthcare jobs</h1>
-      <p class="lead">I’m in Cambridge, Massachusetts<span id="clock"></span>.</p>
-      <p class="acts resumes"><a class="go" href="resumes/David-Juni-Hospital-Resume.pdf" download>Hospital resume</a><a class="plain" href="resumes/David-Juni-Google-Resume.pdf" download>Google resume</a><a class="plain" href="resumes/David-Juni-NVIDIA-Resume.pdf" download>NVIDIA resume</a><a class="plain" href="resumes/David-Juni-Spotify-Resume.pdf" download>Spotify resume</a></p>
-      <p class="mail"><a href="mailto:David.Juni.Works@outlook.com">David.Juni.Works@outlook.com</a> <a href="tel:+15074978076">(507) 497-8076</a> <button type="button" id="copy">Copy email</button></p>
-      <p class="acts"><a class="link" href="https://www.linkedin.com/in/davidjuni">LinkedIn</a><a class="link" href="https://github.com/AchillesThe300">GitHub</a></p>
+      <h1 data-for="{name}, your call is next">Your call is next</h1>
+      <p class="lead">I answer 50+ hospital calls a day, and I’m ready for my next healthcare role. I’m in Cambridge, Massachusetts<span id="clock"></span>.</p>
+      <p class="acts first"><a class="go" href="tel:+15074978076"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02z"/></svg>(507) 497-8076</a><a class="plain" href="#invite">Invite me to interview</a></p>
+      <div id="menu">
+        <div id="answer" aria-live="polite"><p>Short on time? Press a number, here or on the phone, and I’ll answer.</p></div>
+        <div id="keys">
+          <button type="button" data-key="1" aria-pressed="false" data-line="50+ calls a day"><b>1</b>Hospital Work</button><button type="button" data-key="2" aria-pressed="false" data-line="And code teams"><b>2</b>Alarms</button><button type="button" data-key="3" aria-pressed="false" data-line="Certified to June 2027"><b>3</b>CPR and AED</button>
+          <button type="button" data-key="4" aria-pressed="false" data-line="Harvard Extension School"><b>4</b>Education</button><button type="button" data-key="5" aria-pressed="false" data-line="4 Google certificates"><b>5</b>Computer Skills</button><button type="button" data-key="6" aria-pressed="false" data-line="50 million TV viewers"><b>6</b>Live Events</button>
+          <button type="button" data-key="7" aria-pressed="false" data-line="Galactic Problem Solver"><b>7</b>NASA Project</button><button type="button" data-key="8" aria-pressed="false" data-line="15+ students taught"><b>8</b>Teaching</button><button type="button" data-key="9" aria-pressed="false" data-line="Cambridge, MA"><b>9</b>Location</button>
+        </div>
+      </div>
+      <template id="say-1"><p>I’m a Communication Operator at CommonSpirit Health. I connect patients, families, nurses and doctors to the right person. <a href="#operator">See my work</a></p></template>
+      <template id="say-2"><p>I monitor security and medical alarms, and I alert the correct code team as soon as one sounds. <a href="#shift">See my shift</a></p></template>
+      <template id="say-3"><p>I’m certified in Basic Life Support by the American Heart Association, after a knowledge test and a hands-on test. <a href="#basic-life-support">Try the pace</a></p></template>
+      <template id="say-4"><p>I study business administration at Harvard Extension School and I’m on the honor roll. <a href="#education">See my schools</a></p></template>
+      <template id="say-5"><p>I hold Google certificates in IT support, cybersecurity and data analytics, so new systems don’t slow me down. <a href="#skills">See my skills</a></p></template>
+      <template id="say-6"><p>I performed live for 50 million TV viewers at Macy’s parade. My band was 1 of 10 chosen from 175+ applicants. <a href="#new-york">See the parade</a></p></template>
+      <template id="say-7"><p>I built a Mars simulation alone for the NASA Space Apps Challenge, with 18 datasets from five space agencies. <a href="#wall-life">See Wall-Life</a></p></template>
+      <template id="say-8"><p>I founded a Google program at Harvard and teach 90-minute workshops. 90% of the apps built there are live. <a href="#developer-groups">See the program</a></p></template>
+      <template id="say-9"><p>I live in Cambridge, Massachusetts, close to Boston’s hospitals. <a href="#invite">Invite me to interview</a></p></template>
     </div>
-    <p class="cue credit">Earth pictures: NASA</p>
+  </section>
+  <section class="stop" id="invite" data-shot="invite" data-tone="night">
+    <div id="letter" class="lean"><div class="sheet"><img src="img/stamp-rocket.webp" alt="" width="240" height="288" loading="lazy"><p class="to">To <b>David.Juni.Works@outlook.com</b></p><p class="subject" id="letter-subject"></p><div id="letter-body"></div></div></div>
+    <div class="text">
+      <h2>Invite me to interview</h2>
+      <p>Choose what suits you. The letter writes itself.</p>
+      <form id="invite-form" autocomplete="off">
+        <fieldset class="picks"><legend>How</legend><label><input type="radio" name="how" value="phone" checked><span>Phone</span></label><label><input type="radio" name="how" value="video"><span>Video</span></label><label><input type="radio" name="how" value="in-person"><span>In Person</span></label></fieldset>
+        <fieldset class="picks" id="days"><legend>Day</legend></fieldset>
+        <fieldset class="picks"><legend>Time</legend><label><input type="radio" name="time" value="morning" checked><span>Morning</span></label><label><input type="radio" name="time" value="afternoon"><span>Afternoon</span></label></fieldset>
+        <div class="blanks"><label>Your name<input name="who" maxlength="40"></label><label>Hospital<input name="place" maxlength="40"></label><label>Role<input name="role" maxlength="40"></label></div>
+      </form>
+      <p class="acts"><a class="go" id="send" href="mailto:David.Juni.Works@outlook.com">Open in my email</a><button type="button" class="plain" id="copy">Copy letter</button></p>
+      <p class="small">This opens your own email app. You check the letter and send it.</p>
+    </div>
+  </section>
+  <section class="stop" id="my-resumes" data-shot="farewell" data-tone="night">
+    <div class="text wide">
+      <h2>Take my resume with you</h2>
+      <p>Four versions, each made for a different reader. Select one to download the PDF.</p>
+      <ul id="sheets">
+        <li><a href="resumes/David-Juni-Hospital-Resume.pdf" download><img src="img/resume-hospital.webp" alt="" width="680" height="880" loading="lazy"><b>Hospital Resume</b><span>For healthcare teams</span></a></li>
+        <li><a href="resumes/David-Juni-Google-Resume.pdf" download><img src="img/resume-google.webp" alt="" width="680" height="880" loading="lazy"><b>Google Resume</b><span>For data and cloud teams</span></a></li>
+        <li><a href="resumes/David-Juni-NVIDIA-Resume.pdf" download><img src="img/resume-nvidia.webp" alt="" width="680" height="880" loading="lazy"><b>NVIDIA Resume</b><span>For AI teams</span></a></li>
+        <li><a href="resumes/David-Juni-Spotify-Resume.pdf" download><img src="img/resume-spotify.webp" alt="" width="680" height="880" loading="lazy"><b>Spotify Resume</b><span>For creative teams</span></a></li>
+      </ul>
+      <div id="card-row"><a id="card" class="lean" href="david-juni.vcf" download aria-label="Save my contact to your phone"><span class="face"><b>David Juni</b><i>Communication Operator</i><span>(507) 497-8076</span><span>David.Juni.Works@outlook.com</span><em>Save my contact</em></span></a>
+      <p class="acts last"><a class="link" href="https://www.linkedin.com/in/davidjuni">LinkedIn</a><a class="link" href="https://github.com/AchillesThe300">GitHub</a><span class="credit">Earth pictures: NASA</span></p></div>
+    </div>
   </section>
 </article>
 
@@ -259,6 +454,11 @@
   <div class="about"><div><h2 id="paper-name"></h2><p id="paper-from"></p></div>
     <p class="acts"><a class="link" id="paper-pdf">Original PDF</a><a class="link" id="paper-check">Verify on Coursera</a></p>
     <p class="turn"><button type="button" id="paper-back">Previous</button><button type="button" id="paper-next">Next</button><button type="button" id="paper-close">Close</button></p></div>
+</dialog>
+<dialog id="album" aria-labelledby="album-name">
+  <div class="shot"></div>
+  <div class="about"><div><h2 id="album-name"></h2><p id="album-say" aria-live="polite"></p></div>
+    <p class="turn"><button type="button" id="album-back">Previous</button><button type="button" id="album-next">Next</button><button type="button" id="album-close">Close</button></p></div>
 </dialog>
 <script type="module" src="main.js"></script>
 </body>
