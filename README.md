@@ -31,7 +31,7 @@
 
 Business administration student at **Harvard Extension School** who combines **hospital operations**, **data analytics** and **GPU cloud** work.<br/>
 I build web apps, lead a Google developer community and completed a NASA hackathon project solo.<br/>
-<sub>Lexington, Kentucky</sub>
+<sub>Cambridge, Massachusetts</sub>
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/stage/now-playing-v3-phone.svg" /><img src="./assets/stage/now-playing-v3.svg" alt="Now playing: Communication Operator at CommonSpirit Health; Founder of Google Developer Groups at Harvard; GPU Cloud and AI Agents in the NVIDIA 6G Developer Program; Bachelor of Liberal Arts at Harvard Extension School" width="100%" /></picture>
 
@@ -81,7 +81,7 @@ Lexington, KY &nbsp;•&nbsp; December 2026
 
 Built a restaurant website in **four languages**: English, Chinese, Spanish and French.
 
-Created **online ordering** with a menu, cart, pickup and delivery checkout, scheduling and live open hours.
+Created an **order builder** with a menu, cart, pickup and delivery checkout, scheduling and live open hours.
 
 Added an **AI chat assistant** using JavaScript, Cloudflare Workers and the Anthropic API.
 
@@ -108,7 +108,7 @@ Added an **AI chat assistant** using JavaScript, Cloudflare Workers and the Anth
 
 Designed and built a **3D life simulation** of a family on Mars that runs in a web browser. Get a job, make friends, raise children, build anywhere on the map, drive a rover and fly to **eight other worlds**.
 
-<a href="https://walllifegame.com/"><img src="https://raw.githubusercontent.com/AchillesThe300/NASA-Wall-Life/main/images/readme/preview.webp" alt="Moving preview: falling through the Martian sky, setting down a building, two people laughing, picking food in the greenhouse, driving the rover and flying through asteroids" width="78%" /></a>
+<a href="https://walllifegame.com/"><img src="./assets/stage/wall-life-preview.webp" alt="Moving preview: falling through the Martian sky, setting down a building, two people laughing, picking food in the greenhouse, driving the rover and flying through asteroids" width="78%" /></a>
 
 Combined **18 datasets** from **five space agencies**: NASA, ESA, JAXA, CSA and DLR.
 
