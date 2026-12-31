@@ -58,7 +58,7 @@ export function createSound() {
   return {
     get on() { return on; },
     toggle() { on = !on; if (on && !ctx) make(); if (on) ctx.resume(); out.gain.cancelScheduledValues(0); out.gain.setTargetAtTime(on ? .8 : 0, ctx.currentTime, on ? .5 : .12); if (!on) { clearTimeout(rest); rest = setTimeout(() => { if (!on) ctx.suspend(); }, 700); } mix(); return on; },
-    play(name) { if (!on || !ctx) return; if (name === 'ring') ring(); else blip(name === 'yes' ? [523, 784, 1047] : [220, 185], .05); },
+    play(name) { if (!on || !ctx) return; if (name === 'ring') ring(); else if (name === 'push') drum(true); else blip(name === 'yes' ? [523, 784, 1047] : [220, 185], .05); },
     // one player: 'sax', 'clarinet', 'snare' or 'bass', which note, and how long in seconds
     note(plays, n = 0, long = .5) {
       if (!ctx) { make(); out.gain.value = 0; } ctx.resume(); clearTimeout(rest); if (!on) rest = setTimeout(() => { if (!on) ctx.suspend(); }, 4000);

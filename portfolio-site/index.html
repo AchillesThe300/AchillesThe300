@@ -123,14 +123,17 @@
       <p class="acts"><button type="button" class="go">Answer the phone</button></p>
     </div>
   </section>
-  <section class="stop" id="hands-on" data-shot="field" data-tone="night">
-    <div class="text wide full">
+  <section class="stop world" id="hands-on" data-shot="hands" data-tone="night">
+    <div class="text">
       <h2>I learn with my hands</h2>
-      <ul class="panes four">
-        <li><span class="pane"><img src="img/me-artemis.webp" width="960" height="967" loading="lazy" alt="David beside the orange Orion crew survival suit at the Artemis III exhibit"></span><b>Artemis III and Orion</b><span class="tell">Up close with the suit made for NASA’s Moon crews.</span></li>
-        <li><span class="pane"><img src="img/me-imts.webp" width="900" height="900" loading="lazy" alt="David in front of the IMTS 100 years wall in Chicago"></span><b>IMTS Student Summit</b><span class="tell">One hundred years of manufacturing technology, in Chicago.</span></li>
-        <li><span class="pane"><video src="clips/me-welding.mp4" poster="img/me-welding.webp" width="540" height="604" muted loop playsinline preload="none" aria-label="David welding in virtual reality with a headset on"></video></span><b>VR welding</b><span class="tell">Practicing a weld on Lincoln Electric’s VRTEX simulator.</span></li>
-        <li><span class="pane"><video src="clips/me-racing.mp4" poster="img/me-racing.webp" width="540" height="604" muted loop playsinline preload="none" aria-label="David driving a racing simulator with three screens"></video></span><b>Racing simulator</b><span class="tell">Testing high-speed control at IMTS.</span></li>
+      <p>What I saw and tried at IMTS 2026 in Chicago. Pick one and it plays in the visor. <button type="button" class="inline" id="album-open">See them big</button></p>
+      <ul class="rows" id="seen">
+        <li class="on"><button type="button" aria-expanded="true">NASA Artemis III</button><div><p>Up close with the orange suit made for NASA’s Moon crews.</p><p class="proof">This one has my name on it.</p></div></li>
+        <li><button type="button" aria-expanded="false">Google AI</button><div><p>At Google’s wall for the next age of industry.</p><p class="proof">I founded a Google program with 15+ students. <a href="#google-developer-groups">See it</a></p></div></li>
+        <li><button type="button" aria-expanded="false">Virtual Welding</button><div><p>I welded in a virtual reality headset on Lincoln Electric’s trainer.</p><p class="proof">The screen above me shows the weld while I make it.</p></div></li>
+        <li><button type="button" aria-expanded="false">Racing Simulator</button><div><p>Three screens and a real racing wheel at the HEIDENHAIN booth.</p><p class="proof">Steady hands and quick eyes.</p></div></li>
+        <li><button type="button" aria-expanded="false">Rocket Fuel</button><div><p>Real samples of what goes into solid rocket fuel.</p><p class="proof">Aluminum powder, iron oxide and ammonium perchlorate.</p></div></li>
+        <li><button type="button" aria-expanded="false">Robots and 3D Printing</button><div><p>A small robot design, saved in line for the 3D printer.</p><p class="proof">I also stopped by FANUC’s and Makino’s booths.</p></div></li>
       </ul>
     </div>
   </section>
@@ -153,12 +156,17 @@
       </ul>
     </div>
   </section>
-  <section class="stop" data-shot="life" data-tone="day">
+  <section class="stop" id="basic-life-support" data-shot="life" data-tone="day">
     <div class="text">
       <h2>Certified in Basic Life Support</h2>
       <p class="when">American Heart Association<br>Renew by June 2027</p>
       <p>I’m trained to give CPR and use an AED. I completed both the knowledge and the <span class="nb">hands-on</span> skills evaluation.</p>
-      <p class="acts"><a class="plain" data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/aha-basic-life-support.pdf">See the certificate</a></p>
+      <div id="cpr">
+        <p>CPR needs 100 to 120 pushes a minute. Can you keep that pace?</p>
+        <div class="pace" aria-hidden="true"><i></i></div>
+        <p class="rate" aria-live="polite"><b>Your turn</b> <span>Push to the beat.</span></p>
+        <p class="acts"><button type="button" class="go" id="push">Push</button><a class="link" data-cert href="https://github.com/AchillesThe300/AchillesThe300/blob/main/certificates/aha-basic-life-support.pdf">See the certificate</a></p>
+      </div>
     </div>
   </section>
   <section class="stop" id="developer-groups" data-shot="nose" data-tone="day">
@@ -316,6 +324,11 @@
   <div class="about"><div><h2 id="paper-name"></h2><p id="paper-from"></p></div>
     <p class="acts"><a class="link" id="paper-pdf">Original PDF</a><a class="link" id="paper-check">Verify on Coursera</a></p>
     <p class="turn"><button type="button" id="paper-back">Previous</button><button type="button" id="paper-next">Next</button><button type="button" id="paper-close">Close</button></p></div>
+</dialog>
+<dialog id="album" aria-labelledby="album-name">
+  <div class="shot"></div>
+  <div class="about"><div><h2 id="album-name"></h2><p id="album-say" aria-live="polite"></p></div>
+    <p class="turn"><button type="button" id="album-back">Previous</button><button type="button" id="album-next">Next</button><button type="button" id="album-close">Close</button></p></div>
 </dialog>
 <script type="module" src="main.js"></script>
 </body>

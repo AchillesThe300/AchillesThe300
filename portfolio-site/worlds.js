@@ -3,6 +3,7 @@
 import * as T from './vendor/three/three.module.min.js';
 import { createParade } from './parade.js';
 import { createBooks } from './books.js';
+import { createVisor } from './visor.js';
 
 const rad = d => d * Math.PI / 180, mix = (a, b, t) => a + (b - a) * t;
 const ease = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
@@ -18,6 +19,7 @@ const PLACE = {
   google:{ file: 'campus', step: .9, zoom: 1.2, tip: 14, tallZoom: 1.75, tallTip: 4 },
   parade:{ file: 'street', step: .5, zoom: .92, tip: 7, tallZoom: 1.2, tallTip: 2 },
   river: { file: 'books', step: .9, zoom: .96, tip: 9, tallZoom: 1.3, tallTip: 9 },
+  orion: { file: 'orion', step: .16, zoom: .76, tip: 3.2, tallZoom: 1.12, tallTip: 4 },
   phone: { file: 'hospital', step: .16, zoom: .92, tip: 4, tallZoom: 1.14, tallTip: 7, steam: [[.70, -.44, -.92, .16, .28]] },
 };
 
@@ -155,6 +157,7 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
     // confetti, fireworks, and a band that plays when you click it
     parade: w => (w.play = createParade({ live, mesh, copies, quad, lights, small, still, shared, rnd })).parts,
     // a flock of books, and the light on the school you picked
+    orion: w => { w.play = createVisor({ live, mesh, lights, small, still, shared, rnd, draw }); w.play.calm(kept.orion ?? 0); return w.play.parts; },
     river: w => { w.play = createBooks({ live, mesh, copies, lights, small, still, shared, rnd }); if (kept.river >= 0) w.play.calm(kept.river); return w.play.parts; },
     // every app climbs into the night on its own trail, and drops sparks
     google: () => [launches(TRAILS), drift(TRAILS.flatMap(p => Array.from({ length: small ? 3 : 6 }, () => { const [x, y, z] = p[3]; return [[x, y, z], [x + span(-.5, .5), y - span(1.4, 3.2), z + span(-.4, .4)], [2., span(.6, 1.1), .25], span(.05, .11), span(.35, .7), rnd(), .05]; })))],
@@ -174,7 +177,7 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
       const raw = Uint8Array.from(atob(j.far), c => c.charCodeAt(0)), q = new Uint16Array(raw.buffer), pos = new Float32Array(j.w * j.h * 3), uv = new Float32Array(j.w * j.h * 2), idx = new Uint32Array((j.w - 1) * (j.h - 1) * 6);
       let k = 0; for (let y = 0; y < j.h; y++) for (let x = 0; x < j.w; x++) { const i = y * j.w + x, u = x / (j.w - 1), v = y / (j.h - 1), r = 1 / Math.max(q[i] / 65535 * j.most, 1 / 70), d = way(u, v, r); pos.set(d, i * 3); uv[i * 2] = u; uv[i * 2 + 1] = v; if (x < j.w - 1 && y < j.h - 1) { idx.set([i, i + j.w, i + 1, i + 1, i + j.w, i + j.w + 1], k); k += 6; } }
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(new T.BufferAttribute(idx, 1));
-      w.group.add(mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, uniforms: { ...shared, ...w.uniforms, warm: { value: { phone: .10, pho: .14, wok: .05, gpu: .34, mars: .24, google: .06, parade: .08, river: .06 }[name] } },
+      w.group.add(mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, uniforms: { ...shared, ...w.uniforms, warm: { value: { phone: .10, pho: .14, wok: .05, gpu: .34, mars: .24, google: .06, parade: .08, river: .06, orion: .06 }[name] } },
         vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
         fragmentShader: `${OPENING} varying vec2 u; uniform sampler2D map, near; uniform vec4 box; uniform float warm, sharp; void main(){ float r, w = opening(r); if (w < .002) discard; vec3 c = texture2D(map, u).rgb;
           vec2 q = (u - box.xy) / (box.zw - box.xy), k = smoothstep(vec2(0.), vec2(.05), q) * smoothstep(vec2(0.), vec2(.05), 1. - q); if (sharp * k.x * k.y > 0.) c = mix(c, texture2D(near, q).rgb, sharp * k.x * k.y);
@@ -205,7 +208,7 @@ export function createWorlds(renderer, { small, still, puffs, draw, guest }) {
     room(x, y) { const w = made.phone; if (!w?.group.visible || shared.show.value < .9) return -1; P.set(x * 2 - 1, 1 - y * 2, .5).unproject(camera).sub(camera.position); if (P.z > -.01) return -1; const t = (-13.2 - camera.position.z) / P.z, a = camera.position.x + P.x * t, b = camera.position.y + P.y * t; return ROOM.findIndex(([c, d]) => Math.abs(a - c) < 1.62 && Math.abs(b - d) < 1.36); },
     // the things you can click in a world (the band, the books): which one is under the pointer, which one gets the light, and which one goes
     thing(name, x, y) { const w = made[name]; return w?.play && w.group.visible && shared.show.value > .9 ? w.play.hit(x, y, camera) : -1; },
-    point(name, i) { made[name]?.play?.point(i); }, strike(name, i, quiet) { kept[name] = i; const p = made[name]?.play; if (!p) return; quiet && p.calm ? p.calm(i) : p.strike(i); draw(); if (still) setTimeout(draw, 1250); },
+    step: name => made[name]?.play?.step ?? 0, point(name, i) { made[name]?.play?.point(i); }, strike(name, i, quiet) { kept[name] = i; const p = made[name]?.play; if (!p) return; quiet && p.calm ? p.calm(i) : p.strike(i); draw(); if (still) setTimeout(draw, 1250); },
     call(i) { shared.pick.value = i; shared.sent.value = still ? 2 : shared.time.value; draw(); },      // light one line from the phone, or none with -1
     // main: the outside camera. ship: the rocket's place. inside: 0 outside the glass, 1 inside. eye: where to stand and look.
     // Answers how much of the screen the world covers: 0 nothing, 1 a part, 2 all of it.

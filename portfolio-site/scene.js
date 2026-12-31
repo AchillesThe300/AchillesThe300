@@ -8,6 +8,7 @@ import { createGlobes } from './globes.js';
 import { createOrbit } from './orbit.js';
 import { createWorlds } from './worlds.js';
 import { arcs, sunrise } from './arcs.js';
+import { createPulse } from './pulse.js';
 import { createSmoke, createCalls, createCertificates, createLife, createCrew, createCap } from './extras.js';
 
 const MID = 8.04;                                           // middle of the rocket, so it turns about its center
@@ -15,7 +16,7 @@ const BAY = { google: -4.87, gpu: -3.13, wok: -1.39, pho: .35, mars: 2.09, phone
 const HEART = [3, 11, 0];
 const rad = d => d * Math.PI / 180, mix = (a, b, t) => a + (b - a) * t;
 const ease = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-BAY.parade = BAY.pho; BAY.river = BAY.google;                  // these two have no room of their own on the rocket: you fly in through that window
+BAY.parade = BAY.pho; BAY.river = BAY.google; BAY.orion = BAY.gpu;                  // these have no room of their own on the rocket: you fly in through that window
 const bay = (name, roll) => [BAY[name] * Math.cos(rad(roll)), BAY[name] * Math.sin(rad(roll)), .3];
 
 // at: what the camera looks at. az, el: from which side and how high. w, h: how much must fit in view.
@@ -48,8 +49,7 @@ export const SHOTS = {
   noseTall: { at: [-.2, -2.3, 0], az: 14, el: -4, w: 13.4, h: 12.4, roll: 24, alt: 15, crew: 1 },
   school:   { at: [2.6, 3.7, 0], az: -20, el: 15, w: 6.2, h: 7, roll: 58, alt: 13, cap: 1 },
   certs:    { at: [0, -.1, 0], az: -8, el: 5, w: 9, h: 11.8, roll: 90, night: 1, alt: 66, earth: [10, -112, -150, 100], certs: 1 },
-  field:    { at: [-8.6, -7.3, 0], side: 'c', az: -14, el: 7, w: 40, h: 21, roll: 14, night: 1, alt: 62, earth: [6, -131, -150, 100] },
-  fieldTall: { at: [-1.25, -.45, 0], az: -30, el: 9, w: 15, h: 10, roll: 40, night: 1, alt: 62, earth: LOW },
+  hands:    { at: bay('orion', 84), az: 14, el: 6, w: 2.6, h: 2.6, roll: 84, night: 1, alt: 30, flame: .7 },
   orbit:    { at: [-17, -7.4, 0], side: 'c', az: -24, el: -6, w: 60, h: 34, roll: 10, night: 1, alt: 70, earth: [16, -128, -150, 100], flame: .8, sats: 1 },
   orbitTall: { at: [1, -6, 0], az: -24, el: -6, w: 40, h: 34, roll: 22, night: 1, alt: 70, earth: [6, -123, -150, 100], flame: .8, sats: 1 },
   engines:  { at: [-2.55, -7, 0], az: -36, el: -24, w: 6.4, h: 7, roll: 68, night: 1, alt: 70, earth: [-40, -118, -150, 100], flame: .6 },
@@ -79,7 +79,7 @@ for (const k in SHOTS) { const q = SHOTS[k] = { ...base, ...SHOTS[k] }; if (q.ai
 // Stops that go through the glass: which world, and the way you look at the start and the end of the stop (degrees to the right). Two more numbers: the same on a phone.
 export const INSIDE = {
   desk: ['phone', -6, -2], hackathon: ['mars', -7, 1, 4, 9], phone: ['phone', -3, -7], board: ['phone', 21, 15, 17, 13], switch: ['phone', 1, -2],
-  mars: ['mars', 1, -7, 9, 4], pho: ['pho', -8, 8], wok: ['wok', -12, 11], gpu: ['gpu', 8, -10], google: ['google', -9, 8], river: ['river', 15, 21, 17, 19], music: ['parade', -3, 4, -3, 3], newyork: ['parade', -30, -40, -34, -42], florida: ['parade', 27, 36, 30, 38],
+  mars: ['mars', 1, -7, 9, 4], pho: ['pho', -8, 8], wok: ['wok', -12, 11], gpu: ['gpu', 8, -10], google: ['google', -9, 8], river: ['river', 15, 21, 17, 19], hands: ['orion', 3, 6, 3, -2], music: ['parade', -3, 4, -3, 3], newyork: ['parade', -30, -40, -34, -42], florida: ['parade', 27, 36, 30, 38],
 };
 const NAMES = ['google', 'gpu', 'wok', 'pho', 'mars', 'phone'];
 
@@ -288,7 +288,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
       if (n === 'mars') { const d = parts.dome; d.position.sub(turn.position); const m = show(pane.clone()); m.envMapIntensity = 1.5; paintAll(d, m); d.traverse(q => q.renderOrder = 2); turn.add(d); }
       if (n === 'wok') { const f = parts.flame; f.position.sub(turn.position); paintAll(f, show(new T.MeshBasicMaterial({ color: new T.Color(2.2, .62, .10), transparent: true, opacity: .8, blending: T.AdditiveBlending, depthWrite: false }))); turn.add(f); }
     });
-    heart = new T.Group(); heart.position.set(...HEART); paintAll(parts.heart, std(0xe03a08, .20, 0, { envMapIntensity: 1.15 })); parts.heart.position.set(0, 0, 0); heart.add(parts.heart); scene.add(heart);
+    parts.heart.position.set(0, 0, 0); heart = createPulse({ mesh: parts.heart, std, rnd, small, still }); heart.group.position.set(...HEART); scene.add(heart.group);
     life = createLife(parts, move);
     // the name: two words standing in the clouds, with room for the rocket between them
     const S = 6.35, gap = 1.95; for (const [n, side] of [['name_david', -1], ['name_juni', 1]]) { const o = parts[n], b = move[n].box; paintAll(o, m => LOOK[m.name] || LOOK.Name); o.traverse(q => { if (q.isMesh) q.castShadow = q.receiveShadow = true; }); const base = o.position.clone(); o.position.set(0, 0, 0); const g = new T.Group(); o.position.copy(base); g.add(o); g.scale.setScalar(S); g.position.x = side < 0 ? -gap - b[2] * S : gap - b[0] * S; title.add(g); }
@@ -339,7 +339,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
       SUN.set(.86, .26, v.er > 50 ? -.12 : mix(-.16, -.42, ease(4, 12, v.er))).normalize(); if (v.rise > 0) SUN.lerp(V.set(v.rx, v.ry, -1).normalize(), v.rise).normalize(); eu.sun.value.copy(SUN); const D = E.length(), s = v.er / D; halo.quaternion.identity(); halo.position.set(0, 0, 0);
       halo.lookAt(camera.position); halo.scale.setScalar(1.25 / Math.sqrt(Math.max(.02, 1 - s * s))); halo.material.uniforms.edge.value = .8; 
     }
-    if (heart) { heart.visible = v.heart > .02; const b = clock * 1.15 % 1, beat = still ? 0 : Math.exp(-((b - .12) ** 2) / .0022) + .55 * Math.exp(-((b - .34) ** 2) / .003); heart.scale.setScalar((.6 + .4 * v.heart) * (1 + .055 * beat)); heart.rotation.y = -.35 + (still ? 0 : Math.sin(clock * .5) * .22); }
+    heart?.update(clock, v.heart);
     globes.update({ show: v.tags * ease(.9, 1, launch), dt, clock, W, H, tall: tall(), floor: words * H, camera, cx: v.cx, cy: v.cy, hot, mx, my, from: (n, out) => out.set(BAY[n], 0, .6).applyAxisAngle(Z, ship.rotation.z).add(lift.position) });
     orbit.update({ show: v.sats * ease(.9, 1, launch), dt, clock, W, H, tall: tall(), floor: words * H, camera, cx: v.cx, cy: v.cy, mx, my, spinX, spinY });
     if (globes.deep && globes.waited > 1 && (cover === 2 || globes.waited > 6)) globes.done();
@@ -454,7 +454,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
       const near = goal[IN] > .001 ? (B && B[IN] > A[IN] ? b : a) : null, at = t >= 1 ? b : near; goalWorld = at && INSIDE[at] ? INSIDE[at][0] : null; goalShot = goalWorld ? at : null; worlds.want([...new Set([wa, wb].filter(Boolean))]);
       pull = speed; if (!now || still) now = goal.slice(); if (still) draw();
     },
-    thingAt: (x, y) => ready && now && v.in > .9 && world ? worlds.thing(world, x / W, y / H) : -1, point: i => world && worlds.point(world, i), strike: (n, i, quiet) => worlds.strike(n, i, quiet),
+    thingAt: (x, y) => ready && now && v.in > .9 && world ? worlds.thing(world, x / W, y / H) : -1, point: i => world && worlds.point(world, i), strike: (n, i, quiet) => worlds.strike(n, i, quiet), step: n => worlds.step(n),
     // turn to look at something: how many degrees to the right it stands
     face(yaw) { if (v.in > .5) { toX = yaw - v.yaw; toY = 0; looked = true; } },
     call: i => worlds.call(i), roomAt: (x, y) => ready && now && v.in > .9 ? worlds.room(x / W, y / H) : -1, get inside() { return v.in || 0; }, get world() { return world; }, get height() { return v.night || 0; }, get power() { return v.flame || 0; },
@@ -467,6 +467,8 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
     certAt(x, y) { if (!ready || !now || v.certs < .6) return -1; ray.setFromCamera(new T.Vector2(x / W * 2 - 1, 1 - y / H * 2), camera); const q = ray.intersectObjects([...certs.cards, hull], true)[0]; return q && q.object.userData.i !== undefined ? q.object.userData.i : -1; },
     // the satellites on the Skills stop
     skills(list) { orbit.set(list); if (still) draw(); }, skill(i) { orbit.pick(i); if (still) draw(); },
+    // the heart: push it, color its line (1 is the right pace, -1 is not), and find out if it is under the pointer
+    push() { heart?.push(); }, tone(k) { heart?.tone(k); }, heartAt(x, y) { return !!(ready && now && v.heart > .6 && heart.hit(x / W * 2 - 1, 1 - y / H * 2, camera)); },
     skillAt(x, y) { if (!ready || !now || v.sats < .6) return -1; ray.setFromCamera(new T.Vector2(x / W * 2 - 1, 1 - y / H * 2), camera); return orbit.hit(ray, x, y); },
     // which bay is under the pointer, if any
     bayAt(x, y) {

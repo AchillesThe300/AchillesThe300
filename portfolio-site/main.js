@@ -5,6 +5,8 @@ import { createGame, createDesk } from './game.js';
 import { createWall } from './windows.js';
 import { BAND } from './parade.js';
 import { facing } from './books.js';
+import { createCpr } from './cpr.js';
+import { ALBUM } from './visor.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -117,6 +119,18 @@ const pickSkill = rows($('#orbit'), (li, i) => view?.skill(i), 5200), skills = p
 // Schools: the open row turns you to that school's book, lights it up and sends small books into the air
 const pickSchool = rows($('#schools'), li => { const i = +li.dataset.book; view?.strike('river', i); view?.face(facing[i]); }), schools = pickSchool.all;
 
+// Hands-on: the open row plays in the visor. A click on the visor, or the button, opens the photos and videos big.
+const pickSeen = rows($('#seen'), (li, i) => view?.strike('orion', i), 9500), seen = pickSeen.all, album = $('#album'); let leaf = 0;
+function showLeaf(i) {
+  leaf = (i + ALBUM.length) % ALBUM.length; const q = ALBUM[leaf], box = album.querySelector('.shot'), it = document.createElement(q.clip ? 'video' : 'img');
+  if (q.clip) Object.assign(it, { src: `clips/${q.clip}.mp4`, poster: `img/${q.file}.webp`, muted: true, loop: true, playsInline: true, controls: true, autoplay: !still }); else it.src = `img/${q.file}.webp`;
+  if (q.clip) it.setAttribute('aria-label', q.say); else it.alt = q.say; box.replaceChildren(it); $('#album-name').textContent = seen[q.row].firstElementChild.textContent; $('#album-say').textContent = q.say; if (!album.open) { album.showModal(); $('#album-next').focus(); }
+}
+const openAlbum = () => { const r = Math.max(0, seen.findIndex(li => li.classList.contains('on'))); pickSeen(r); showLeaf(ALBUM.findIndex(q => q.row === r) + (view?.step?.('orion') ?? 0)); };
+$('#album-open').addEventListener('click', openAlbum); $('#album-next').addEventListener('click', () => showLeaf(leaf + 1)); $('#album-back').addEventListener('click', () => showLeaf(leaf - 1)); $('#album-close').addEventListener('click', () => album.close());
+album.addEventListener('keydown', e => { if (e.target.matches?.('video')) return; if (e.key === 'ArrowRight') showLeaf(leaf + 1); if (e.key === 'ArrowLeft') showLeaf(leaf - 1); });
+album.addEventListener('click', e => { if (e.target === album) album.close(); }); album.addEventListener('close', () => album.querySelector('.shot').replaceChildren());
+
 // Music: a click on a player plays one note. The button lets the whole band play the start of an old song that belongs to everybody.
 const SONG = [[0, 1], [2, 1], [3, 1], [4, 5], [0, 1], [2, 1], [3, 1], [4, 5], [0, 1], [2, 1], [3, 1], [4, 2], [2, 2], [0, 2], [2, 2], [1, 5], [2, 1], [2, 1], [1, 1], [0, 3], [0, 1], [2, 2], [4, 2], [4, 1], [3, 4], [2, 1], [3, 1], [4, 2], [2, 2], [0, 2], [1, 2], [0, 4]];     // which note (0 is C), and how many beats
 const bandButton = $('#band'), BEAT = .27; let song = [];
@@ -132,9 +146,9 @@ bandButton.addEventListener('click', () => song.length ? stopBand() : playBand()
 new IntersectionObserver(([e]) => { if (!e.isIntersecting) stopBand(); }).observe($('#music'));
 
 // the logo plate leans a little towards the mouse
-const plate = $('.marks'), panes = $('.panes'); createWall($('#bays'), { still });
+const plate = $('.marks'); createWall($('#bays'), { still });
 if (!still && matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => {
-  if (page.id === 'experience') { panes.style.setProperty('--mx', (e.clientX / innerWidth * 2 - 1).toFixed(3)); panes.style.setProperty('--my', (e.clientY / innerHeight * 2 - 1).toFixed(3)); } if (page.id !== 'home') return;
+  if (page.id !== 'home') return;
   plate.style.setProperty('--ry', ((e.clientX / innerWidth - .5) * 7).toFixed(2) + 'deg'); plate.style.setProperty('--rx', ((.35 - e.clientY / innerHeight) * 7).toFixed(2) + 'deg');
 }, { passive: true });
 
@@ -164,6 +178,7 @@ $$('[data-cert]').forEach(a => { const i = papers.findIndex(q => q.href === a.hr
 const sound = createSound(), speaker = $('#sound');
 speaker.addEventListener('click', () => { const on = sound.toggle(); speaker.setAttribute('aria-pressed', on); speaker.title = on ? 'Turn sound off' : 'Turn sound on'; });
 createGame($('#game'), { settle: () => { measure(); const at = landing($('#try-my-job')); if (Math.abs(at - scrollY) > 8) scrollTo({ top: at, behavior: still ? 'instant' : 'smooth' }); update(); }, call: i => view?.call(i), play: name => sound.play(name), resume: $('.hero .resumes .go') });
+const cpr = createCpr($('#cpr'), { push: () => view?.push(), tone: k => view?.tone(k), play: name => sound.play(name || 'push') });
 desk = createDesk(deskBox, { still, call: i => view?.call(i) });
 setInterval(() => { if (sound.on && view) sound.set({ inside: view.inside, world: view.world, height: view.height, power: view.power }); }, 200);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopBand(); sound.pause(document.hidden); });
@@ -175,17 +190,18 @@ document.fonts?.ready.then(() => { measure(); update(); });
 try {
   view = createScene($('#sky'), { still, guest, onSky, pin: $('#pin'), hint, flash: $('#flash'), tags: Object.fromEntries($$('#tags a').map(a => [a.dataset.bay, a])), onProgress: p => $('#load').style.setProperty('--done', p) });
   view.skills(skills.map(li => ({ name: li.firstElementChild.textContent, skills: [...li.querySelectorAll('span')].map(s => s.textContent) })));
-  view.strike('river', 2, true); update(); await document.fonts?.load('600 40px "Host Grotesk"').catch(() => {}); await view.load();
+  view.strike('river', 2, true); view.strike('orion', 0, true); update(); await document.fonts?.load('600 40px "Host Grotesk"').catch(() => {}); await view.load();
   document.documentElement.classList.add('ready'); update(); ahead(); view.start({ intro: page.id === 'home' && scrollY < 40, full: first() });
   const SPOT = { pho: '#pho-saigon', wok: '#golden-wok', mars: '#wall-life', gpu: '#gpu-cloud', google: '#google-developer-groups', phone: '#experience' };
-  const click = { parade: i => strike(i, .55), river: i => { pickSchool(schools.findIndex(li => +li.dataset.book === i)); sound.play('yes'); } };
+  const click = { parade: i => strike(i, .55), river: i => { pickSchool(schools.findIndex(li => +li.dataset.book === i)); sound.play('yes'); }, orion: () => { openAlbum(); sound.play('yes'); } };
   const free = e => !e.target.closest('a, button, .text, header, dialog');
-  const over = e => { if (!free(e)) return {}; const cert = view.certAt(e.clientX, e.clientY); const sat = view.skillAt(e.clientX, e.clientY); if (sat >= 0) return { sat }; const thing = view.thingAt(e.clientX, e.clientY); if (thing >= 0) return { thing }; const room = desk.on ? view.roomAt(e.clientX, e.clientY) : -1; return cert >= 0 ? { cert } : room >= 0 ? { room } : { bay: view.bayAt(e.clientX, e.clientY) }; };
+  const over = e => { if (!free(e)) return {}; const cert = view.certAt(e.clientX, e.clientY); const sat = view.skillAt(e.clientX, e.clientY); if (sat >= 0) return { sat }; if (view.heartAt(e.clientX, e.clientY)) return { heart: true }; const thing = view.thingAt(e.clientX, e.clientY); if (thing >= 0) return { thing }; const room = desk.on ? view.roomAt(e.clientX, e.clientY) : -1; return cert >= 0 ? { cert } : room >= 0 ? { room } : { bay: view.bayAt(e.clientX, e.clientY) }; };
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return; if (view.dragging) { document.body.style.cursor = 'grabbing'; return; }
-    const o = over(e), tag = e.target.closest('#tags a'); document.body.style.cursor = o.bay || o.cert >= 0 || o.room >= 0 || o.sat >= 0 || o.thing >= 0 ? 'pointer' : ''; view.hover(o.bay || tag?.dataset.bay || null); view.point(o.thing ?? -1); $$('#tags a').forEach(a => a.classList.toggle('hot', a.dataset.bay === o.bay));
+    const o = over(e), tag = e.target.closest('#tags a'); document.body.style.cursor = o.bay || o.cert >= 0 || o.room >= 0 || o.sat >= 0 || o.thing >= 0 || o.heart ? 'pointer' : ''; view.hover(o.bay || tag?.dataset.bay || null); view.point(o.thing ?? -1); $$('#tags a').forEach(a => a.classList.toggle('hot', a.dataset.bay === o.bay));
   }, { passive: true });
-  addEventListener('click', e => { if (view.dragged) return; const o = over(e); if (getSelection().toString()) return; if (o.cert >= 0) showPaper(o.cert); else if (o.thing >= 0) click[view.world]?.(o.thing); else if (o.sat >= 0) { pickSkill(o.sat); sound.play('yes'); } else if (o.room >= 0) { desk.pick(o.room); sound.play('yes'); } else if (o.bay) into(o.bay); });
+  addEventListener('click', e => { if (view.dragged) return; const o = over(e); if (o.heart) return; if (getSelection().toString()) return; if (o.cert >= 0) showPaper(o.cert); else if (o.thing >= 0) click[view.world]?.(o.thing); else if (o.sat >= 0) { pickSkill(o.sat); sound.play('yes'); } else if (o.room >= 0) { desk.pick(o.room); sound.play('yes'); } else if (o.bay) into(o.bay); });
+  addEventListener('pointerdown', e => { if (e.button === 0 && e.pointerType === 'mouse' && over(e).heart) cpr.hit(); }); addEventListener('click', e => { if (e.pointerType !== 'mouse' && !view.dragged && over(e).heart) cpr.hit(); });
   // a click on a glass world flies into it, and the page jumps to its section behind the picture
   const into = bay => { const go = () => { document.body.classList.remove('diving'); leap = true; history.pushState(null, '', SPOT[bay]); show(SPOT[bay]); leap = false; }; if (view.dive(bay, go)) { document.body.classList.add('diving'); view.hover(null); sound.play?.('yes'); } else location.hash = SPOT[bay]; };
   $('#tags').addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); into(a.dataset.bay); });
