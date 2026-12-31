@@ -142,7 +142,7 @@ h3 + .when + p { margin-top: 10px !important; }
   .hero { align-items: end; padding-bottom: clamp(26px, 5vh, 52px); }
   .hero .text { width: 100%; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(120px, 19vw, 330px); align-items: end; }
   .hero h1 { position: absolute; left: var(--gutter); right: var(--gutter); top: 45%; text-align: center; transition: opacity .5s; }
-  .ready:not(.flat) .hero h1 { opacity: 0; }
+  .ready:not(.flat) .hero h1 { opacity: 0; pointer-events: none; }
   .hero .lead { margin: 0; font-size: clamp(18px, 1.6vw, 24px); max-width: 21em; }
   .hero .resumes { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; justify-self: end; width: min(100%, 366px); } .hero .resumes a { justify-content: center; padding: 0 8px; }
   .hero .resumes .plain { background: rgb(255 255 255 / .55); } .hero .resumes .plain:hover { background: var(--ink); }
@@ -347,3 +347,14 @@ body:has(#wow.on) #hint { bottom: 100px; }
 @media (max-width: 819px) { .route { grid-template-columns: 92px 1fr; gap: 16px; margin-top: 14px; } .route svg { width: 92px; height: 150px; } .route li { font-size: 16.5px; } .route b { font-size: 36px; } #ask span { font-size: 17px; } .text .turner .go { min-width: 0; flex: 0 1 auto; padding: 0 20px; } .judges { gap: 7px; } .text .judges button { min-height: 74px; font-size: 14px; } .judges b { font-size: 15px; } .js:not(.flat) #ask { min-height: 7.6em; } .text .tagband, .stop.world .text .acts .tagband { flex: 0 0 auto; } }
 @media (max-height: 700px) and (min-width: 820px) { .route svg { width: 104px; height: 170px; } .route { grid-template-columns: 104px 1fr; } #new-york h2, #florida h2, #reasons h2, #developer-groups h2 { font-size: 40px; } #crew button { padding-block: 7px 8px; } #crew { margin-top: 12px; } #developer-groups .acts { margin-top: 14px; } .text .from-jobs { margin-top: 14px; } }
 @media (prefers-reduced-motion: reduce) { .tagband, .judges button, .route li { transition: none !important; } }
+
+/* Home, first screen: the proofs fly around the rocket in 3D, this list is for screen readers, the keyboard and pages without 3D */
+.marks, .marks a { color: #0b1626; } .hero .lead > span { display: block; font-weight: 650; letter-spacing: -.025em; line-height: 1.1; font-size: 1.62em; margin-bottom: .42em; text-wrap: balance; }
+.js .honors { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .js .honors:focus-within { width: auto; height: auto; overflow: visible; clip-path: none; left: var(--gutter); top: 50%; z-index: 3; padding: 14px 20px; border-radius: 14px; background: #0b1626; color: #fff; }
+.honors { padding: 0; list-style: none; }
+@media (min-width: 820px) and (min-aspect-ratio: 19/20) { .hero .lead { font-size: clamp(16px, 1.35vw, 21px); max-width: 24em; color: #fff; text-shadow: 0 1px 18px rgb(8 8 34 / .75); } .hero .resumes .plain { background: rgb(9 14 38 / .52); color: #fff; border-color: rgb(255 255 255 / .8); } .hero .resumes .plain:hover { background: #fff; color: #0b1626; } #watch { background: #fff; color: #0b1626; } #watch:hover { background: #ffe3cf; } .hero .lead > span { white-space: nowrap; font-size: clamp(23px, 2.15vw, 34px); } .hero .lead { max-width: 31em; } .hero .lead > .sub { max-width: 25em; } }
+@media (max-width: 819px), (max-aspect-ratio: 19/20) { .hero .lead > span { font-size: min(1.32em, 4.95vw); white-space: nowrap; margin-bottom: .3em; } .hero .plain { background: rgb(9 14 38 / .5); color: #fff; } }
+.years li { padding: 0; background: none; } .stop.world .text .years button { display: block; width: 100%; padding: 12px 8px 13px; border: 0; border-radius: 12px; background: linear-gradient(160deg, #ffe9a8, #f2b52b 58%, #d08f0c); color: #2b1c00; font: inherit; font-size: 14.5px; line-height: 1.25; opacity: .78; transition: transform .35s var(--ease), opacity .3s, box-shadow .3s; } .years button b { font-size: 25px; } .stop.world .text .years button:hover, .stop.world .text .years button[aria-pressed=true] { opacity: 1; background: linear-gradient(160deg, #ffe9a8, #f2b52b 58%, #d08f0c); color: #2b1c00; } .stop.world .text .years button[aria-pressed=true] { transform: translateY(-4px); box-shadow: 0 0 0 2px #fff, 0 14px 30px -10px rgb(242 181 43 / .8); }
+.said { display: grid; } .said p { grid-area: 1 / 1; visibility: hidden; opacity: 0; } .said p.on { visibility: visible; opacity: 1; transition: opacity .4s; }
+@media (max-height: 700px) and (min-width: 820px) { #grand-nationals h2 { font-size: 40px; } #grand-nationals p { margin-top: 11px; font-size: 16.5px; } #grand-nationals .acts { margin-top: 15px; } }
+@media (max-width: 819px) { .stop.world .text .years button { font-size: 13px; padding: 8px 3px 9px; } .years button b { font-size: 19px; } }

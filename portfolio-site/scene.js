@@ -7,6 +7,7 @@ import { createGlow, DISPLAY } from './glow.js';
 import { createGlobes } from './globes.js';
 import { createOrbit } from './orbit.js';
 import { createBands } from './bands.js';
+import { createHonors } from './honors.js';
 import { createWorlds } from './worlds.js';
 import { arcs, sunrise } from './arcs.js';
 import { createPulse } from './pulse.js';
@@ -28,12 +29,12 @@ const bay = (name, roll) => [BAY[name] * Math.cos(rad(roll)), BAY[name] * Math.s
 // rise: where the sun comes up behind the Earth. With it, calls fly over the Earth to Cambridge.
 // earth: [x, y, distance, radius] as seen from the camera. face: latitude and longitude turned to the viewer.
 // in: 1 is through the glass, standing in the world behind that window. yaw, pitch: which way you look there. go: how far you have scrolled there.
-const base = { side: 'r', in: 0, yaw: 0, pitch: 0, go: 0, az: 0, el: 5, w: 8, h: 8, roll: 0, night: 0, alt: 0, flame: 1, heart: 0, earth: [0, -190, -200, 100], face: [20, -84], dawn: 0, name: 0, calls: 0, certs: 0, bands: 0, tags: 0, crew: 0, cap: 0, sats: 0, rise: null };
+const base = { side: 'r', in: 0, yaw: 0, pitch: 0, go: 0, az: 0, el: 5, w: 8, h: 8, roll: 0, night: 0, alt: 0, flame: 1, heart: 0, earth: [0, -190, -200, 100], face: [20, -84], dawn: 0, dusk: 0, honors: 0, name: 0, calls: 0, certs: 0, bands: 0, tags: 0, crew: 0, cap: 0, sats: 0, rise: null };
 const LOW = [6, -109, -150, 100], NEAR = [0, -.55, -9.4, 3.3];
 const PIN = [42.374, -71.11];                                // Cambridge, Massachusetts: latitude, longitude
 export const SHOTS = {
-  hero:     { at: [-1.95, 3.9, 0], side: 'c', az: -3, el: 1.5, w: 24.6, h: 15.6, roll: 86, alt: -7, dawn: 1, name: 1 },
-  heroTall: { at: [.1, -.5, 0], az: -16, el: 3, w: 11.4, h: 14.6, roll: 48, dawn: .8 },
+  hero:     { at: [-1.95, 3.9, 0], side: 'c', az: -3, el: 1.5, w: 24.6, h: 15.6, roll: 86, alt: -7, dawn: 1, dusk: 1, honors: 1, flame: 1.25, name: 1 },
+  heroTall: { at: [.1, -.5, 0], az: -16, el: 3, w: 11.4, h: 14.6, roll: 80, dawn: .8, dusk: 1, honors: 1 },
   reasons:  { at: [0, -.1, 0], az: -8, el: 7, w: 8.6, h: 10.4, roll: 90, night: 1, alt: 66, earth: [10, -112, -150, 100], bands: 1 },
   papers:   { at: [0, -.1, 0], az: -10, el: 4, w: 9, h: 11.8, roll: 88, alt: 9, dawn: .55, certs: 1 },
   desk:     { at: bay('phone', 76), az: 13, el: 5, w: 2.6, h: 2.6, roll: 76, alt: 12, flame: .8, dawn: .25, calls: 1 },
@@ -60,6 +61,7 @@ export const SHOTS = {
   newyork:  { at: bay('parade', 84), az: -15, el: 8, w: 2.6, h: 2.6, roll: 84, night: 1, alt: 40, flame: .7 },
   florida:  { at: bay('parade', 84), az: -15, el: 8, w: 2.6, h: 2.6, roll: 84, night: 1, alt: 40, flame: .7 },
   ratings:  { at: bay('parade', 84), az: -15, el: 8, w: 2.6, h: 2.6, roll: 84, night: 1, alt: 40, flame: .7 },
+  nationals: { at: bay('parade', 84), az: -15, el: 8, w: 2.6, h: 2.6, roll: 84, night: 1, alt: 40, flame: .7 },
   boa:      { at: bay('parade', 84), az: -15, el: 8, w: 2.6, h: 2.6, roll: 84, night: 1, alt: 40, flame: .7 },
 
   fleet:    { at: [-1.25, 0, 0], side: 'f', az: -16, el: 10, w: 15.5, h: 3, roll: 8, night: 1, alt: 62, earth: [4, -106, -150, 100], tags: 1 },
@@ -83,7 +85,7 @@ for (const k in SHOTS) { const q = SHOTS[k] = { ...base, ...SHOTS[k] }; if (q.ai
 // Stops that go through the glass: which world, and the way you look at the start and the end of the stop (degrees to the right). Two more numbers: the same on a phone.
 export const INSIDE = {
   desk: ['phone', -6, -2], hackathon: ['mars', -7, 1, 4, 9], phone: ['phone', -3, -7], board: ['phone', 21, 15, 17, 13], switch: ['phone', 1, -2],
-  mars: ['mars', 1, -7, 9, 4], pho: ['pho', -8, 8], wok: ['wok', -12, 11], gpu: ['gpu', 8, -10], google: ['google', -9, 8], river: ['river', 15, 21, 17, 19], hands: ['orion', 3, 6, 3, -2], music: ['parade', -3, 4, -3, 3], newyork: ['parade', -30, -40, -34, -42], florida: ['parade', 27, 36, 30, 38], ratings: ['parade', 6, 12, 4, 10], boa: ['parade', -18, -26, -28, -36],
+  mars: ['mars', 1, -7, 9, 4], pho: ['pho', -8, 8], wok: ['wok', -12, 11], gpu: ['gpu', 8, -10], google: ['google', -9, 8], river: ['river', 15, 21, 17, 19], hands: ['orion', 3, 6, 3, -2], music: ['parade', -3, 4, -3, 3], newyork: ['parade', -30, -40, -34, -42], florida: ['parade', 27, 36, 30, 38], ratings: ['parade', 6, 12, 4, 10], boa: ['parade', -18, -26, -28, -36], nationals: ['parade', -18, -26, -28, -36],
 };
 const NAMES = ['google', 'gpu', 'wok', 'pho', 'mars', 'phone'];
 
@@ -98,11 +100,12 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
   // ---------- sky and stars ----------
   const quad = new T.PlaneGeometry(2, 2);
   const dark = { value: 0 };                                  // 1 is the hour before sunrise, when only the engines give light
+  const dusk = { value: 0 };                                  // 1 is first light: deep blue above, fire along the clouds
   const sky = new T.Mesh(quad, new T.ShaderMaterial({
     depthTest: false, depthWrite: false,
-    uniforms: { night: { value: 0 }, dark, dawn: { value: 0 }, horizon: { value: .5 }, aspect: { value: 1 }, sunAt: { value: new T.Vector2(.2, .5) } },
+    uniforms: { night: { value: 0 }, dark, dusk, dawn: { value: 0 }, horizon: { value: .5 }, aspect: { value: 1 }, sunAt: { value: new T.Vector2(.2, .5) } },
     vertexShader: 'varying vec2 p; void main(){ p = uv; gl_Position = vec4(position.xy, 1., 1.); }',
-    fragmentShader: `varying vec2 p; uniform float night, dark, dawn, horizon, aspect; uniform vec2 sunAt;
+    fragmentShader: `varying vec2 p; uniform float night, dark, dusk, dawn, horizon, aspect; uniform vec2 sunAt;
       vec3 three(vec3 a, vec3 b, vec3 c, float t){ return t < .5 ? mix(a, b, t*2.) : mix(b, c, t*2.-1.); }
       void main(){
         vec3 top = three(vec3(.565,.690,.815), vec3(.085,.180,.345), vec3(.010,.016,.032), night);
@@ -114,6 +117,8 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
         float sun = exp(-3.2 * length((p - vec2(.10, .96)) * vec2(aspect, 1.)));
         c += sun * mix(vec3(.20,.16,.10), vec3(.05,.06,.09), night) * (1. - dawn);
         float d = length((p - sunAt) * vec2(aspect, 1.)); c += dawn * (vec3(1.,.62,.26) * exp(-d * 5.4) * .34 + vec3(1.,.90,.70) * exp(-d * 17.) * .5 + vec3(1.3,1.2,1.) * smoothstep(.040, .034, d));
+        if (dusk > 0.) { vec3 e = mix(vec3(1.,.560,.225), vec3(.930,.330,.260), smoothstep(-.02, .13, y)); e = mix(e, vec3(.440,.190,.400), smoothstep(.08, .27, y)); e = mix(e, vec3(.110,.110,.330), smoothstep(.20, .46, y)); e = mix(e, vec3(.022,.035,.130), smoothstep(.38, .80, y)); if (y < 0.) e = mix(vec3(1.,.560,.225), vec3(.30,.16,.30), 1. - exp(y * 7.));
+          e += vec3(1.,.50,.16) * exp(-d * 3.4) * .55 + vec3(1.,.82,.50) * exp(-d * 13.) * .7 + vec3(1.4,1.2,.9) * smoothstep(.040, .034, d); c = mix(c, e, dusk); }
         c = mix(c, vec3(.012,.020,.050) + vec3(.10,.10,.15) * exp(-abs(p.y - horizon) * 5.), dark);
         c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 200.;
         gl_FragColor = vec4(c, 1.); }` }));
@@ -178,7 +183,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
   }
 
   // ---------- clouds ----------
-  const cu = { map: { value: null }, night: { value: 0 }, lift: { value: 0 }, time: { value: 0 }, glow: { value: 0 }, dawn: { value: 0 }, dark, engine: { value: new T.Vector3() } };
+  const cu = { map: { value: null }, night: { value: 0 }, lift: { value: 0 }, time: { value: 0 }, glow: { value: 0 }, dawn: { value: 0 }, dark, dusk, engine: { value: new T.Vector3() } };
   const cloudMat = new T.ShaderMaterial({
     transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, uniforms: cu,
     vertexShader: `attribute vec4 spot; attribute vec4 look; uniform float lift, time, glow; uniform vec3 engine; varying vec2 u; varying float far, near, soft; varying vec3 w;
@@ -188,11 +193,12 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
         vec2 blow = c.xy - engine.xy - vec2(0., -3.); float push = exp(-dot(blow, blow) * .035 - c.z * c.z * .02) * glow; c.xy += normalize(blow + 1e-4) * push * 3.4;   // the exhaust pushes the clouds aside
         vec4 q = viewMatrix * vec4(c, 1.); q.xy += position.xy * vec2(.5, .25) * spot.w * 1.0; w = c + vec3(position.xy * vec2(.5,.25) * spot.w, 0.);
         far = smoothstep(40., 185., -q.z); near = smoothstep(2.5, 9., -q.z); soft *= look.z; gl_Position = projectionMatrix * q; }`,
-    fragmentShader: `uniform sampler2D map; uniform float night, glow, dawn, dark; uniform vec3 engine; varying vec2 u; varying float far, near, soft; varying vec3 w;
+    fragmentShader: `uniform sampler2D map; uniform float night, glow, dawn, dark, dusk; uniform vec3 engine; varying vec2 u; varying float far, near, soft; varying vec3 w;
       void main(){ vec4 t = texture2D(map, u); float a = t.a * near * soft * (1. - smoothstep(.35, .95, night)); if (a < .004) discard;
         float l = pow(t.r, .85);
         vec3 lo = mix(vec3(.640,.705,.775), vec3(.10,.17,.29), night), hi = mix(vec3(1.,.998,.99), vec3(.50,.64,.80), night), haze = mix(vec3(.900,.925,.944), vec3(.30,.44,.62), night);
         lo = mix(lo, vec3(.640,.700,.800), dawn); hi = mix(hi, vec3(1.,.968,.925), dawn); haze = mix(haze, vec3(.990,.905,.810), dawn);
+        lo = mix(lo, vec3(.105,.105,.265), dusk); hi = mix(hi, mix(vec3(.560,.330,.480), vec3(1.,.600,.400), far), dusk); haze = mix(haze, vec3(1.,.500,.270), dusk);
         vec3 c = mix(mix(lo, hi, l), haze, far * .82);
         c = mix(c, c * vec3(.070,.095,.185), dark); float fire = min(.92, glow * exp(-mix(.42, .26, dark) * length((w - engine) * vec3(1., .8, .4)))); c = mix(c, mix(vec3(1.,.50,.20), vec3(1.,.90,.68), l) * 1.02, fire);   // the exhaust lights the clouds
         gl_FragColor = vec4(min(c, 1.02) * a, a); }` });
@@ -259,15 +265,15 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
   const std = (color, roughness, metalness = 0, more = {}) => show(new T.MeshStandardMaterial({ color, roughness, metalness, ...more }));
   const LOOK = {
     Paint: std(0xffffff, .34), Graphite: std(0x23262a, .42, .35), Alu: std(0xb4b8bd, .32, 1), Steel: std(0xb9bdc2, .24, 1), PanelLine: std(0x55595e, .6), Ink: std(0x08090a, .45),
-    Name: std(0x10294a, .20, .45, { envMapIntensity: 1.5 }),
-    NameSide: std(0x7fa3c9, .42, .1, { envMapIntensity: 1.1 }),
+    Name: std(0xf6f8fc, .24, .05, { envMapIntensity: 1.3, emissive: 0xfff1e2, emissiveIntensity: .30 }),
+    NameSide: std(0xe8541a, .38, .25, { envMapIntensity: 1.2, emissive: 0xc23a06, emissiveIntensity: .35 }),
     Bell: std(0x6d6763, .27, 1, { side: T.DoubleSide }), PortGlass: std(0x05070a, .04, 0, { envMapIntensity: 1.6 }),
   };
 
   const certs = createCertificates((...a) => std(...a), (f, ok) => textures.load(f, t => { ok(t); draw(); })); scene.add(certs.group);
   const globes = createGlobes(scene, { textures, still }); globes.changed = () => still && draw();
   const orbit = createOrbit((...a) => std(...a), { renderer, still }); scene.add(orbit.group);
-  const crew = createCrew((...a) => std(...a), rnd), cap = createCap((...a) => std(...a)); const bands = createBands((...a) => std(...a), { still }); ship.add(crew.group, cap.group, bands.group); let tip = 5.6;
+  const crew = createCrew((...a) => std(...a), rnd), cap = createCap((...a) => std(...a)); const bands = createBands((...a) => std(...a), { still }), honors = createHonors({ still }); scene.add(honors.group); ship.add(crew.group, cap.group, bands.group); let tip = 5.6;
 
   async function load() {
     const names = NAMES, tex = f => new Promise((ok, no) => textures.load(`img/${f}`, t => { t.colorSpace = T.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; step(); ok(t); }, undefined, no));
@@ -301,12 +307,12 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
   }
 
   // ---------- camera ----------
-  const keys = ['x', 'y', 'z', 'az', 'el', 'w', 'h', 'cx', 'cy', 'aw', 'ah', 'roll', 'night', 'alt', 'flame', 'heart', 'ex', 'ey', 'ez', 'er', 'lat', 'lon', 'dawn', 'name', 'calls', 'certs', 'tags', 'crew', 'cap', 'sats', 'bands', 'in', 'yaw', 'pitch', 'go', 'rise', 'rx', 'ry'];
+  const keys = ['x', 'y', 'z', 'az', 'el', 'w', 'h', 'cx', 'cy', 'aw', 'ah', 'roll', 'night', 'alt', 'flame', 'heart', 'ex', 'ey', 'ez', 'er', 'lat', 'lon', 'dawn', 'dusk', 'honors', 'name', 'calls', 'certs', 'tags', 'crew', 'cap', 'sats', 'bands', 'in', 'yaw', 'pitch', 'go', 'rise', 'rx', 'ry'];
   const tall = () => W < 820 || W / H < .95;
   const region = side => tall() ? [.5, side === 'b' ? .36 : .26, .98, side === 'b' ? .5 : .42] : side === 'b' ? [.5, .67, .92, .56] : side === 'f' ? [.73, .29, .46, .30] : side === 'c' ? [.5, .50, .96, .98] : side === 'l' ? [.29, .52, .50, .84] : [.72, .52, .54, .86];
-  const vec = name => { if (tall() && SHOTS[name + 'Tall']) name += 'Tall'; const s = SHOTS[name], words = H < 700 ? 420 : 478, r = name === 'heroTall' ? [.5, (H - words + 66) / 2 / H, .98, Math.max(.2, (H - words - 66) / H)] : region(s.side); let e = s.earth; if (r[2] > .9 && e[3] < 50 && !s.aim) e = [-.75, e[1] + .12, e[2] * 1.5, e[3]];   // on a phone, step back so the whole Earth fits
+  const vec = name => { if (tall() && SHOTS[name + 'Tall']) name += 'Tall'; const s = SHOTS[name], words = H < 700 ? 480 : 545, r = name === 'heroTall' ? [.5, (H - words + 66) / 2 / H, .98, Math.max(.2, (H - words - 66) / H)] : region(s.side); let e = s.earth; if (r[2] > .9 && e[3] < 50 && !s.aim) e = [-.75, e[1] + .12, e[2] * 1.5, e[3]];   // on a phone, step back so the whole Earth fits
     let face = s.face, up = s.rise || [.4, .1]; if (s.rise && !tall()) { const k = Math.max(.78, Math.min(1.2, W / H / 1.94)); e = [e[0] * k, ...e.slice(1)]; face = facing(e, [s.aim[0] * k, s.aim[1]]); up = [up[0] * k, up[1]]; }      // a wider window spreads the picture out
-    return [...s.at, s.az, s.el, s.w, s.h, ...r, s.roll, s.night, s.alt, s.flame, s.heart, ...e, ...face, s.dawn, s.name, s.calls, s.certs, s.tags, s.crew, s.cap, s.sats, s.bands, 0, 0, 0, 0, s.rise ? 1 : 0, ...up]; };
+    return [...s.at, s.az, s.el, s.w, s.h, ...r, s.roll, s.night, s.alt, s.flame, s.heart, ...e, ...face, s.dawn, s.dusk, s.honors, s.name, s.calls, s.certs, s.tags, s.crew, s.cap, s.sats, s.bands, 0, 0, 0, 0, s.rise ? 1 : 0, ...up]; };
   // the same stop from the inside: so close to the glass that the window's frame is out of the picture
   const within = (name, go) => { const [w, l, m, tl = l, tm = m] = INSIDE[name], [a, b] = tall() ? [tl, tm] : [l, m], q = vec(name), set = o => { for (const k in o) q[keys.indexOf(k)] = o[k]; }, asp = W / H, up = tall();
     set({ x: 0, y: BAY[w], z: .3, az: 0, el: 0, w: up ? .01 : 1.15 + .325 * asp, h: up ? 1.549 : .01, cx: .5, cy: .5, aw: 1, ah: 1, roll: 90, in: 1, yaw: mix(a, b, go), go }); return q; };
@@ -324,14 +330,14 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
     camera.position.set(v.x + dist * Math.sin(az) * Math.cos(el), v.y + dist * Math.sin(el), v.z + dist * Math.cos(az) * Math.cos(el));
     V.set(v.x, v.y, v.z); if (show1) { const q = show1.shake * v.h; V.x += q * (Math.sin(clock * 61) + Math.sin(clock * 37.3)); V.y += q * (Math.sin(clock * 53.7) + Math.sin(clock * 29.1)); } camera.lookAt(V); camera.setViewOffset(W, H, -(v.cx - .5) * W, -(v.cy - .5) * H, W, H); camera.updateMatrixWorld();
     title.visible = v.name > .01 && !tall(); title.position.y = -3.1 - (v.alt + 3.4) * .9 - 7 * (1 - (opening ? ease(.60, .94, launch) : ease(0, .55, launch))) + (still ? 0 : Math.sin(clock * .6) * .03);
-    camera.updateMatrixWorld(); certs.update(dt, v.certs, az, tall(), camera, still ? 0 : mx, still ? 0 : my); life?.update(clock, still); crew.update(still ? 0 : clock, v.crew, camera, ship); bands.update(still ? 0 : dt, still ? 0 : clock, v.bands, camera, ship, tall()); cap.update(still ? 0 : clock, v.cap, ship.rotation.z, tip);
+    camera.updateMatrixWorld(); certs.update(dt, v.certs, az, tall(), camera, still ? 0 : mx, still ? 0 : my); life?.update(clock, still); crew.update(still ? 0 : clock, v.crew, camera, ship); bands.update(still ? 0 : dt, still ? 0 : clock, v.bands, camera, ship, tall()); honors.update(still ? 0 : dt, clock, v.honors * ease(opening ? .80 : .55, 1, launch), camera, tall()); cap.update(still ? 0 : clock, v.cap, ship.rotation.z, tip);
     calls.mesh.visible = v.calls > .02; calls.uniforms.show.value = v.calls; calls.uniforms.time.value = still ? 4 : clock; calls.uniforms.size.value.set(W, H); if (calls.mesh.visible) calls.mesh.position.set(BAY.phone, 0, 0).applyAxisAngle(Z, ship.rotation.z).add(lift.position);
-    const n = v.night, dawn = v.dawn; sky.material.uniforms.dawn.value = cu.dawn.value = dawn; sky.material.uniforms.night.value = n; cu.night.value = n; cu.lift.value = v.alt; stars.material.uniforms.night.value = Math.max(ease(.45, 1, n), dark.value * .9); stars.position.copy(camera.position);
+    const n = v.night, dawn = v.dawn; dusk.value = v.dusk * (1 - (show1?.dark || 0));  sky.material.uniforms.dawn.value = cu.dawn.value = dawn; sky.material.uniforms.night.value = n; cu.night.value = n; cu.lift.value = v.alt; stars.material.uniforms.night.value = Math.max(ease(.45, 1, n), dark.value * .9, dusk.value * .62); stars.position.copy(camera.position);
     V.set(camera.position.x - 300 * Math.sin(az), camera.position.y, camera.position.z - 300 * Math.cos(az)).project(camera); sky.material.uniforms.horizon.value = Math.min(1.4, Math.max(-.6, V.y * .5 + .5 - .01)); sky.material.uniforms.aspect.value = aspect;
     V.set(camera.position.x + 300 * Math.sin(rad(-14.5)), camera.position.y + 16, camera.position.z - 300 * Math.cos(rad(-14.5))).project(camera); sky.material.uniforms.sunAt.value.set(V.x * .5 + .5, V.y * .5 + .5);
     fu.power.value = show1 ? show1.power : v.flame * (1 + .5 * (1 - up)); cu.glow.value = (.6 + 1.1 * v.name) * fu.power.value; engineAt.getWorldPosition(cu.engine.value); fire.intensity = (26 + 60 * (show1?.dark || 0)) * fu.power.value; smoke.uniforms.power.value = fu.power.value; smoke.mesh.visible = n < .5; smoke.uniforms.back.value.set(-Math.cos(ship.rotation.z), -Math.sin(ship.rotation.z), 0);
-    const dim = dark.value = show1?.dark || 0; onSky(Math.max(dim, mix(n, 1, ease(.25, .7, v.in)))); scene.environment = n > .5 ? skySpace : skyDay; scene.environmentIntensity = n > .5 ? mix(.55, 1.05, n * 2 - 1) : mix(mix(.92, .78, dawn), .35, n * 2) * (1 - .90 * dim);
-    sun.intensity = mix(mix(2.2, 3.3, dawn), 3.4, n) * (1 - .97 * dim); sun.color.setRGB(1, mix(mix(.905, .66, dawn), .97, n), mix(mix(.80, .36, dawn), .93, n)); bounce.intensity = mix(0, .8, n) + .35 * dim;
+    const dim = dark.value = show1?.dark || 0; onSky(Math.max(dim, dusk.value, mix(n, 1, ease(.25, .7, v.in)))); scene.environment = n > .5 ? skySpace : skyDay; scene.environmentIntensity = n > .5 ? mix(.55, 1.05, n * 2 - 1) : mix(mix(.92, .78, dawn), .35, n * 2) * (1 - .90 * dim) * (1 - .52 * dusk.value);
+    sun.intensity = mix(mix(2.2, 3.3, dawn), 3.4, n) * (1 - .97 * dim); sun.color.setRGB(1, mix(mix(.905, .66, dawn), .97, n), mix(mix(.80, .36, dawn), .93, n)); bounce.intensity = mix(0, .8, n) + .35 * dim + .9 * dusk.value;
     sun.target.position.set(v.er < 50 && n > .9 ? 0 : Math.max(-4, Math.min(4, v.x)), 0, 0); sun.position.set(mix(-12, -21, dawn), mix(16, 6.5, dawn), mix(14, 11, dawn)).add(sun.target.position); sun.shadow.intensity = mix(.62, .95, n);
     // Earth hangs in front of the camera, whatever the camera is doing
     const show = ease(.5, 1, n); eu.show.value = show; earth.visible = show > .001; if (n > .02) loadEarth(); if (n > .5 && (v.er < 50)) loadHome(); for (const k of ['near', 'na']) if (eu[k].value && eu[k].value < 1) eu[k].value = Math.min(1, eu[k].value + dt * 1.6);
@@ -468,6 +474,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
     // into one of the glass worlds. go: moves the page to its section
     dive(n, go) { if (still || !(v.tags > .5) || !globes.spot(n)) return false; worlds.want([n]); return globes.dive(n, () => { go(); now = goal.slice(); world = goalWorld; worldShot = goalShot; lookX = lookY = toX = toY = 0; }); }, focus(i) { certs.focus(i); if (still) draw(); },
     // the hospital wristbands
+    honors(list) { honors.set(list); if (still) draw(); }, honorAt(x, y) { if (!ready || !now || v.honors < .6) return -1; ray.setFromCamera(new T.Vector2(x / W * 2 - 1, 1 - y / H * 2), camera); const q = ray.intersectObjects([...honors.hits, hull], true)[0]; return q && honors.hits.includes(q.object) && q.point.z > honors.group.position.z ? q.object.userData.i : -1; }, honor(i) { if (still && i !== honors.hot) { honors.hover(i); draw(); } else honors.hover(i); },
     asks(list) { bands.set(list); }, ask(i) { bands.focus(i); if (still) draw(); }, askAt(x, y) { if (!ready || !now || v.bands < .6) return -1; ray.setFromCamera(new T.Vector2(x / W * 2 - 1, 1 - y / H * 2), camera); const q = ray.intersectObjects(bands.hits, false)[0]; return q ? q.object.userData.i : -1; },
     // which certificate is under the pointer, if any
     certAt(x, y) { if (!ready || !now || v.certs < .6) return -1; ray.setFromCamera(new T.Vector2(x / W * 2 - 1, 1 - y / H * 2), camera); const q = ray.intersectObjects([...certs.cards, hull], true)[0]; return q && q.object.userData.i !== undefined ? q.object.userData.i : -1; },
