@@ -13,6 +13,7 @@ import { createPulse } from './pulse.js';
 import { createSmoke, createCalls, createCertificates, createLife, createCrew, createCap } from './extras.js';
 
 const MID = 8.04;                                           // middle of the rocket, so it turns about its center
+const LONG = 16.4, MIDDLE = -.5, FORE = .93;      // the rocket from its nozzles to its nose, and where its middle is
 const BAY = { google: -4.87, gpu: -3.13, wok: -1.39, pho: .35, mars: 2.09, phone: 3.83 };
 const HEART = [3, 11, 0];
 const rad = d => d * Math.PI / 180, mix = (a, b, t) => a + (b - a) * t;
@@ -32,8 +33,8 @@ const base = { side: 'r', in: 0, yaw: 0, pitch: 0, go: 0, az: 0, el: 5, w: 8, h:
 const LOW = [6, -109, -150, 100], NEAR = [0, -.55, -9.4, 3.3];
 const PIN = [42.374, -71.11];                                // Cambridge, Massachusetts: latitude, longitude
 export const SHOTS = {
-  hero:     { at: [-.5, .5, 0], side: 'h', az: 12, el: -3, w: 18.4, h: 3, roll: 9, alt: -1.6, sunAz: 7, dawn: 1, dusk: 1, flame: 1.5, name: 1 },
-  heroTall: { at: [3.1, 1.2, 0], az: 12, el: -3, w: 7.4, h: 3, roll: 22, alt: -1.6, sunAz: 6, dawn: 1, dusk: 1, flame: 1.5, name: 1 },
+  hero:     { at: [-.5, .5, 0], side: 'h', az: 12, el: -3, w: 18.4, h: 3, roll: 0, alt: -1.6, sunAz: 7, dawn: 1, dusk: 1, flame: 1.5, name: 1 },
+  heroTall: { at: [0, 0, 0], az: 22, el: -3, w: 16, h: 9, roll: 30, alt: -1.6, sunAz: 9, dawn: 1, dusk: 1, flame: 1.5, name: 1 },
   reasons:  { at: [1.55, -.1, 0], az: -8, el: 7, w: 8.6, h: 10.4, roll: 90, night: 1, alt: 66, earth: [10, -112, -150, 100], bands: 1 },
   reasonsTall: { at: [0, -.1, 0], az: -8, el: 7, w: 8.6, h: 10.4, roll: 90, night: 1, alt: 66, earth: [10, -112, -150, 100], bands: 1 },
   papers:   { at: [0, -.1, 0], az: -10, el: 4, w: 9, h: 11.8, roll: 88, alt: 9, sunAz: 8, dawn: 1, dusk: 1, certs: 1 },
@@ -245,6 +246,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
 
   // ---------- rocket ----------
   const lift = new T.Group(), ship = new T.Group(), hull = new T.Group(); scene.add(lift); lift.add(ship); ship.add(hull); hull.position.x = -MID;
+  const C = new T.Vector3(), GLASS = .95, DEEP = -.05; let centred = false;
   const loads = [], lamps = [], title = new T.Group(); let NAMEW = 1, heart = null, life = null, ready = false;
   const smoke = createSmoke(cu, small ? 34 : 64, rnd); scene.add(smoke.mesh);
   const calls = createCalls(rnd); scene.add(calls.mesh);
@@ -314,9 +316,15 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
   const keys = ['x', 'y', 'z', 'az', 'el', 'w', 'h', 'cx', 'cy', 'aw', 'ah', 'roll', 'night', 'alt', 'flame', 'heart', 'ex', 'ey', 'ez', 'er', 'lat', 'lon', 'dawn', 'dusk', 'name', 'calls', 'certs', 'tags', 'crew', 'cap', 'bands', 'in', 'yaw', 'pitch', 'go', 'rise', 'rx', 'ry', 'lean', 'sunAz'];
   const tall = () => W < 820 || W / H < .95;
   const region = side => tall() ? [.5, side === 'b' ? .36 : .26, .98, side === 'b' ? .5 : .42] : side === 'b' ? [.5, .67, .92, .56] : side === 'f' ? [.73, .29, .46, .30] : side === 'h' ? [.5, H < 700 ? .462 : .482, .98, .40] : side === 'c' ? [.5, .50, .96, .98] : side === 'l' ? [.29, .52, .50, .84] : [.72, .52, .54, .86];
-  let roomy = 1; const fit = () => { if (pitch?.offsetParent) roomy = Math.min(1, Math.max(0, (pitch.offsetTop - 316) / 92)); return roomy; };      // on a phone: how much room the words leave for the name and the rocket, 0 to 1
-  const wider = () => Math.max(0, W / 430 - 1);                     // an upright tablet gets everything bigger and lower
-  const vec = name => { if (tall() && SHOTS[name + 'Tall']) name += 'Tall'; const s = SHOTS[name], words = H < 700 ? 480 : 545, r = name === 'heroTall' ? [.5, (162 + 92 * fit() + 97 * wider()) / H, .98, (200 + 200 * wider()) / H] : region(s.side); let e = s.earth; if (r[2] > .9 && e[3] < 50 && !s.aim) e = [-.75, e[1] + .12, e[2] * 1.5, e[3]];   // on a phone, step back so the whole Earth fits
+  // On a phone the whole rocket stands at a slant between the name and the words, as big as that room allows
+  const wider = () => Math.max(0, W / 430 - 1), nameY = () => 121 + 92 * wider(); let words0 = 470;      // wider: an upright tablet gets everything bigger and lower
+  const slant = () => { if (pitch?.offsetParent) words0 = pitch.offsetTop; const top = nameY() + 38 * (1 + wider()), low = words0 - 10, wide = W - 12, high = Math.max(150, low - top); let best = null;
+    for (let d = 8; d <= 44; d++) { const c = Math.cos(rad(d)), q = Math.sin(rad(d)), w = LONG * FORE * c + q, h = LONG * FORE * q + 1.5 * c, k = Math.min(wide / w, high / h); if (!best || k >= best.k) best = { k, d, w, h }; }
+    return { ...SHOTS.heroTall, at: [MIDDLE * Math.cos(rad(best.d)) - .5 * Math.sin(rad(best.d)), MIDDLE * Math.sin(rad(best.d)) - .7 * Math.cos(rad(best.d)), 0], roll: best.d, w: best.w, h: best.h, box: [.5, (top + high / 2) / H, wide / W, high / H] }; };
+  // A small or sideways window: the name takes less room, and the rocket lies between it and the words
+  const tight = () => !tall() && (W < 1180 || H < 600), nameW = () => tight() ? Math.min(.56, .84 * H / W) : .56, nameLow = () => tight() ? Math.max(60 + .185 * nameW() * W, H >= 600 ? .29 * H : 0) : .305 * H;
+  const level = () => { if (pitch?.offsetParent) words0 = pitch.offsetTop; const top = nameLow() + 6, high = Math.max(80, words0 - (H < 480 ? 6 : 30) - top); return { ...SHOTS.hero, h: 3.3, box: [.5, (top + high / 2) / H, .98, high / H] }; };
+  const vec = name => { if (tall() && SHOTS[name + 'Tall']) name += 'Tall'; const s = name === 'heroTall' ? slant() : name === 'hero' && tight() ? level() : SHOTS[name], words = H < 700 ? 480 : 545, r = s.box || region(s.side); let e = s.earth; if (r[2] > .9 && e[3] < 50 && !s.aim) e = [-.75, e[1] + .12, e[2] * 1.5, e[3]];   // on a phone, step back so the whole Earth fits
     let face = s.face, up = s.rise || [.4, .1]; if (s.rise && !tall()) { const k = Math.max(.78, Math.min(1.2, W / H / 1.94)); e = [e[0] * k, ...e.slice(1)]; face = facing(e, [s.aim[0] * k, s.aim[1]]); up = [up[0] * k, up[1]]; }      // a wider window spreads the picture out
     return [...s.at, s.az, s.el, s.w, s.h, ...r, s.roll, s.night, s.alt, s.flame, s.heart, ...e, ...face, s.dawn, s.dusk, s.name, s.calls, s.certs, s.tags, s.crew, s.cap, s.bands, 0, 0, 0, 0, s.rise ? 1 : 0, ...up, s.lean, s.sunAz]; };
   // the same stop from the inside: so close to the glass that the window's frame is out of the picture
@@ -329,14 +337,16 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
   function place(dt) {
     keys.forEach((k, i) => v[k] = now[i]);
     const show1 = liftoff(), up = 1 - (1 - launch) ** 3, idle = still ? 0 : Math.sin(clock * .7);
-    const from = show1 ? show1.back || 0 : (v.name > .5 ? 24 : 15) * (1 - up), way = v.name > .5 ? rad(v.roll) : Math.PI / 2; lift.position.x = -from * Math.cos(way); lift.position.y = (show1?.y || 0) - from * Math.sin(way) + (show1 ? 0 : idle * .07);      // it comes in along its own way ship.rotation.x = rad(v.lean); ship.rotation.z = rad(v.roll) + (still ? 0 : Math.sin(clock * .43) * .006);
-    loads.forEach((l, i) => { l.rotation.z = -ship.rotation.z; const on = NAMES[i] === hot ? 1 : 0, g = 1 + (.07 + .07 * v.name) * on, k = Math.min(1, dt * 7); l.scale.setScalar(l.scale.x + (g - l.scale.x) * k); const lamp = lamps[i]; lamp.emissiveIntensity += (1 + .28 * on * v.name - lamp.emissiveIntensity) * k;
+    const from = show1 ? show1.back || 0 : (v.name > .5 ? 24 : 15) * (1 - up), way = v.name > .5 ? rad(v.roll) : Math.PI / 2; lift.position.x = -from * Math.cos(way); lift.position.y = (show1?.y || 0) - from * Math.sin(way) + (show1 ? 0 : idle * .07);      // it comes in along its own way
+    ship.rotation.x = rad(v.lean); ship.rotation.z = rad(v.roll) + (still ? 0 : Math.sin(clock * .43) * .006);
+    loads.forEach((l, i) => { l.rotation.z = -ship.rotation.z; const on = NAMES[i] === hot ? 1 : 0, g = (1 + (.07 + .07 * v.name) * on) * (tall() ? 1 + .2 * v.name : 1), k = Math.min(1, dt * 7); l.scale.setScalar(l.scale.x + (g - l.scale.x) * k); const lamp = lamps[i]; lamp.emissiveIntensity += (1 + ((tall() ? .45 : 0) + .28 * on) * v.name - lamp.emissiveIntensity) * k;
       if (NAMES[i] === 'phone' && v.name > .5 && !still) { const r = clock % 4.8; if (r < 1.1) l.rotation.z += .045 * Math.sin(r * 62) * Math.sin(r / 1.1 * Math.PI); } });      // the cargo stays level whichever way the rocket points
     const fov = camera.fov, tan = Math.tan(rad(fov / 2)), aspect = W / H;
     const dist = Math.max(v.h / (2 * tan * v.ah), v.w / (2 * tan * aspect * v.aw)), out = 1 - ease(.2, .9, v.in), drift = still || held ? 0 : Math.sin(clock * .33) * 3.4 * ease(.6, 1, launch), az = rad(v.az + (mx * 6 + spinX + drift) * out), el = rad(Math.min(60, Math.max(-50, v.el + (my * 3.2 + spinY) * out)));
     camera.position.set(v.x + dist * Math.sin(az) * Math.cos(el), v.y + dist * Math.sin(el), v.z + dist * Math.cos(az) * Math.cos(el));
+    if (v.name > .01 || centred) { centred = v.name > .01; C.copy(camera.position); ship.updateWorldMatrix(true, false); ship.worldToLocal(C); const k = (DEEP - C.z) / (GLASS - C.z); loads.forEach((l, i) => { const x = BAY[NAMES[i]]; l.position.x = x + MID + ((C.x + k * (x - C.x)) - x) * v.name; l.position.y = (C.y - k * C.y) * v.name; }); }
     V.set(v.x, v.y, v.z); if (show1) { const q = show1.shake * v.h; V.x += q * (Math.sin(clock * 61) + Math.sin(clock * 37.3)); V.y += q * (Math.sin(clock * 53.7) + Math.sin(clock * 29.1)); } camera.lookAt(V); camera.setViewOffset(W, H, -(v.cx - .5) * W, -(v.cy - .5) * H, W, H); camera.updateMatrixWorld();
-    const NAMEAT = tall() ? [.045, (126 + 46 * roomy + 78 * wider()) / H, .79 + .09 * roomy] : [.047, .305, .56]; title.visible = v.name > .01; { const wide = 2 * dist * tan * aspect, high = wide / aspect, k = wide * NAMEAT[2] / NAMEW, turn = rad(SHOTS.hero.az); title.scale.setScalar(k); title.rotation.y = turn - .10; title.position.set(v.x, v.y + high * (v.cy - NAMEAT[1]), v.z); title.position.x += Math.cos(turn) * wide * (NAMEAT[0] - v.cx); title.position.z -= Math.sin(turn) * wide * (NAMEAT[0] - v.cx); } title.position.y += 6 * (1 - (opening ? ease(.60, .94, launch) : ease(0, .55, launch))) + (still ? 0 : Math.sin(clock * .6) * .03);
+    const NAMEAT = tall() ? [.045, nameY() / H, .79] : [.047, nameLow() / H, nameW()]; title.visible = v.name > .01; { const wide = 2 * dist * tan * aspect, high = wide / aspect, k = wide * NAMEAT[2] / NAMEW, turn = rad(SHOTS.hero.az); title.scale.setScalar(k); title.rotation.y = turn - .10; title.position.set(v.x, v.y + high * (v.cy - NAMEAT[1]), v.z); title.position.x += Math.cos(turn) * wide * (NAMEAT[0] - v.cx); title.position.z -= Math.sin(turn) * wide * (NAMEAT[0] - v.cx); } title.position.y += 6 * (1 - (opening ? ease(.60, .94, launch) : ease(0, .55, launch))) + (still ? 0 : Math.sin(clock * .6) * .03);
     camera.updateMatrixWorld(); certs.update(dt, v.certs, az, tall(), camera, still ? 0 : mx, still ? 0 : my); life?.update(clock, still); crew.update(still ? 0 : clock, v.crew, camera, ship); bands.update(still ? 0 : dt, still ? 0 : clock, v.bands, camera, ship, tall()); cap.update(still ? 0 : clock, v.cap, ship.rotation.z, tip);
     calls.mesh.visible = v.calls > .02; calls.uniforms.show.value = v.calls; calls.uniforms.time.value = still ? 4 : clock; calls.uniforms.size.value.set(W, H); if (calls.mesh.visible) calls.mesh.position.set(BAY.phone, 0, 0).applyAxisAngle(Z, ship.rotation.z).add(lift.position);
     const n = v.night, dawn = v.dawn; dusk.value = v.dusk * (1 - (show1?.dark || 0));  sky.material.uniforms.dawn.value = cu.dawn.value = dawn; sky.material.uniforms.night.value = n; cu.night.value = n; cu.lift.value = v.alt; stars.material.uniforms.night.value = Math.max(ease(.45, 1, n), dark.value * .9, dusk.value * .62); stars.position.copy(camera.position);
@@ -397,7 +407,8 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
   // the names under the rocket's windows on the first screen
   function names() {
     const on = v.name > .9 && launch > .93 && v.in < .05; for (const n in rooms) { const el = rooms[n]; if (!on) { el.classList.remove('on'); continue; }
-      V.set(BAY[n], -1.16, .35).applyMatrix4(ship.matrixWorld).project(camera); const x = (V.x * .5 + .5) * W, y = (.5 - V.y * .5) * H, half = el.offsetWidth / 2; el.classList.toggle('on', x > half + 4 && x < W - half - 4); el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translateX(-50%)`; }
+if (tall()) { V.set(BAY[n], 1.1, 0).applyMatrix4(ship.matrixWorld).project(camera); const gap = 2 + 8 / Math.tan(Math.max(.2, ship.rotation.z)), x = (V.x * .5 + .5) * W - gap, y = (.5 - V.y * .5) * H, left = x > el.offsetWidth; if (!left) V.set(BAY[n], -.8, 0).applyMatrix4(ship.matrixWorld).project(camera); el.classList.add('on'); el.style.transform = left ? `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-100%, -50%)` : `translate(${((V.x * .5 + .5) * W + gap).toFixed(1)}px, ${((.5 - V.y * .5) * H).toFixed(1)}px) translate(0, -50%)`; continue; }      // on a phone: beside the slanted rocket, like steps
+      V.set(BAY[n], -1.16, GLASS).applyMatrix4(ship.matrixWorld).project(camera); const x = (V.x * .5 + .5) * W, y = (.5 - V.y * .5) * H, half = el.offsetWidth / 2; el.classList.toggle('on', x > half + 4 && x < W - half - 4); el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translateX(-50%)`; }
   }
   // ---------- drawing, with glow where the device can keep up ----------
   let shine = createGlow(renderer, small);
