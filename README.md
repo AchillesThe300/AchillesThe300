@@ -3,7 +3,7 @@
 <a href="https://davidjuniportfolio.org"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/netflix/banner-phone.svg" /><img src="./assets/netflix/banner.svg" alt="David &quot;Toan&quot; Juni. 50+ hospital calls routed every day. Hospital communication operator and business administration student at Harvard Extension School, combining hospital operations, data analytics and GPU cloud work. BLS certified. Cambridge, Massachusetts" width="100%" /></picture></a>
 
 <a href="https://davidjuniportfolio.org"><img src="./assets/netflix/b-portfolio.svg" alt="View My Portfolio" height="62" /></a>
-<a href="./Juni%2C%20David%20%5BResume%5D.pdf"><img src="./assets/netflix/b-resume.svg" alt="My Resume" height="62" /></a>
+<a href="https://github.com/AchillesThe300/AchillesThe300/raw/main/Juni%2C%20David%20%5BResume%5D.pdf"><img src="./assets/netflix/b-resume.svg" alt="My Resume" height="62" /></a>
 
 <a href="./Juni%2C%20David%20%5BCover%20Letter%5D.pdf"><img src="./assets/netflix/b-cover-letter.svg" alt="Cover Letter" height="51" /></a>
 <a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/netflix/b-linkedin.svg" alt="LinkedIn" height="51" /></a>
@@ -176,7 +176,7 @@ https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 
 <a href="mailto:David.Juni.Works@Outlook.com"><img src="./assets/netflix/b-email.svg" alt="Email" height="56" /></a>
 <a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/netflix/b-linkedin.svg" alt="LinkedIn" height="56" /></a>
-<a href="./Juni%2C%20David%20%5BResume%5D.pdf"><img src="./assets/netflix/b-resume.svg" alt="My Resume" height="56" /></a>
+<a href="https://github.com/AchillesThe300/AchillesThe300/raw/main/Juni%2C%20David%20%5BResume%5D.pdf"><img src="./assets/netflix/b-resume.svg" alt="My Resume" height="56" /></a>
 <a href="./Juni%2C%20David%20%5BCover%20Letter%5D.pdf"><img src="./assets/netflix/b-cover-letter.svg" alt="Cover Letter" height="56" /></a>
 
 </div>
