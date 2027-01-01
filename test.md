@@ -1,1 +1,0 @@
-<picture><source type="image/avif" media="(prefers-reduced-motion: no-preference)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/claude/project-thread-kefa46/t.avif"><img src="./t.webp" width="66.6667%" align="top" alt="a"></picture><img src="./t.avif" width="33.3333%" align="top" alt="b">
