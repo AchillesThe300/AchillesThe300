@@ -13,6 +13,10 @@
   ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
 
+/img/share-*
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
+
 /
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
