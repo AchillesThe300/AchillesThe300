@@ -63,7 +63,8 @@ function update(k) {
   const y = scrollY + innerHeight / 2; let i = 0; while (i < spans.length - 1 && y > spans[i + 1][0]) i++;
   const a = stops[i], b = stops[Math.min(i + 1, stops.length - 1)], from = spans[i][1], to = (spans[i + 1] || spans[i])[0];
   let t = y <= from || to <= from ? 0 : Math.min(1, (y - from) / (to - from)); t = Math.min(1, Math.max(0, (t - .12) / .76)); t = t * t * (3 - 2 * t);
-  for (const q of stops) q.style.opacity = q === a && a !== b && t > 0 && q.id !== 'certificates' ? Math.max(0, 1 - t * 3.2).toFixed(3) : '';   // the words clear the view during a flight
+  const spill = Math.max(0, a.offsetHeight - innerHeight); $('#rooms').classList.toggle('off', scrollY > 24);      // on a small phone the first screen is longer than the window
+  for (const q of stops) q.style.opacity = q === a && a !== b && q.matches('.hero') ? Math.max(0, 1 - Math.max(0, scrollY - spill) / innerHeight * 4).toFixed(3) : q === a && a !== b && t > 0 && q.id !== 'certificates' ? Math.max(0, 1 - t * 3.2).toFixed(3) : '';   // the words clear the view during a flight
   for (const q of [a, b]) {                        // words fade out before they slide under the menu
     const w = q.querySelector('.text'), shaded = q.matches('.world, .bare') && w.id !== 'game';                  // where the picture is only shaded, each piece fades by itself, so the shade stays whole
     for (const c of shaded ? w.children : [w]) { const cut = (compact.matches ? 56 : 74) - c.getBoundingClientRect().top; c.style.maskImage = c.style.webkitMaskImage = cut > 0 ? `linear-gradient(transparent ${cut}px, #000 ${cut + 46}px)` : ''; }
@@ -167,12 +168,7 @@ function playBand() {
 bandButton.addEventListener('click', () => song.length ? stopBand() : playBand());
 new IntersectionObserver(([e]) => { if (!e.isIntersecting) stopBand(); }).observe($('#music'));
 
-// the logo plate leans a little towards the mouse
-const plate = $('.marks'); createWall($('#bays'), { still });
-if (!still && matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => {
-  if (page.id !== 'home') return;
-  plate.style.setProperty('--ry', ((e.clientX / innerWidth - .5) * 7).toFixed(2) + 'deg'); plate.style.setProperty('--rx', ((.35 - e.clientY / innerHeight) * 7).toFixed(2) + 'deg');
-}, { passive: true });
+createWall($('#bays'), { still });
 
 // moving previews play only while they are on screen
 if (!still) {
@@ -276,30 +272,34 @@ function first() { try { const seen = sessionStorage.getItem('launched'); sessio
 show(location.hash || '#home', true);
 document.fonts?.ready.then(() => { measure(); update(); });
 // Without 3D graphics, or with far too little of it, still pictures take its place. ?3d in the address asks for 3D all the same.
-const tags = Object.fromEntries($$('#tags a').map(a => [a.dataset.bay, a])), asked3d = new URLSearchParams(location.search).has('3d');
+const tags = Object.fromEntries($$('#tags a').map(a => [a.dataset.bay, a])), rooms = Object.fromEntries($$('#rooms a').map(a => [a.dataset.bay, a])), asked3d = new URLSearchParams(location.search).has('3d');
 function pictures(why) {
   if (stills) return; console.info('Showing pictures instead of 3D:', why); const old = view; view = null; old?.stop();
-  stills = createStills($('#sky'), tags); document.documentElement.classList.remove('ready', 'opening'); document.documentElement.classList.add('flat'); document.body.classList.remove('diving'); document.body.style.cursor = '';
+  stills = createStills($('#sky'), tags, rooms); document.documentElement.classList.remove('ready', 'opening'); document.documentElement.classList.add('flat'); document.body.classList.remove('diving'); document.body.style.cursor = '';
   speaker.hidden = true; if (sound.on) sound.toggle(); sky = false; document.body.removeAttribute('style');
   const q = new URLSearchParams(location.search); q.set('3d', '1'); $('#turn-3d').addEventListener('click', e => { e.currentTarget.href = '?' + q + location.hash; }); measure(); update(); ahead(); hold(front, false);
 }
 try {
-  view = createScene($('#sky'), { asked: asked3d, onSlow: () => pictures('this computer draws it too slowly'), still, guest, onSky, pin: $('#pin'), hint, flash: $('#flash'), tags, onProgress: p => $('#load').style.setProperty('--done', p) });
+  view = createScene($('#sky'), { asked: asked3d, onSlow: () => pictures('this computer draws it too slowly'), still, guest, onSky, pin: $('#pin'), hint, flash: $('#flash'), tags, rooms, pitch: $('.hero .pitch'), onProgress: p => $('#load').style.setProperty('--done', p) });
   view.strike('river', 2, true); view.strike('orion', 0, true); view.asks(asks.map(li => li.firstElementChild.textContent)); view.ask(askAt); update(); await document.fonts?.load('600 40px "Host Grotesk"').catch(() => {}); await view.load();
   document.documentElement.classList.add('ready'); update(); ahead(); view?.start({ intro: page.id === 'home' && scrollY < 40, full: first() });
   const hear = (type, go, how) => addEventListener(type, e => { if (view) go(e); }, how);
   const SPOT = { pho: '#pho-saigon', wok: '#golden-wok', mars: '#wall-life', gpu: '#gpu-cloud', google: '#google-developer-groups', phone: '#experience' };
   const click = { control: i => { pickSkill(i < 6 ? i : skills.findIndex(li => li.classList.contains('on')) + 1); sound.play('yes'); }, parade: i => strike(i, .55), river: i => { pickSchool(schools.findIndex(li => +li.dataset.book === i)); sound.play('yes'); }, orion: () => { openAlbum(); sound.play('yes'); }, front: i => { view.strike('front', i); sound.play('yes'); } }, big = e => wowAt?.dataset.wow && view.inside > .9 && (upright.matches ? e.clientY < innerHeight * .45 : e.clientX > innerWidth * .46);
+  // The first screen: while nobody points at a window, one after another lights up, the hospital phone first
+  let aimed = null, turn = 0; const order = Object.keys(rooms), lit = bay => { for (const n in rooms) rooms[n].classList.toggle('hot', n === bay); };
+  if (!still) setInterval(() => { if (!view || aimed || document.hidden || page.id !== 'home' || scrollY > innerHeight * .3) return; const bay = order[turn++ % order.length]; view.hover(bay); lit(bay); }, 2400);
   const free = e => !e.target.closest('a, button, .text, header, dialog');
   const over = e => { if (!free(e)) return {}; if (page.id === 'contact') { const dial = view.phoneAt(e.clientX, e.clientY); return dial && dial !== 'phone' ? { dial } : {}; } const band = view.askAt(e.clientX, e.clientY); if (band >= 0) return { band }; const cert = view.certAt(e.clientX, e.clientY); if (view.heartAt(e.clientX, e.clientY)) return { heart: true }; const thing = view.thingAt(e.clientX, e.clientY); if (thing >= 0) return { thing }; const room = desk.on ? view.roomAt(e.clientX, e.clientY) : -1; return cert >= 0 ? { cert } : room >= 0 ? { room } : { bay: view.bayAt(e.clientX, e.clientY) }; };
   hear('pointermove', e => {
     if (e.pointerType !== 'mouse') return; if (view.dragging) { document.body.style.cursor = 'grabbing'; return; }
-    const o = over(e), tag = e.target.closest('#tags a'); document.body.style.cursor = o.dial || o.bay || o.band >= 0 || o.cert >= 0 || o.room >= 0 || o.thing >= 0 || o.heart ? 'pointer' : ''; view.phone.hover(o.dial || null); view.hover(o.bay || tag?.dataset.bay || null); view.point(o.thing ?? -1); $$('#tags a').forEach(a => a.classList.toggle('hot', a.dataset.bay === o.bay));
+    const o = over(e), tag = e.target.closest('#tags a'); document.body.style.cursor = o.dial || o.bay || o.band >= 0 || o.cert >= 0 || o.room >= 0 || o.thing >= 0 || o.heart ? 'pointer' : ''; view.phone.hover(o.dial || null); aimed = o.bay || tag?.dataset.bay || e.target.closest('#rooms a')?.dataset.bay || null; view.hover(aimed); lit(aimed); view.point(o.thing ?? -1); $$('#tags a').forEach(a => a.classList.toggle('hot', a.dataset.bay === o.bay));
   }, { passive: true });
   hear('click', e => { if (view.dragged) return; const o = over(e); if (o.dial) { if (o.dial === 'handset') contact.call(); else contact.key(o.dial); return; } if (o.heart) return; if (getSelection().toString()) return; if (o.band >= 0) { ask(o.band); sound.play('yes'); return; } if (o.cert >= 0) { if (o.cert === front) showPaper(o.cert); else { hold(o.cert); sound.play('yes'); } } else if (o.thing >= 0) click[view.world]?.(o.thing); else if (o.room >= 0) { desk.pick(o.room); sound.play('yes'); } else if (o.bay) into(o.bay); else if (free(e) && big(e)) burst(); });
   hear('pointerdown', e => { if (e.button === 0 && e.pointerType === 'mouse' && over(e).heart) cpr.hit(); }); hear('click', e => { if (e.pointerType !== 'mouse' && !view.dragged && over(e).heart) cpr.hit(); });
   // a click on a glass world flies into it, and the page jumps to its section behind the picture
   const into = bay => { const go = () => { document.body.classList.remove('diving'); leap = true; history.pushState(null, '', SPOT[bay]); show(SPOT[bay]); leap = false; }; if (view.dive(bay, go)) { document.body.classList.add('diving'); view.hover(null); sound.play?.('yes'); } else location.hash = SPOT[bay]; };
+  $('#rooms').addEventListener('click', () => sound.play?.('yes'));
   $('#tags').addEventListener('click', e => { if (!view) return; const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); into(a.dataset.bay); });
 } catch (err) {
   pictures(err.message);

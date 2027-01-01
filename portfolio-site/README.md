@@ -3,7 +3,7 @@
 Four pages in one site: Home, Experience, Projects and Contact. A 3D rocket flies from the clouds to space as you scroll.
 
 - `index.html` has all the words and links.
-- Home's first screen: `SHOTS.hero` and `SHOTS.heroTall` in scene.js. `lean` tips the rocket's nose toward the viewer, `sunAz: 0` puts the sun behind it, and the 3D name keeps the width of the logo plates (`.marks` in styles.css).
+- Home's first screen: the rocket flies across it and its six windows are links (`#rooms` in index.html, `names()` in scene.js, `.stop.hero` at the end of styles.css). Camera: `SHOTS.hero` (computer) and `SHOTS.heroTall` (phone, upright tablet); the 3D name stands at `NAMEAT`. On a phone the rocket moves up when the words need the room (`fit()`). main.js lights the windows one after another until the visitor points at one. Without 3D: `img/view-rocket.webp` and `view-rocket-tall.webp`; when you retake them, `tools/stills/stills.js` also prints the places of the window names for `ROOM` in stills.js.
 - `styles.css` has the look. `--signal` is the orange, saved for the resume button and the hospital window.
 - `main.js` switches pages, follows the scroll, opens the certificates and downloads the resume.
 - `certificates/` has the 13 certificate PDFs the site opens.
