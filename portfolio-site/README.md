@@ -49,4 +49,5 @@ It needs no build step. Put the folder on any web host.
 ## Contact
 - `phone.js` is the orange phone in real 3D (`phone.json`, soft shadows in `img/phone-shade.webp`), made by `blender/phone_live.py` and packed with gltfpack (`-cc -kn -km -kv -vp 14 -vtf`). It has its own light and is drawn over the scene.
 - `contact.js` holds the nine answers (texts are the `say-1` to `say-9` templates in `index.html`), calling, and the interview letter. The letter opens the visitor's own email app. The website itself sends and stores nothing.
-- `img/resume-netflix.webp` is a picture of that PDF. When the resume changes, make it again under a new name.
+- `resumes/David-Juni-Cover-Letter.pdf` (tools/resumes/cover-letter/make.py) and its picture `img/cover-letter-white.webp` stand beside it in #my-resumes.
+- `img/resume-white.webp` is a picture of the resume PDF. When the resume changes, make it again under a new name.
