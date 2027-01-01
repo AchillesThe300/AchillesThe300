@@ -9,6 +9,8 @@ import { createCpr } from './cpr.js';
 import { ALBUM } from './visor.js';
 import { createTour } from './tour.js';
 import { createContact } from './contact.js';
+import { createFax } from './fax.js';
+import { createStills } from './stills.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,7 +27,7 @@ if (guest) {
   for (const a of document.querySelectorAll('a[href^="mailto:"]')) a.href = a.href.split('?')[0] + '?subject=' + encodeURIComponent('Communication Operator for ' + guest);
   document.title = 'David Juni for ' + guest;
 }
-const hint = $('#hint'), upright = matchMedia('(max-width: 819px), (max-aspect-ratio: 19/20)'); const deskBox = $('#desk'); let desk = null, view = null, page = null, stops = [], spans = [];
+const hint = $('#hint'), upright = matchMedia('(max-width: 819px), (max-aspect-ratio: 19/20)'); const deskBox = $('#desk'); let desk = null, view = null, stills = null, page = null, stops = [], spans = [];
 
 // ---------- which page ----------
 function measure() {
@@ -37,6 +39,7 @@ function measure() {
 function landing(s) {
   const letter = upright.matches && s.querySelector('#letter'); if (letter) return letter.getBoundingClientRect().top + scrollY - 104;      // on a phone the letter comes first, so you see it write itself
   const r = s.querySelector('.text').getBoundingClientRect(), H = innerHeight, sheet = getComputedStyle(s).alignItems === 'end';
+  if (upright.matches && s.querySelector('.story')) return r.top + scrollY - Math.max(H * .4, H - r.height - 14);      // on a phone you land on the project's world, and its story comes up under it
   return r.top + scrollY - (r.height > H - 110 ? 96 : sheet ? H - r.height - 14 : Math.max((H - r.height) / 2, Math.min(92, H - r.height - 12)));
 }
 let leap = false;
@@ -69,16 +72,16 @@ function update(k) {
   const card = (t < .5 ? a : b).querySelector('.text').getBoundingClientRect().top; hint.style.bottom = upright.matches && card < innerHeight * .84 ? innerHeight - card + 16 + 'px' : '';   // the hint rides on top of the words
   offer(t < .3 ? a : t > .85 ? b : null, card);
   document.body.classList.toggle('sunrise', a.dataset.shot === 'hero' && t < .3);   // the sky is dark enough there, the menu needs no shade
-  view?.fly(a.dataset.shot, b.dataset.shot, t, speed, go, t > .3 && t < .5 ? 1 : Math.min(1, card / innerHeight));
+  view?.fly(a.dataset.shot, b.dataset.shot, t, speed, go, t > .3 && t < .5 ? 1 : Math.min(1, card / innerHeight)); stills?.fly(a.dataset.shot, b.dataset.shot, t);
   desk?.show(stops[0].contains(deskBox) && y < spans[0][1] + innerHeight * .25);
   if (!sky) setTone((t < .5 ? a : b).dataset.tone);
 }
 // the glass button in the picture: one big moment for the world you are in
 const wow = $('#wow'); let wowAt = null;
-function offer(stop, card) { const words = stop?.dataset.wow || ''; if (stop !== wowAt) { wowAt = stop; wow.classList.toggle('on', !!words); if (words) wow.classList.toggle('show', !!stop.closest('#music')); if (words) { wow.textContent = words; wow.hidden = false; } } if (words) { wow.style.bottom = upright.matches ? innerHeight - card + 14 + 'px' : ''; if (upright.matches) hint.style.bottom = innerHeight - card + 76 + 'px'; } }
+function offer(stop, card) { const words = stop?.dataset.wow || ''; if (stop !== wowAt) { wowAt = stop; wow.classList.toggle('on', !!words); if (words) wow.classList.toggle('show', !!stop.closest('#music')); if (words) { wow.textContent = words; wow.hidden = false; } } if (words) { wow.style.bottom = upright.matches ? innerHeight - card + 14 + 'px' : ''; wow.classList.toggle('on', !upright.matches || card > 190); if (upright.matches) hint.style.bottom = innerHeight - card + 76 + 'px'; } }
 function burst() { const shot = wowAt?.dataset.shot, name = { hackathon: 'mars', newyork: 'parade', florida: 'parade' }[shot] || shot; if (!wowAt?.dataset.wow) return; view?.strike(name, shot === 'florida' ? 101 : 100); sound.play('push'); if (shot === 'florida' && sound.on) [500, 900, 1300, 1700].forEach(t => setTimeout(() => sound.play('push'), t)); }
 wow.addEventListener('click', burst);
-function ahead() { if (view && !navigator.connection?.saveData) view.soon(stops.map(q => q.dataset.shot)); }                   // the rooms of this page, before you reach them
+function ahead() { stills?.soon(stops.map(q => q.dataset.shot)); if (view && !navigator.connection?.saveData) view.soon(stops.map(q => q.dataset.shot)); }                   // the rooms of this page, before you reach them
 function setTone(tone) { if (!document.body.classList.contains(tone)) { document.body.classList.remove('day', 'night'); document.body.classList.add(tone); } }
 // once the 3D runs, the menu and the words follow the real color of the sky (0 is day, 1 is space)
 let sky = false, dusk = -1;
@@ -133,6 +136,8 @@ const work = () => { if (!onShift || !view) return; view.strike('phone', duty); 
 const pickShift = rows(shift, (li, i, mine) => { duty = i; work(); view?.face((upright.matches ? TALL : LOOK)[i]); }, 6500);
 new IntersectionObserver(([e]) => { if (e.isIntersecting === onShift) return; onShift = e.isIntersecting; if (onShift) { work(); if (duty) view?.face((upright.matches ? TALL : LOOK)[duty]); } else { view?.strike('phone', -1); view?.call(-1); } }, { threshold: .5 }).observe(shift);
 if (!still) setInterval(() => { if (onShift && duty === 0 && !document.hidden) work(); }, 1700);
+// The three projects: each chapter looks at another part of its world. Nothing turns until you choose.
+for (const [name, looks] of [['#mars-story', [2, 9, -9, 5]], ['#pho-story', [-7, 8, 0, 5]], ['#wok-story', [-9, 9, 0, 5]]]) rows($(name), (li, i, mine) => { if (mine && !upright.matches) view?.face(looks[i]); });
 // GPU Cloud: the open row is what the chip city does. Google Program: one more app takes off.
 rows($('#chip'), (li, i) => view?.strike('gpu', i), 7500);
 let flown = 0; $('#launch').addEventListener('click', () => { flown++; view?.strike('google', 0); sound.play('yes'); $('#sky-count').textContent = flown === 1 ? 'Your app is in the sky. Launch another one.' : `You launched ${flown} apps.`; });
@@ -181,7 +186,7 @@ const key = a => a.href.split('/').pop().replace('.pdf', '');
 const which = $('#which'), countOf = $('#cert-count'); let front = 0, picked = false;
 function hold(i, mine = true) {           // the certificate that flies to the front
   if (mine) picked = true; front = (i + papers.length) % papers.length; const a = papers[front]; papers.forEach((q, k) => k === front ? q.setAttribute('aria-current', 'true') : q.removeAttribute('aria-current'));
-  which.firstElementChild.textContent = a.querySelector('b').textContent; which.children[1].textContent = a.dataset.why; which.lastElementChild.textContent = a.querySelector('.from').textContent; countOf.textContent = `${front + 1} of ${papers.length}`; view?.focus(front);
+  which.firstElementChild.textContent = a.querySelector('b').textContent; which.children[1].textContent = a.dataset.why; which.lastElementChild.textContent = a.querySelector('.from').textContent; countOf.textContent = `${front + 1} of ${papers.length}`; view?.focus(front); if (stills) { const big = $('#cert-front'), file = `img/cert-${key(a)}.webp`; if (big.getAttribute('src') !== file) { big.src = file; if (mine && !still) big.animate([{ transform: 'rotateY(50deg) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }); } }
 }
 function showPaper(i) {
   shown = (i + papers.length) % papers.length; const a = papers[shown], img = paper.querySelector('img'), name = a.querySelector('b').textContent;
@@ -189,7 +194,7 @@ function showPaper(i) {
   $('#paper-pdf').href = a.href; const v = a.dataset.verify; $('#paper-check').hidden = !v; if (v) $('#paper-check').href = v; else $('#paper-check').removeAttribute('href');
   if (!paper.open) paper.showModal(); hold(shown);
 }
-document.addEventListener('click', e => { const a = e.target.closest('[data-cert]'); if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); const i = papers.findIndex(q => q.href === a.href); if (a.closest('.papers') && i !== front && view) hold(i); else showPaper(i); } });
+document.addEventListener('click', e => { const a = e.target.closest('[data-cert]'); if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); const i = papers.findIndex(q => q.href === a.href); if (a.closest('.papers') && i !== front && (view || stills)) hold(i); else showPaper(i); } });
 $('#cert-big').addEventListener('click', () => showPaper(front)); $('#cert-next').addEventListener('click', () => hold(front + 1)); $('#cert-back').addEventListener('click', () => hold(front - 1)); hold(0, false);
 if (!still) { let there = false; new IntersectionObserver(([e]) => there = e.isIntersecting, { threshold: .5 }).observe(which); setInterval(() => { if (there && !picked && !paper.open && !document.hidden && !tour.on) hold(front + 1, false); }, 4600); }
 $('#paper-next').addEventListener('click', () => showPaper(shown + 1)); $('#paper-back').addEventListener('click', () => showPaper(shown - 1)); $('#paper-close').addEventListener('click', () => paper.close());
@@ -239,6 +244,7 @@ speaker.addEventListener('click', () => { const on = sound.toggle(); speaker.set
 createGame($('#game'), { settle: () => { measure(); const at = landing($('#try-my-job')); if (Math.abs(at - scrollY) > 8) scrollTo({ top: at, behavior: still ? 'instant' : 'smooth' }); update(); }, call: i => view?.call(i), play: name => sound.play(name), resume: $('.hero .resumes .go') });
 const cpr = createCpr($('#cpr'), { push: () => view?.push(), tone: k => view?.tone(k), play: name => sound.play(name || 'push') });
 const contact = createContact({ sound, still, clean: nameOnly, view: () => view }); if (guest) contact.place(guest);
+createFax({ still, sound, busy: () => tour.on || !!document.querySelector('dialog[open]'), who: () => nameOnly($('#sign-name').value) || guest, go: to => { if (location.hash === to) show(to); else location.hash = to; }, invite: (role, topics) => contact.about(role, topics) });
 addEventListener('keydown', e => { if (page?.id === 'contact' && /^[0-9*#]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input, dialog') && view?.phone.shown) contact.key(e.key); });
 desk = createDesk(deskBox, { still, call: i => view?.call(i) });
 setInterval(() => { if (sound.on && view) sound.set({ inside: view.inside, world: view.world, height: view.height, power: view.power }); }, 200);
@@ -269,23 +275,32 @@ $('#watch').addEventListener('click', () => tour.start());
 function first() { try { const seen = sessionStorage.getItem('launched'); sessionStorage.setItem('launched', '1'); return !seen; } catch { return true; } }   // the long opening plays once, a reload gets the short one
 show(location.hash || '#home', true);
 document.fonts?.ready.then(() => { measure(); update(); });
+// Without 3D graphics, or with far too little of it, still pictures take its place. ?3d in the address asks for 3D all the same.
+const tags = Object.fromEntries($$('#tags a').map(a => [a.dataset.bay, a])), asked3d = new URLSearchParams(location.search).has('3d');
+function pictures(why) {
+  if (stills) return; console.info('Showing pictures instead of 3D:', why); const old = view; view = null; old?.stop();
+  stills = createStills($('#sky'), tags); document.documentElement.classList.remove('ready', 'opening'); document.documentElement.classList.add('flat'); document.body.classList.remove('diving'); document.body.style.cursor = '';
+  speaker.hidden = true; if (sound.on) sound.toggle(); sky = false; document.body.removeAttribute('style');
+  const q = new URLSearchParams(location.search); q.set('3d', '1'); $('#turn-3d').addEventListener('click', e => { e.currentTarget.href = '?' + q + location.hash; }); measure(); update(); ahead(); hold(front, false);
+}
 try {
-  view = createScene($('#sky'), { still, guest, onSky, pin: $('#pin'), hint, flash: $('#flash'), tags: Object.fromEntries($$('#tags a').map(a => [a.dataset.bay, a])), onProgress: p => $('#load').style.setProperty('--done', p) });
+  view = createScene($('#sky'), { asked: asked3d, onSlow: () => pictures('this computer draws it too slowly'), still, guest, onSky, pin: $('#pin'), hint, flash: $('#flash'), tags, onProgress: p => $('#load').style.setProperty('--done', p) });
   view.strike('river', 2, true); view.strike('orion', 0, true); view.asks(asks.map(li => li.firstElementChild.textContent)); view.ask(askAt); update(); await document.fonts?.load('600 40px "Host Grotesk"').catch(() => {}); await view.load();
-  document.documentElement.classList.add('ready'); update(); ahead(); view.start({ intro: page.id === 'home' && scrollY < 40, full: first() });
+  document.documentElement.classList.add('ready'); update(); ahead(); view?.start({ intro: page.id === 'home' && scrollY < 40, full: first() });
+  const hear = (type, go, how) => addEventListener(type, e => { if (view) go(e); }, how);
   const SPOT = { pho: '#pho-saigon', wok: '#golden-wok', mars: '#wall-life', gpu: '#gpu-cloud', google: '#google-developer-groups', phone: '#experience' };
   const click = { control: i => { pickSkill(i < 6 ? i : skills.findIndex(li => li.classList.contains('on')) + 1); sound.play('yes'); }, parade: i => strike(i, .55), river: i => { pickSchool(schools.findIndex(li => +li.dataset.book === i)); sound.play('yes'); }, orion: () => { openAlbum(); sound.play('yes'); }, front: i => { view.strike('front', i); sound.play('yes'); } }, big = e => wowAt?.dataset.wow && view.inside > .9 && (upright.matches ? e.clientY < innerHeight * .45 : e.clientX > innerWidth * .46);
   const free = e => !e.target.closest('a, button, .text, header, dialog');
   const over = e => { if (!free(e)) return {}; if (page.id === 'contact') { const dial = view.phoneAt(e.clientX, e.clientY); return dial && dial !== 'phone' ? { dial } : {}; } const band = view.askAt(e.clientX, e.clientY); if (band >= 0) return { band }; const cert = view.certAt(e.clientX, e.clientY); if (view.heartAt(e.clientX, e.clientY)) return { heart: true }; const thing = view.thingAt(e.clientX, e.clientY); if (thing >= 0) return { thing }; const room = desk.on ? view.roomAt(e.clientX, e.clientY) : -1; return cert >= 0 ? { cert } : room >= 0 ? { room } : { bay: view.bayAt(e.clientX, e.clientY) }; };
-  addEventListener('pointermove', e => {
+  hear('pointermove', e => {
     if (e.pointerType !== 'mouse') return; if (view.dragging) { document.body.style.cursor = 'grabbing'; return; }
     const o = over(e), tag = e.target.closest('#tags a'); document.body.style.cursor = o.dial || o.bay || o.band >= 0 || o.cert >= 0 || o.room >= 0 || o.thing >= 0 || o.heart ? 'pointer' : ''; view.phone.hover(o.dial || null); view.hover(o.bay || tag?.dataset.bay || null); view.point(o.thing ?? -1); $$('#tags a').forEach(a => a.classList.toggle('hot', a.dataset.bay === o.bay));
   }, { passive: true });
-  addEventListener('click', e => { if (view.dragged) return; const o = over(e); if (o.dial) { if (o.dial === 'handset') contact.call(); else contact.key(o.dial); return; } if (o.heart) return; if (getSelection().toString()) return; if (o.band >= 0) { ask(o.band); sound.play('yes'); return; } if (o.cert >= 0) { if (o.cert === front) showPaper(o.cert); else { hold(o.cert); sound.play('yes'); } } else if (o.thing >= 0) click[view.world]?.(o.thing); else if (o.room >= 0) { desk.pick(o.room); sound.play('yes'); } else if (o.bay) into(o.bay); else if (free(e) && big(e)) burst(); });
-  addEventListener('pointerdown', e => { if (e.button === 0 && e.pointerType === 'mouse' && over(e).heart) cpr.hit(); }); addEventListener('click', e => { if (e.pointerType !== 'mouse' && !view.dragged && over(e).heart) cpr.hit(); });
+  hear('click', e => { if (view.dragged) return; const o = over(e); if (o.dial) { if (o.dial === 'handset') contact.call(); else contact.key(o.dial); return; } if (o.heart) return; if (getSelection().toString()) return; if (o.band >= 0) { ask(o.band); sound.play('yes'); return; } if (o.cert >= 0) { if (o.cert === front) showPaper(o.cert); else { hold(o.cert); sound.play('yes'); } } else if (o.thing >= 0) click[view.world]?.(o.thing); else if (o.room >= 0) { desk.pick(o.room); sound.play('yes'); } else if (o.bay) into(o.bay); else if (free(e) && big(e)) burst(); });
+  hear('pointerdown', e => { if (e.button === 0 && e.pointerType === 'mouse' && over(e).heart) cpr.hit(); }); hear('click', e => { if (e.pointerType !== 'mouse' && !view.dragged && over(e).heart) cpr.hit(); });
   // a click on a glass world flies into it, and the page jumps to its section behind the picture
   const into = bay => { const go = () => { document.body.classList.remove('diving'); leap = true; history.pushState(null, '', SPOT[bay]); show(SPOT[bay]); leap = false; }; if (view.dive(bay, go)) { document.body.classList.add('diving'); view.hover(null); sound.play?.('yes'); } else location.hash = SPOT[bay]; };
-  $('#tags').addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); into(a.dataset.bay); });
+  $('#tags').addEventListener('click', e => { if (!view) return; const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); into(a.dataset.bay); });
 } catch (err) {
-  console.warn('The 3D view could not start, showing a picture instead.', err); document.documentElement.classList.add('flat'); speaker.hidden = true; sky = false; document.body.removeAttribute('style'); update();
+  pictures(err.message);
 }

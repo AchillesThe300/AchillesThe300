@@ -46,6 +46,15 @@ It needs no build step. Put the folder on any web host.
 - `city.js`: GPU Cloud (`#chip` rows): containers, fan and power, shield with agents.
 - `launch.js`: Google Program: the "Launch an App" button.
 
+## The fax on Home (#fax)
+A visitor pastes a job posting. `match.js` reads it in the browser (nothing is sent or stored) and finds which lines David can prove, `fax.js` prints the answer and opens the whole page to read, print or copy. Answers only use facts from the resume or this site: change them in `match.js`, then run `tools/fax/test_match.mjs`. The machine is a picture from `blender/fax_big.py`.
+
+## Without 3D graphics
+Computers without a graphics card (many at hospitals) get still pictures of every stop instead of 3D: `stills.js` and `img/view-*.webp`. `scene.js` decides: no WebGL, a software renderer, or frames that take a third of a second or more. `?3d` in the address asks for 3D all the same. When a scene or a camera place changes, take its picture again: `tools/stills/stills.js`, then `webp.py`.
+
+## Project stories
+Wall-Life, Pho Saigon and Golden Wok each have four chapters (`ul.rows.story`): The Goal, What I Built, The Hard Part, For Your Hospital. The facts come from the README of each project.
+
 ## Contact
 - `phone.js` is the orange phone in real 3D (`phone.json`, soft shadows in `img/phone-shade.webp`), made by `blender/phone_live.py` and packed with gltfpack (`-cc -kn -km -kv -vp 14 -vtf`). It has its own light and is drawn over the scene.
 - `contact.js` holds the nine answers (texts are the `say-1` to `say-9` templates in `index.html`), calling, and the interview letter. The letter opens the visitor's own email app. The website itself sends and stores nothing.

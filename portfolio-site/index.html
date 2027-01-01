@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "David Juni", "alternateName": "David “Toan” Juni", "url": "https://davidjuniportfolio.org/", "jobTitle": "Communication Operator", "worksFor": {"@type": "Organization", "name": "CommonSpirit Health"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "Harvard Extension School"}, "address": {"@type": "PostalAddress", "addressLocality": "Cambridge", "addressRegion": "MA", "addressCountry": "US"}, "sameAs": ["https://github.com/AchillesThe300"]}}</script>
 <link rel="canonical" href="https://davidjuniportfolio.org/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://davidjuniportfolio.org/"><meta property="og:title" content="David Juni Portfolio"><meta property="og:description" content="Experience, Education, Projects and Music">
 <meta property="og:image" content="https://davidjuniportfolio.org/img/share-3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="David Juni in big letters beside a rocket at sunrise"><meta name="twitter:card" content="summary_large_image">
@@ -38,6 +39,7 @@
     <a href="#contact">Contact</a>
   </nav>
   <div class="tools">
+  <a id="turn-3d" href="?3d=1">Turn on 3D</a>
   <button id="sound" type="button" aria-pressed="false" aria-label="Sound" title="Turn sound on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="cut" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
   <a class="go small" href="resumes/David-Juni-Resume.pdf" download>My resume</a>
   </div>
@@ -66,7 +68,7 @@
       <p>I direct 50+ calls a day at CommonSpirit Health, monitor the security and medical alarms, and alert the code team in an emergency.</p>
       <form class="sign" id="sign" autocomplete="off"><label for="sign-name">Put your hospital’s name on the roof</label><span><input id="sign-name" name="hospital" type="text" maxlength="32" placeholder="Hospital name" enterkeyhint="done"><button type="submit">Light it up</button></span></form>
       <p class="acts"><a class="play" href="#try-my-job"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z" fill="currentColor"/></svg>Try the switchboard</a><a class="link" href="#experience">See my experience</a></p>
-      <p class="small">Example calls. Pick any room to send one there.</p>
+      <p class="small">Example calls. <span class="in-3d">Pick any room to send one there.</span></p>
     </div>
   </section>
   <section class="stop" id="reasons" data-shot="reasons" data-tone="night">
@@ -86,6 +88,26 @@
         <li><b>Teamwork</b> <span>My 210-member band won its class at Bands of America. Every part had to be right, together.</span> <a href="#bands-of-america">See the awards</a></li>
       </ul>
       <p class="from-jobs">Based on operator job postings from Boston-area hospitals.</p>
+    </div>
+  </section>
+  <section class="stop" id="fax" data-shot="fax" data-tone="night">
+    <div class="text">
+      <h2>Fax me your job posting</h2>
+      <p>My fax machine reads it and prints how I match: what I have, with proof, and what we should talk about.</p>
+      <form id="fax-form" autocomplete="off">
+        <label for="posting">Job posting <span>Paste yours over this example</span></label>
+        <textarea id="posting" rows="8" maxlength="30000" spellcheck="false"></textarea>
+        <fieldset class="picks"><legend>Examples</legend><label><input type="radio" name="example" value="Hospital Operator" checked><span>Operator</span></label><label><input type="radio" name="example" value="Patient Access"><span>Patient Access</span></label><label><input type="radio" name="example" value="Front Desk"><span>Front Desk</span></label><label><input type="radio" name="example" value="IT Service Desk"><span>IT Desk</span></label></fieldset>
+        <p class="acts"><button type="submit" class="go">Send the fax</button><button type="button" class="plain" id="fax-again" hidden>Read it again</button></p>
+      </form>
+      <p class="small">Your text stays in your browser. Nothing is sent or stored.</p>
+    </div>
+    <div id="machine">
+      <img src="img/fax-back.webp" width="1500" height="1080" alt="" loading="lazy">
+      <button type="button" id="slot" aria-label="Open the printed fax"><span id="strip"><b>Ready for your job posting</b><span>I answer in about five seconds.</span></span></button>
+      <img src="img/fax-front.webp" width="1500" height="1080" alt="An orange fax machine with David Juni’s name on it" loading="lazy">
+      <output id="fax-says" form="fax-form">Ready</output>
+      <button type="button" id="start" tabindex="-1" aria-hidden="true"></button>
     </div>
   </section>
   <section class="stop world big" data-shot="hackathon" data-wow="Start a Meteor Shower" data-tone="night">
@@ -127,7 +149,7 @@
       <p class="when">Communication Operator, CommonSpirit Health<br>August 2026 to present, 50+ calls a day</p>
       <div id="desk"><p class="ringing">“Can I say good night to my daughter?”</p><p class="sent">Connected to Children’s floor</p></div>
       <p class="acts"><a class="play" href="#try-my-job"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02z"/></svg>Take the next call</a><a class="link" href="#certificates">See my certificates</a></p>
-      <p class="small">Example calls. Pick any room to send one there.</p>
+      <p class="small">Example calls. <span class="in-3d">Pick any room to send one there.</span></p>
     </div>
   </section>
   <section class="stop world short" id="operator" data-shot="board" data-tone="night">
@@ -166,6 +188,7 @@
     </div>
   </section>
   <section class="stop dawn" id="certificates" data-shot="papers" data-tone="night">
+    <img id="cert-front" alt="">
     <div class="text more">
       <h2>13 professional certificates</h2>
       <p class="which" id="which" aria-live="polite"><b>Basic Life Support (CPR and AED)</b><em>Trained to give CPR and use an AED, with a knowledge test and a hands-on skills test.</em><span>American Heart Association, Renew by June 2027</span></p>
@@ -265,16 +288,26 @@
     <div class="text">
       <h2>Wall-Life</h2>
       <p class="when">NASA Space Apps Challenge, November 2026</p>
-      <p>A 3D simulation of settling Mars. Players land with one solar array and twelve days of air, then raise a family and build a town. I designed and built it alone, using 18 datasets from five space agencies. NASA recognition: <a data-cert href="certificates/nasa-space-apps-challenge-2026.pdf">Galactic Problem Solver</a>.</p>
+      <ul class="rows two story" id="mars-story">
+        <li class="on"><button type="button" aria-expanded="true">The Goal</button><div><p>I entered NASA’s Space Apps Challenge alone, to turn real space research into a game that anyone can play.</p><p class="proof">NASA certificate: <a data-cert href="certificates/nasa-space-apps-challenge-2026.pdf">Galactic Problem Solver</a></p></div></li>
+        <li><button type="button" aria-expanded="false">What I Built</button><div><p>You land on Mars with one solar array and twelve days of air, then raise a family and build a town.</p><p class="proof">Free in the browser, on a computer or a phone.</p></div></li>
+        <li><button type="button" aria-expanded="false">The Hard Part</button><div><p>Air, water, food and power all pull on each other. I kept the rules apart from the graphics, so that I can test them.</p><p class="proof"><a href="https://walllifegame.com/about.html#data">18 datasets</a> from five space agencies.</p></div></li>
+        <li><button type="button" aria-expanded="false">For Your Hospital</button><div><p>In the game, one shortage affects everyone. A hospital works the same way, so I think about who is waiting on my next call.</p></div></li>
+      </ul>
       <a class="peek" href="https://walllifegame.com/"><video src="clips/site-mars.mp4" poster="img/site-mars.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Wall-Life being played: a town builds itself on Mars, a buggy race, two friends talking, fireworks and a flight through asteroids"></video></a>
-      <p class="acts"><a class="play" href="https://walllifegame.com/"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1.6v16.8a1 1 0 0 0 1.5.9l13.6-8.4a1 1 0 0 0 0-1.8L3.5.7A1 1 0 0 0 2 1.6z" fill="currentColor"/></svg>Play it free</a><a class="link" href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project">NASA entry</a><a class="link" href="https://walllifegame.com/about.html#data">18 datasets</a></p>
+      <p class="acts"><a class="play" href="https://walllifegame.com/"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1.6v16.8a1 1 0 0 0 1.5.9l13.6-8.4a1 1 0 0 0 0-1.8L3.5.7A1 1 0 0 0 2 1.6z" fill="currentColor"/></svg>Play it free</a><a class="link" href="https://www.spaceappschallenge.org/2026/find-a-team/wall-life/?tab=project">NASA entry</a></p>
     </div>
   </section>
   <section class="stop world" id="pho-saigon" data-shot="pho" data-wow="Release the Lanterns" data-tone="night">
     <div class="text">
       <h2>Pho Saigon</h2>
       <p class="when">Restaurant website, January 2027</p>
-      <p>A restaurant website set on a 3D Saigon street that follows the local time of day. Customers build a pickup or delivery order in English, Vietnamese, Spanish or French, so more families feel welcome.</p>
+      <ul class="rows two story" id="pho-story">
+        <li class="on"><button type="button" aria-expanded="true">The Goal</button><div><p>Pho Saigon is a Vietnamese restaurant in Lexington, Kentucky. I wanted families to feel welcome in their own language.</p></div></li>
+        <li><button type="button" aria-expanded="false">What I Built</button><div><p>A 3D Saigon street that turns from day to night with the clock in Lexington, and a menu of 105 dishes and drinks.</p><p class="proof">In English, Vietnamese, Spanish and French.</p></div></li>
+        <li><button type="button" aria-expanded="false">The Hard Part</button><div><p>The street is one 3D model with more than 5,000 parts. I draw it ahead of time, so nothing heavy runs on a guest’s phone.</p></div></li>
+        <li><button type="button" aria-expanded="false">For Your Hospital</button><div><p>The website never keeps a name, phone number or address. It writes each order in two languages, so nothing gets lost.</p><p class="proof">I treat a caller’s message with the same care.</p></div></li>
+      </ul>
       <a class="peek" href="https://achillesthe300.github.io/Pho-Saigon-Website/"><video src="clips/site-pho.mp4" poster="img/site-pho.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="The Pho Saigon website: a 3D street by day, a bowl of pho being built, and the same street at night"></video></a>
       <p class="acts"><a class="plain" href="https://achillesthe300.github.io/Pho-Saigon-Website/">Open Pho Saigon</a><a class="link" href="https://github.com/AchillesThe300/Pho-Saigon-Website">See the code</a></p>
     </div>
@@ -283,7 +316,12 @@
     <div class="text">
       <h2>Golden Wok</h2>
       <p class="when">Restaurant website, December 2026</p>
-      <p>Customers order and schedule pickup or delivery, check live opening hours and get answers from a built-in AI chat assistant, in English, Chinese, Spanish or French.</p>
+      <ul class="rows two story" id="wok-story">
+        <li class="on"><button type="button" aria-expanded="true">The Goal</button><div><p>Golden Wok is a Chinese restaurant in Lexington, Kentucky, with 160 dishes. I wanted guests to find the right one quickly.</p></div></li>
+        <li><button type="button" aria-expanded="false">What I Built</button><div><p>Guests search the menu, see live opening hours, prepare an order for pickup or delivery, and ask an AI chat assistant.</p><p class="proof">In English, Chinese, Spanish and French.</p></div></li>
+        <li><button type="button" aria-expanded="false">The Hard Part</button><div><p>A wrong price or wrong hours would cost a guest. After every change, an automatic check reads the hours, the menu and every link.</p><p class="proof">It says in plain words what to fix.</p></div></li>
+        <li><button type="button" aria-expanded="false">For Your Hospital</button><div><p>If the hours look wrong, the website asks guests to call. It never guesses.</p><p class="proof">I work the same way: I check before I transfer a call.</p></div></li>
+      </ul>
       <a class="peek" href="https://achillesthe300.github.io/Golden-Wok-Website/"><video src="clips/site-wok.mp4" poster="img/site-wok.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="The Golden Wok website: lanterns and fireworks, a fortune cookie, and a wok tossing noodles over a fire"></video></a>
       <p class="acts"><a class="plain" href="https://achillesthe300.github.io/Golden-Wok-Website/">Open Golden Wok</a><a class="link" href="https://github.com/AchillesThe300/Golden-Wok-Website">See the code</a></p>
     </div>
@@ -323,7 +361,7 @@
         <li><a href="#florida"><i>2016</i><span><b>Walt Disney World Parade</b>Selected by audition</span></a></li>
         <li><a href="#ratings"><i>Top</i><span><b>All Distinguished Ratings</b>Kentucky’s highest, on 3 instruments</span></a></li>
       </ul>
-      <p class="acts"><button class="plain" type="button" id="band">Play the whole band</button><span class="soft">or click any player</span></p>
+      <p class="acts"><button class="plain" type="button" id="band">Play the whole band</button><span class="soft in-3d">or click any player</span></p>
     </div>
   </section>
   <section class="stop world short" id="new-york" data-shot="newyork" data-wow="Drop the Confetti" data-tone="night">
@@ -401,7 +439,7 @@
       <p class="lead">I answer 50+ hospital calls a day, and I’m ready for my next healthcare role. I’m in Cambridge, Massachusetts<span id="clock"></span>.</p>
       <p class="acts first"><a class="go" href="tel:+15074978076"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02z"/></svg>(507) 497-8076</a><a class="plain" href="#invite">Invite me to interview</a></p>
       <div id="menu">
-        <div id="answer" aria-live="polite"><p>Short on time? Press a number, here or on the phone, and I’ll answer.</p></div>
+        <div id="answer" aria-live="polite"><p>Short on time? Press a number<span class="in-3d">, here or on the phone,</span> and I’ll answer.</p></div>
         <div id="keys">
           <button type="button" data-key="1" aria-pressed="false" data-line="50+ calls a day"><b>1</b>Hospital Work</button><button type="button" data-key="2" aria-pressed="false" data-line="And code teams"><b>2</b>Alarms</button><button type="button" data-key="3" aria-pressed="false" data-line="Certified to June 2027"><b>3</b>CPR and AED</button>
           <button type="button" data-key="4" aria-pressed="false" data-line="Harvard Extension School"><b>4</b>Education</button><button type="button" data-key="5" aria-pressed="false" data-line="4 Google certificates"><b>5</b>Computer Skills</button><button type="button" data-key="6" aria-pressed="false" data-line="50 million TV viewers"><b>6</b>Live Events</button>
@@ -423,7 +461,7 @@
     <div id="letter" class="lean"><div class="sheet"><img src="img/stamp-rocket.webp" alt="" width="240" height="288" loading="lazy"><p class="to">To <b>David.Juni.Works@outlook.com</b></p><p class="subject" id="letter-subject"></p><div id="letter-body"></div></div></div>
     <div class="text">
       <h2>Invite me to interview</h2>
-      <p>Choose what suits you. The letter writes itself.</p>
+      <p>Choose what suits you. The letter writes itself. Or <a href="#fax">fax me your job posting</a> first.</p>
       <form id="invite-form" autocomplete="off">
         <fieldset class="picks"><legend>How</legend><label><input type="radio" name="how" value="phone" checked><span>Phone</span></label><label><input type="radio" name="how" value="video"><span>Video</span></label><label><input type="radio" name="how" value="in-person"><span>In Person</span></label></fieldset>
         <fieldset class="picks" id="days"><legend>Day</legend></fieldset>
@@ -451,6 +489,10 @@
 
 </main>
 
+<dialog id="whole-fax" aria-labelledby="fax-title">
+  <div id="fax-full" tabindex="-1"></div>
+  <p class="acts"><button type="button" class="go" id="fax-invite">Invite me to interview</button><button type="button" class="plain" id="fax-print">Print</button><button type="button" class="plain" id="fax-copy">Copy</button><button type="button" class="plain" id="fax-close">Close</button></p>
+</dialog>
 <dialog id="paper" aria-labelledby="paper-name">
   <img alt="" width="1240" height="958">
   <div class="about"><div><h2 id="paper-name"></h2><p id="paper-from"></p></div>

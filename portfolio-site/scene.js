@@ -37,6 +37,8 @@ export const SHOTS = {
   reasons:  { at: [1.55, -.1, 0], az: -8, el: 7, w: 8.6, h: 10.4, roll: 90, night: 1, alt: 66, earth: [10, -112, -150, 100], bands: 1 },
   reasonsTall: { at: [0, -.1, 0], az: -8, el: 7, w: 8.6, h: 10.4, roll: 90, night: 1, alt: 66, earth: [10, -112, -150, 100], bands: 1 },
   papers:   { at: [0, -.1, 0], az: -10, el: 4, w: 9, h: 11.8, roll: 88, alt: 9, sunAz: 8, dawn: 1, dusk: 1, certs: 1 },
+  fax:      { at: [-33.5, -15.2, 0], side: 'l', az: -9, el: 9, w: 40, h: 36, roll: 34, night: 1, alt: 90, earth: [-.3, -11.75, -12.6, 13.6], aim: [-.02, -.215], rise: [-.24, .19] },
+  faxTall:  { at: [10, -1.5, 0], az: -10, el: 9, w: 40, h: 40, roll: 52, night: 1, alt: 90, earth: [-.4, -11, -12.6, 13.6], aim: [0, -.035], rise: [.3, .16] },
   desk:     { at: bay('phone', 76), az: 13, el: 5, w: 2.6, h: 2.6, roll: 76, alt: 12, flame: .8, dawn: .25, calls: 1 },
   hackathon:{ at: bay('mars', 80), az: 16, el: 9, w: 2.6, h: 2.6, roll: 80, night: 1, alt: 66, earth: LOW },
   cargo:    { at: [-25.6, -13.0, 0], side: 'c', az: -14, el: 7, w: 72, h: 35, roll: 9, night: 1, alt: 62, earth: [6, -131, -150, 100] },
@@ -90,8 +92,10 @@ export const INSIDE = {
 };
 const NAMES = ['google', 'gpu', 'wok', 'pho', 'mars', 'phone'];
 
-export function createScene(canvas, { still = false, onProgress = () => {}, onSky = () => {}, pin, hint, flash, tags = {}, guest = '' } = {}) {
-  const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+export function createScene(canvas, { still = false, onProgress = () => {}, onSky = () => {}, pin, hint, flash, tags = {}, guest = '', asked = false, onSlow = () => {} } = {}) {
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !asked });      // drawn by the processor alone it would crawl: then main.js shows pictures
+  const card = (() => { const gl = renderer.getContext(), more = gl.getExtension('WEBGL_debug_renderer_info'); return String(gl.getParameter(more ? more.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); })();
+  if (!asked && /swiftshader|llvmpipe|softpipe|basic render/i.test(card)) { renderer.dispose(); throw new Error('no graphics card: ' + card); }      // remote desktops and many office computers: the pictures are better there from the first second
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap;
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(28, 1, .3, 900);
   const small = matchMedia('(max-width: 819px)').matches;
@@ -397,9 +401,9 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
   function draw() { if (!ready || !now) return; if (still) { world = goalWorld || world; worldShot = goalShot || worldShot; } place(0); enter(0); paint(); }
 
   // ---------- running ----------
-  let last = 0; const IN = keys.indexOf('in');
+  let last = 0, stopped = false, heavy = 0; const IN = keys.indexOf('in');
   function frame(t) {
-    requestAnimationFrame(frame); if (!ready || !goal || document.hidden) { last = t; return; }
+    if (stopped) return; requestAnimationFrame(frame); if (!ready || !goal || document.hidden) { last = t; return; }
     const raw = (t - last) / 1000, dt = Math.min(.05, raw); last = t; clock += dt; cu.time.value = clock; fu.time.value = clock; eu.drift.value = clock * .00035;
     if (launch < 1) launch = Math.min(1, launch + dt / (hurry ? .9 : opening ? OPEN : 3.4));
     // one window at a time: leave the world you are in through its glass before going into another one
@@ -410,15 +414,18 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
     place(dt); enter(dt); paint();
     if (resting) { if (raw < 3) restTimes.push(raw); if (restTimes.length >= 20) { const mid = restTimes.sort((a, b) => a - b)[10]; restTimes = []; if (mid > .07) { restOk = resting = false; dots(dpr); paint(); } } return; }
     if (cover !== wasCover) { wasCover = cover; times = []; spent = 0; }                       // the flight through the glass draws both sides, so it doesn't count
+    if (raw > .3) { crawl++; weary += Math.min(raw, 3); } else crawl = weary = 0;                 // six pictures in a row that took a third of a second each, or three that took four seconds: nothing in tune() can save that
+    if (!asked && (crawl > 5 || (crawl > 2 && weary > 4))) { onSlow(); return; }
     if (raw < 3 && cover !== 1 && launch === 1) { spent += raw; times.push(raw); }
     if (times.length >= 45 || (spent > 1.5 && times.length >= 9)) { const mid = times.sort((a, b) => a - b)[times.length >> 1]; times = []; spent = 0; settled = true; tune(mid); }   // the middle one, so a single hiccup while loading doesn't count
   }
   // Keep it smooth: draw fewer pixels on a slower phone or laptop. A phone in low power mode, or a page inside another page, is held at 30 pictures
   // a second whatever it draws. So every cut is checked: if it didn't make things faster, the sharp picture comes back and stays.
-  let stirred = 0, resting = false, restOk = true, restTimes = [], wasCover = 0, slow = 0, spent = 0, times = [], settled = false, limit = .026, cut = null;
+  let crawl = 0, weary = 0, stirred = 0, resting = false, restOk = true, restTimes = [], wasCover = 0, slow = 0, spent = 0, times = [], settled = false, limit = .026, cut = null;
   function tune(t) {
     if (cut) { const c = cut; cut = null; if (c.cover !== cover) { c.undo(); slow = 0; return; } if (t > c.t * .88) { c.undo(); limit = Math.max(limit, t * 1.25); slow = 0; return; } }
     if (t > .085) {                                         // no graphics card, as on many office computers: drop the extras at once
+      if (!asked && t > .13 && ++heavy > 2 && (dpr <= .5 || t > .4)) { onSlow(); return; }      // still a slide show with the least there is to draw
       if (shine) { shine.free(); shine = null; } if (sun.castShadow) { sun.castShadow = false; sharp(Math.min(dpr, 1)); } else if (dpr > .5) sharp(Math.max(.5, dpr * .75));
     } else if (t > limit && ++slow > 1) {
       slow = 0; const was = dpr, low = small ? 1.3 : 1;
@@ -450,6 +457,7 @@ export function createScene(canvas, { still = false, onProgress = () => {}, onSk
 
   const ray = new T.Raycaster(), box = new T.Box3();
   return {
+    stop() { stopped = true; now = null; try { renderer.dispose(); renderer.forceContextLoss(); } catch {} },
     load, resize, soon: shots => { if (shots.includes('fleet')) globes.want(); return worlds.soon([...new Set(shots.map(n => INSIDE[n]?.[0]).filter(Boolean))]); },
     // fly: shot a, shot b and how far between them; quick jumps when motion is turned off
     // Between two worlds the way goes out through one window and in through the next. go: how far along stop a you have scrolled. free: how much of the screen is above the words.

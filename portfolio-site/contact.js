@@ -25,10 +25,11 @@ export function createContact({ sound, still, clean, view }) {
       const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span'), w = document.createElement('small'), n = document.createElement('b'), o = document.createElement('small'); i.type = 'radio'; i.name = 'day'; i.value = named(day, { weekday: 'long', month: 'long', day: 'numeric' }); i.checked = !made++; i.setAttribute('aria-label', i.value);
       w.textContent = named(day, { weekday: 'short' }); n.textContent = day.getUTCDate(); o.textContent = named(day, { month: 'short' }); s.append(w, n, o); l.append(i, s); days.append(l); } }
   const words = () => { const f = new FormData(form), v = n => clean(String(f.get(n) || '')); return { how: v('how'), day: String(f.get('day')), time: v('time'), who: v('who'), place: v('place'), role: v('role') }; };
+  let topics = '';                          // what the fax found that is worth talking about
   function compose() {
     const { how, day, time, who, place, role } = words(), article = how === 'in-person' ? 'an' : 'a';
     return { subject: `Interview invitation for David Juni${place ? ` from ${place}` : ''}`, who, place, role,
-      body: ['Hi David,', who || place ? `${who ? `I’m ${who}${place ? ` from ${place}` : ''}` : `I’m writing from ${place}`}.` : '', `I’d like to invite you to ${article} ${how} interview${role ? ` for the ${role} role` : ''} on ${day}, in the ${time} (Eastern Time).`, 'Please reply to confirm, or suggest a time that suits you.', who].filter(Boolean) };
+      body: ['Hi David,', who || place ? `${who ? `I’m ${who}${place ? ` from ${place}` : ''}` : `I’m writing from ${place}`}.` : '', `I’d like to invite you to ${article} ${how} interview${role ? ` for the ${role} role` : ''} on ${day}, in the ${time} (Eastern Time).`, topics && `I’d also like to talk about ${topics}.`, 'Please reply to confirm, or suggest a time that suits you.', who].filter(Boolean) };
   }
   function write() {
     const { subject, body, who, place } = compose(); $('#letter-subject').textContent = subject; $('#letter-body').replaceChildren(...body.map((s, i) => { const p = document.createElement('p'); p.textContent = s; if (who && i === body.length - 1) p.className = 'signed'; return p; }));
@@ -42,5 +43,5 @@ export function createContact({ sound, still, clean, view }) {
 
   // paper and card lean toward the pointer
   if (!still && matchMedia('(hover: hover)').matches) for (const q of all('.lean')) { q.addEventListener('pointermove', e => { const r = q.getBoundingClientRect(); q.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 16 + 'deg'); q.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 12 + 'deg'); }); q.addEventListener('pointerleave', () => { q.style.setProperty('--ry', '0deg'); q.style.setProperty('--rx', '0deg'); }); }
-  return { key, call, place(name) { form.elements.place.value = name; write(); }, get open() { return open; } };
+  return { key, call, place(name) { form.elements.place.value = name; write(); }, about(role, list) { form.elements.role.value = role.slice(0, 40).trim(); topics = list; write(); }, get open() { return open; } };
 }

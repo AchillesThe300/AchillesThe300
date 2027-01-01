@@ -58,7 +58,7 @@ export function createSound() {
   return {
     get on() { return on; },
     toggle() { on = !on; if (on && !ctx) make(); if (on) ctx.resume(); out.gain.cancelScheduledValues(0); out.gain.setTargetAtTime(on ? .8 : 0, ctx.currentTime, on ? .5 : .12); if (!on) { clearTimeout(rest); rest = setTimeout(() => { if (!on) ctx.suspend(); }, 700); } mix(); return on; },
-    play(name) { if (!on || !ctx) return; if (name === 'ring') ring(); else if (name === 'push') drum(true); else if (name === 'key') blip([1180], .02); else blip(name === 'yes' ? [523, 784, 1047] : [220, 185], .05); },
+    play(name) { if (!on || !ctx) return; if (name === 'ring') ring(); else if (name === 'push') drum(true); else if (name === 'fax') blip([2100, 2100, 2100, 1100, 1650, 1850, 1650, 1850, 1300, 2100, 1300, 2100, 1750, 1850, 1700], .016); else if (name === 'key') blip([1180], .02); else blip(name === 'yes' ? [523, 784, 1047] : [220, 185], .05); },
     // a key on the phone: the two tones a real one makes
     key(k) {
       const i = '123456789*0#'.indexOf(k); if (i < 0) return; if (!ctx) { make(); out.gain.value = 0; } ctx.resume(); clearTimeout(rest); if (!on) rest = setTimeout(() => { if (!on) ctx.suspend(); }, 1500);
