@@ -66,8 +66,8 @@ function update(k) {
   const spill = Math.max(0, a.offsetHeight - innerHeight); $('#rooms').classList.toggle('off', scrollY > 24);      // on a small phone the first screen is longer than the window
   for (const q of stops) q.style.opacity = q === a && a !== b && q.matches('.hero') ? Math.max(0, 1 - Math.max(0, scrollY - spill) / innerHeight * 4).toFixed(3) : q === a && a !== b && t > 0 && q.id !== 'certificates' ? Math.max(0, 1 - t * 3.2).toFixed(3) : '';   // the words clear the view during a flight
   for (const q of [a, b]) {                        // words fade out before they slide under the menu
-    const w = q.querySelector('.text'), shaded = q.matches('.world, .bare') && w.id !== 'game';                  // where the picture is only shaded, each piece fades by itself, so the shade stays whole
-    for (const c of shaded ? w.children : [w]) { const cut = (compact.matches ? 56 : 74) - c.getBoundingClientRect().top; c.style.maskImage = c.style.webkitMaskImage = cut > 0 ? `linear-gradient(transparent ${cut}px, #000 ${cut + 46}px)` : ''; }
+    const w = q.querySelector('.text'), shaded = q.matches('.world, .bare, .dawn') && w.id !== 'game';                  // where the picture is only shaded, each piece fades by itself, so the shade stays whole
+    for (const c of shaded ? w.children : [w]) { const cut = (compact.matches ? 56 : 74) - c.getBoundingClientRect().top; c.classList.toggle('cut', cut > 0); c.style.maskImage = c.style.webkitMaskImage = cut > 0 ? `linear-gradient(transparent ${cut}px, #000 ${cut + 46}px)` : ''; }
   }
   const go = spans[i][1] > spans[i][0] ? Math.min(1, Math.max(0, (y - spans[i][0]) / (spans[i][1] - spans[i][0]))) : 0;   // how far along a tall stop
   const card = (t < .5 ? a : b).querySelector('.text').getBoundingClientRect().top; hint.style.bottom = upright.matches && card < innerHeight * .84 ? innerHeight - card + 16 + 'px' : '';   // the hint rides on top of the words

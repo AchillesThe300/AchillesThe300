@@ -509,3 +509,5 @@ body:has(#wow.on) #hint { bottom: 100px; }
   .marks { position: static; width: auto; margin-top: 14px; grid-template-columns: repeat(4, 1fr); gap: 9px; } .marks a { height: 92px; padding: 7px 4px 8px; row-gap: 3px; font-size: 11.5px; line-height: 1.16; border-radius: 11px; box-shadow: 1px 1px 0 #e8541a, 2px 2px 0 #cb430f, 3px 3px 0 #b3380a; } .marks li:nth-child(1) img { height: 44px; margin: 0; } .marks li:nth-child(2) img, .marks li:nth-child(3) img { width: 94%; } .marks li:nth-child(4) img { height: 36px; width: auto; }
   :root.guest .hero .lead > span { font-size: 19px; } #rooms a { font-size: 13.5px; padding: 5px 8px 6px; } #stills img.v-hero { height: 100%; -webkit-mask-image: none; mask-image: none; }
 }
+/* words that slide under the menu (main.js): the fade must not cut off what stands out of their box, such as the orange edge of a plate */
+.cut { -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x; -webkit-mask-size: 100% calc(100% + 60px); mask-size: 100% calc(100% + 60px); -webkit-mask-clip: no-clip; mask-clip: no-clip; }
