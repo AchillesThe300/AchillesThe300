@@ -484,3 +484,10 @@ body:has(#wow.on) #hint { bottom: 100px; }
   #sheets img { aspect-ratio: 680 / 640; } #sheets span { font-size: 18px; } #my-resumes .text { padding-top: 30px; } #card span, #card-row .credit { font-size: 18px; } #keys b { font-size: 20px; }
 }
 @media (min-width: 820px) and (min-aspect-ratio: 19/20) { .stop.world[data-shot=skills] .text::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(90deg, rgb(3 6 16 / .86), rgb(3 6 16 / .74) 56%, rgb(3 6 16 / .22) 74%, transparent 84%); } }
+
+/* one resume: the whole page on the left, the words and the button beside it */
+#my-resumes #sheets { grid-template-columns: 1fr; justify-items: center; margin-top: 0; } #my-resumes #sheets li { --turn-in: 9deg; } #my-resumes #sheets img { width: auto; max-width: 100%; height: min(76svh, 820px); aspect-ratio: 1020 / 1320; }
+#my-resumes .get { margin-top: 24px; }
+@media (min-width: 820px) and (min-aspect-ratio: 19/20) { #my-resumes .text { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(40px, 6vw, 110px); align-content: center; } #my-resumes #sheets { grid-column: 1; grid-row: 1 / 5; } #my-resumes .text > :not(#sheets) { grid-column: 2; } #my-resumes h2 { align-self: end; } #my-resumes #card-row { flex-wrap: wrap; gap: 20px 34px; } }
+@media (max-width: 819px), (max-aspect-ratio: 19/20) { #my-resumes #sheets { margin-top: 18px; } #my-resumes #sheets img { height: auto; width: min(100%, 420px); } }
+.hero .resumes a:not([download])::after { display: none; }
