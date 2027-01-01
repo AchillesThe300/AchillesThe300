@@ -5,9 +5,9 @@ Four pages in one site: Home, Experience, Projects and Contact. A 3D rocket flie
 - `index.html` has all the words and links.
 - Home's first screen: `SHOTS.hero` and `SHOTS.heroTall` in scene.js. `lean` tips the rocket's nose toward the viewer, `sunAz: 0` puts the sun behind it, and the 3D name keeps the width of the logo plates (`.marks` in styles.css).
 - `styles.css` has the look. `--signal` is the orange, saved for the resume button and the hospital window.
-- `main.js` switches pages, follows the scroll, opens the certificates and downloads the resumes.
+- `main.js` switches pages, follows the scroll, opens the certificates and downloads the resume.
 - `certificates/` has the 13 certificate PDFs the site opens.
-- `resumes/` has the four resumes the buttons download. When a resume changes, replace its PDF and keep the same file name.
+- `resumes/` has the one resume every button downloads (made by tools/resumes/netflix/make.py). When it changes, replace the PDF and keep the same file name.
 - `scene.js` is the 3D view. `SHOTS` at the top lists every camera stop.
 - `worlds.js` and `worlds/` are the places behind the windows: the hospital call room, Mars, the Saigon street, the wok kitchen, the GPU data center and the Google Developer Groups workshop. Each is a picture drawn all around one point (`.webp`) plus how far away everything in it is (`.json`). Rain, steam, fire and lights are live. `INSIDE` in `scene.js` says which stop goes into which world.
 - `sound.js` makes the quiet sound. It is off until the visitor turns it on. No files, no music.
@@ -49,4 +49,4 @@ It needs no build step. Put the folder on any web host.
 ## Contact
 - `phone.js` is the orange phone in real 3D (`phone.json`, soft shadows in `img/phone-shade.webp`), made by `blender/phone_live.py` and packed with gltfpack (`-cc -kn -km -kv -vp 14 -vtf`). It has its own light and is drawn over the scene.
 - `contact.js` holds the nine answers (texts are the `say-1` to `say-9` templates in `index.html`), calling, and the interview letter. The letter opens the visitor's own email app. The website itself sends and stores nothing.
-- `img/resume-*.webp` are the first pages of the four PDFs. Make them again when a resume changes.
+- `img/resume-netflix.webp` is a picture of that PDF. When the resume changes, make it again under a new name.
