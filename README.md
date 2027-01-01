@@ -5,7 +5,7 @@
 <a href="https://davidjuniportfolio.org"><img src="./assets/netflix/b-portfolio.svg" alt="View My Portfolio" height="62" /></a>
 <a href="https://github.com/AchillesThe300/AchillesThe300/raw/main/Juni%2C%20David%20%5BResume%5D.pdf"><img src="./assets/netflix/b-resume.svg" alt="My Resume" height="62" /></a>
 
-<a href="./Juni%2C%20David%20%5BCover%20Letter%5D.pdf"><img src="./assets/netflix/b-cover-letter.svg" alt="Cover Letter" height="51" /></a>
+<a href="https://github.com/AchillesThe300/AchillesThe300/raw/main/Juni%2C%20David%20%5BCover%20Letter%5D.pdf"><img src="./assets/netflix/b-cover-letter.svg" alt="Cover Letter" height="51" /></a>
 <a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/netflix/b-linkedin.svg" alt="LinkedIn" height="51" /></a>
 <a href="https://scholar.google.ca/citations?hl=en&user=zFyOdcoAAAAJ"><img src="./assets/netflix/b-scholar.svg" alt="Google Scholar" height="51" /></a>
 <a href="https://orcid.org/0009-0002-7580-9704"><img src="./assets/netflix/b-orcid.svg" alt="ORCID" height="51" /></a>
@@ -177,6 +177,6 @@ https://github.com/user-attachments/assets/2abfd300-2d11-4183-abc6-fdabdb0e7059
 <a href="mailto:David.Juni.Works@Outlook.com"><img src="./assets/netflix/b-email.svg" alt="Email" height="56" /></a>
 <a href="https://www.linkedin.com/in/davidjuni"><img src="./assets/netflix/b-linkedin.svg" alt="LinkedIn" height="56" /></a>
 <a href="https://github.com/AchillesThe300/AchillesThe300/raw/main/Juni%2C%20David%20%5BResume%5D.pdf"><img src="./assets/netflix/b-resume.svg" alt="My Resume" height="56" /></a>
-<a href="./Juni%2C%20David%20%5BCover%20Letter%5D.pdf"><img src="./assets/netflix/b-cover-letter.svg" alt="Cover Letter" height="56" /></a>
+<a href="https://github.com/AchillesThe300/AchillesThe300/raw/main/Juni%2C%20David%20%5BCover%20Letter%5D.pdf"><img src="./assets/netflix/b-cover-letter.svg" alt="Cover Letter" height="56" /></a>
 
 </div>

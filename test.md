@@ -1,6 +1,0 @@
-<div align="center">
-<a id="aa"></a><a name="bb"></a>
-<p><a href="https://davidjuniportfolio.org"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/netflix/c-harvard-law-zero-l-phone.svg" width="100%" height="auto" /><img src="./assets/netflix/c-harvard-law-zero-l.svg" alt="x" width="25%" align="top" /></picture></a><a href="https://davidjuniportfolio.org"><img src="./assets/netflix/c-harvard-law-zero-l.svg" alt="x" width="25%" align="top" /></a><img src="./assets/netflix/c-harvard-law-zero-l.svg" alt="x" width="50%" align="top" hspace="0" /><br/><img src="./assets/netflix/work.svg" alt="x" width="100%" align="top" /></p>
-<picture><source media="(min-width: 601px)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/netflix/work.svg" /><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/AchillesThe300/AchillesThe300/main/assets/netflix/work.svg" /><img src="./assets/netflix/work-phone.svg" alt="y" width="100%" /></picture>
-<table cellspacing="0" cellpadding="0" border="0"><tr><td background="x" bgcolor="#000000" style="padding:0">z</td></tr></table>
-</div>
